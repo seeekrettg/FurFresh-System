@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using FurrFresh_System.Models;
+using FurFresh_System.Models;
 
-namespace FurrFresh_System.Data
+namespace FurFresh_System.Data
 {
     public class AppDbContext : DbContext
     {

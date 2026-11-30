@@ -1,11 +1,11 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using FurrFresh_System.Data;
-using FurrFresh_System.Models;
-using FurrFresh_System.ViewModels;
+using FurFresh_System.Data;
+using FurFresh_System.Models;
+using FurFresh_System.ViewModels;
 
-namespace FurrFresh_System.Controllers
+namespace FurFresh_System.Controllers
 {
     public class AccountController : Controller
     {

@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
-using FurrFresh_System.Models;
+using FurFresh_System.Models;
 using System.Diagnostics;
 
-namespace FurrFresh_System.Controllers
+namespace FurFresh_System.Controllers
 {
     public class HomeController : Controller
     {

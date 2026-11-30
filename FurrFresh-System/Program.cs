@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using FurrFresh_System.Data;
-using FurrFresh_System.Models;
+using FurFresh_System.Data;
+using FurFresh_System.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 

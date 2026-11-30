@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace FurrFresh_System.Models
+namespace FurFresh_System.Models
 {
     public class User
     {

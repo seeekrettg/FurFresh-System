@@ -4,11 +4,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using FurrFresh_System.Data;
+using FurFresh_System.Data;
 
 #nullable disable
 
-namespace FurrFresh_System.Migrations;
+namespace FurFresh_System.Migrations;
 
 [DbContext(typeof(AppDbContext))]
 [Migration("20261129200751_InitialCreate")]
@@ -24,7 +24,7 @@ partial class _20261129200751_InitialCreate
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-        modelBuilder.Entity("FurrFresh_System.Models.User", b =>
+        modelBuilder.Entity("FurFresh_System.Models.User", b =>
             {
                 var userId = b.Property<int>("UserId")
                     .ValueGeneratedOnAdd()

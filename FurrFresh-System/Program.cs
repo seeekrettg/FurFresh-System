@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using PawCare_System.Data;
-using PawCare_System.Models;
+using FurrFresh_System.Data;
+using FurrFresh_System.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 

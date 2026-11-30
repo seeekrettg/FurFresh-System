@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace PawCare_System.ViewModels
+namespace FurrFresh_System.ViewModels
 {
     public class RegisterViewModel
     {

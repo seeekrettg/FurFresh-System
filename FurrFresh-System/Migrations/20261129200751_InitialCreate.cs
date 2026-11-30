@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace PawCare_System.Migrations;
+namespace FurrFresh_System.Migrations;
 
 /// <inheritdoc />
 public partial class _20261129200751_InitialCreate : Migration

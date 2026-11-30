@@ -3,11 +3,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using PawCare_System.Data;
+using FurrFresh_System.Data;
 
 #nullable disable
 
-namespace PawCare_System.Migrations;
+namespace FurrFresh_System.Migrations;
 
 [DbContext(typeof(AppDbContext))]
 partial class AppDbContextModelSnapshot : ModelSnapshot
@@ -26,7 +26,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-        modelBuilder.Entity("PawCare_System.Models.User", b =>
+        modelBuilder.Entity("FurrFresh_System.Models.User", b =>
             {
                 var userId = b.Property<int>("UserId")
                     .ValueGeneratedOnAdd()

@@ -1,4 +1,4 @@
-namespace PawCare_System.Models
+namespace FurrFresh_System.Models
 {
     public class ErrorViewModel
     {

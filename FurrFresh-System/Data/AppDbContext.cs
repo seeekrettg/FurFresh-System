@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using PawCare_System.Models;
+using FurrFresh_System.Models;
 
-namespace PawCare_System.Data
+namespace FurrFresh_System.Data
 {
     public class AppDbContext : DbContext
     {

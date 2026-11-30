@@ -1,11 +1,11 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using PawCare_System.Data;
-using PawCare_System.Models;
-using PawCare_System.ViewModels;
+using FurrFresh_System.Data;
+using FurrFresh_System.Models;
+using FurrFresh_System.ViewModels;
 
-namespace PawCare_System.Controllers
+namespace FurrFresh_System.Controllers
 {
     public class AccountController : Controller
     {

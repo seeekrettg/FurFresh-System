@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
-using PawCare_System.Models;
+using FurFresh_System.Models;
 using System.Diagnostics;
 
-namespace PawCare_System.Controllers
+namespace FurFresh_System.Controllers
 {
     public class HomeController : Controller
     {

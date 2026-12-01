@@ -6,7 +6,7 @@ public class Appointment
     public int AppointmentId { get; set; }          // PK
 
     [Required]
-    public string UserId { get; set; } = string.Empty;   // FK
+    public int UserId { get; set; }    // FK
 
     public int PetId { get; set; }                  // FK
 

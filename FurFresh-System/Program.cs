@@ -35,8 +35,10 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
+
+app.UseAuthentication();
 app.UseAuthorization();
-app.UseAuthentication();    
+
 
 app.MapStaticAssets();
 
@@ -45,5 +47,24 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher<User>>();
 
+    if (!db.Users.Any(u => u.UserRole == Roles.Admin))
+    {
+        var admin = new User
+        {
+            FullName = "Admin",
+            Email = "admin@furfresh.com",
+            ContactNumber = "09000000000",
+            UserRole = Roles.Admin
+        };
+        admin.PasswordHash = hasher.HashPassword(admin, "Admin1234!");
+
+        db.Users.Add(admin);
+        db.SaveChanges();
+    }
+}
 app.Run();

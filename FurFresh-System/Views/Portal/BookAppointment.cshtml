@@ -1,0 +1,411 @@
+﻿@{
+    Layout = "~/Views/Shared/_PortalLayout.cshtml";
+    ViewData["Title"] = "Book Appointment";
+
+    // Frontend preview: choices travel in the query string. Replace with a ViewModel and POST later.
+    var query = Context.Request.Query;
+    string Get(string key, string fallback) => query.ContainsKey(key) ? query[key].ToString() : fallback;
+
+    var step = int.TryParse(Get("step", "1"), out var s) ? Math.Clamp(s, 1, 4) : 1;
+    var pets = new[]
+    {
+        (Name: "Milo", Species: "Dog", Details: "Shih Tzu • Small"),
+        (Name: "Pepper", Species: "Cat", Details: "Persian • Small")
+    };
+    var sizes = new[] { (Key: "small", Label: "Small (<3 kg)"), (Key: "medium", Label: "Medium (3–6 kg)"), (Key: "large", Label: "Large (6 kg+)") };
+    var packages = new[]
+    {
+        (Name: "Essential Care", Text: "Full bath, blow-dry, coat brushing, nail clipping, and ear cleaning.", Price: new[] { 425, 550, 640 }),
+        (Name: "Complete Care", Text: "Essential Care plus paw pad trim, cologne, and a basic trim.", Price: new[] { 550, 680, 810 }),
+        (Name: "Deluxe Care", Text: "Complete Care plus a special cut, nail filing, teeth brushing, tear stain wipe, and priority handling.", Price: new[] { 720, 890, 1020 })
+    };
+    var addons = new[]
+    {
+        (Name: "Dematting", Price: new[] { 200, 300, 400 }),
+        (Name: "Deshedding", Price: new[] { 150, 200, 300 }),
+        (Name: "Tear Stain Wipe", Price: new[] { 100, 100, 100 }),
+        (Name: "Whitening Shampoo", Price: new[] { 150, 150, 150 }),
+        (Name: "Teeth Brushing", Price: new[] { 150, 150, 150 }),
+        (Name: "Anal Sac", Price: new[] { 200, 200, 200 }),
+        (Name: "Nail Filing", Price: new[] { 150, 150, 150 }),
+        (Name: "Medicated Bath", Price: new[] { 250, 250, 250 })
+    };
+
+    var pet = pets.FirstOrDefault(p => p.Name == Get("pet", "Milo"));
+    if (pet.Name == null) { pet = pets[0]; }
+    var sizeIndex = Math.Max(0, Array.FindIndex(sizes, x => x.Key == Get("size", "small")));
+    var package = packages.FirstOrDefault(p => p.Name == Get("package", "Essential Care"));
+    if (package.Name == null) { package = packages[0]; }
+    // Step 1 sends repeated "addon" values; later steps carry them as one "addons" value.
+    var chosen = query["addon"]
+        .Select(x => x!)
+        .Concat(Get("addons", "").Split('|', StringSplitOptions.RemoveEmptyEntries))
+        .Distinct()
+        .ToList();
+    var picked = addons.Where(a => chosen.Contains(a.Name)).ToList();
+    var vitamin = chosen.Contains("Vitamin Added");
+    var total = package.Price[sizeIndex] + picked.Sum(a => a.Price[sizeIndex]) + (vitamin ? 50 : 0);
+    const int deposit = 150;
+
+    const int minYear = 2026;
+    const int maxYear = 2027;
+    var year = int.TryParse(Get("year", "2026"), out var y) ? Math.Clamp(y, minYear, maxYear) : 2026;
+    var month = int.TryParse(Get("month", "12"), out var m) ? Math.Clamp(m, 1, 12) : 12;
+    var daysInMonth = DateTime.DaysInMonth(year, month);
+    var firstDayOffset = (int)new DateTime(year, month, 1).DayOfWeek;
+    var day = int.TryParse(Get("day", "9"), out var d) ? Math.Clamp(d, 1, daysInMonth) : Math.Min(9, daysInMonth);
+    var time = Get("time", "09:00 AM");
+    var date = new DateTime(year, month, day);
+    var english = System.Globalization.CultureInfo.GetCultureInfo("en-US");
+    var schedule = $"{date.ToString("dddd, MMM d, yyyy", english)} • {time}";
+    var serviceItems = new[] { package.Name }.Concat(picked.Select(a => a.Name)).ToList();
+    if (vitamin) { serviceItems.Add("Vitamin Added"); }
+    var serviceLine = string.Join(" • ", serviceItems);
+    var petLine = $"{pet.Name} ({pet.Species} • {pet.Details})";
+    var reference = Get("reference", "");
+
+    var prevDate = new DateTime(year, month, 1).AddMonths(-1);
+    var nextDate = new DateTime(year, month, 1).AddMonths(1);
+    var canGoPrev = prevDate.Year >= minYear;
+    var canGoNext = nextDate.Year <= maxYear;
+
+    // Carries the current choices to another step.
+    Dictionary<string, string> Route(int toStep, int? toYear = null, int? toMonth = null, int? toDay = null, string? toTime = null)
+    {
+        var nextYear = Math.Clamp(toYear ?? year, minYear, maxYear);
+        var nextMonth = Math.Clamp(toMonth ?? month, 1, 12);
+        var maxDay = DateTime.DaysInMonth(nextYear, nextMonth);
+        var nextDay = Math.Clamp(toDay ?? day, 1, maxDay);
+        return new()
+        {
+            ["step"] = toStep.ToString(),
+            ["pet"] = pet.Name,
+            ["size"] = sizes[sizeIndex].Key,
+            ["package"] = package.Name,
+            ["year"] = nextYear.ToString(),
+            ["month"] = nextMonth.ToString(),
+            ["day"] = nextDay.ToString(),
+            ["time"] = toTime ?? time,
+            ["addons"] = string.Join("|", chosen)
+        };
+    }
+
+    var subtitle = step switch
+    {
+        1 => "Select your pet, grooming package, and optional add-ons.",
+        2 => "Select your preferred appointment date and time.",
+        3 => "Upload your deposit payment proof to confirm your booking.",
+        _ => "Your appointment request has been received and is pending verification."
+    };
+    var stepNames = new[] { ("Service & Pet", "Package & add-ons"), ("Date & Time", "Choose a schedule"), ("Deposit Payment", "Upload proof & confirm") };
+}
+
+<div class="portal-book">
+    <header class="portal-header">
+        <div>
+            <h1 class="portal-title">Book an Appointment</h1>
+            <p class="portal-subtitle">@subtitle</p>
+        </div>
+    </header>
+
+    <ol class="portal-card portal-steps">
+        @for (var i = 0; i < stepNames.Length; i++)
+        {
+            var number = i + 1;
+            <li class="portal-step @(number < step ? "done" : number == step ? "current" : "")" aria-current="@(number == step ? "step" : null)">
+                <span class="portal-step__dot">@(number < step ? "✓" : "0" + number)</span>
+                <span><strong>@stepNames[i].Item1</strong><small>@stepNames[i].Item2</small></span>
+            </li>
+        }
+    </ol>
+
+    @if (step == 1)
+    {
+        <form class="portal-wizard" method="get" asp-controller="Portal" asp-action="BookAppointment">
+            <input type="hidden" name="step" value="2" />
+            <input type="hidden" name="year" value="@year" />
+            <input type="hidden" name="month" value="@month" />
+            <input type="hidden" name="day" value="@day" />
+            <input type="hidden" name="time" value="@time" />
+
+            <div class="portal-book-grid">
+                <div class="portal-stack">
+                    <button type="button" class="btn portal-btn-outline align-self-start" data-bs-toggle="collapse" data-bs-target="#newPet" aria-expanded="false" aria-controls="newPet">+ Add a new pet</button>
+                    <div class="collapse" id="newPet">
+                        <section class="portal-card portal-panel">
+                            <h2 class="portal-card__title portal-card__title--dark">Add Pet</h2>
+                            <div class="portal-field">
+                                <label class="portal-label" for="petName">Name</label>
+                                <input class="form-control portal-input" id="petName" type="text" placeholder="Enter your pet's name" />
+                            </div>
+                            <div class="portal-field">
+                                <span class="portal-label">Type</span>
+                                <div class="portal-chips">
+                                    <label class="portal-chip"><input type="radio" name="newPetType" value="Dog" checked /><span>Dog</span></label>
+                                    <label class="portal-chip"><input type="radio" name="newPetType" value="Cat" /><span>Cat</span></label>
+                                </div>
+                            </div>
+                            <div class="portal-field">
+                                <label class="portal-label" for="petBreed">Breed</label>
+                                <input class="form-control portal-input" id="petBreed" type="text" placeholder="Enter pet's breed (e.g., Shih Tzu, Aspin)" />
+                            </div>
+                            <div class="portal-field">
+                                <span class="portal-label">Size</span>
+                                <div class="portal-chips">
+                                    @foreach (var size in new[] { "Small", "Medium", "Large", "XL", "XXL" })
+                                    {
+                                        <label class="portal-chip"><input type="radio" name="newPetSize" value="@size" checked="@(size == "Small")" /><span>@size</span></label>
+                                    }
+                                </div>
+                            </div>
+                            <button type="button" class="btn portal-btn">+ Add Pet</button>
+                        </section>
+                    </div>
+
+                    <h2 class="portal-section-title">My Pet (Select Pet to Book)</h2>
+                    @foreach (var p in pets)
+                    {
+                        <label class="portal-option">
+                            <input type="radio" name="pet" value="@p.Name" checked="@(p.Name == pet.Name)" />
+                            <span class="portal-option__body">
+                                <span class="portal-pet__name"><strong>@p.Name</strong><span class="portal-species portal-species--@p.Species.ToLower()">@p.Species</span></span>
+                                <small>@p.Details</small>
+                            </span>
+                        </label>
+                    }
+
+                    <label class="portal-section-title" for="note">Special Note (Optional)</label>
+                    <textarea class="form-control portal-input" id="note" rows="2" placeholder="Add any handling or grooming notes."></textarea>
+                </div>
+
+                <div class="portal-stack">
+                    <div class="portal-section-head portal-sizes">
+                        <h2 class="portal-section-title">Select Package</h2>
+                        <span class="portal-muted">Booking size:</span>
+                        @for (var i = 0; i < sizes.Length; i++)
+                        {
+                            <label class="portal-size"><input type="radio" id="size-@sizes[i].Key" name="size" value="@sizes[i].Key" checked="@(i == sizeIndex)" /><span>@sizes[i].Label</span></label>
+                        }
+                    </div>
+
+                    @foreach (var p in packages)
+                    {
+                        <label class="portal-option portal-priced" style="--s:@p.Price[0];--m:@p.Price[1];--l:@p.Price[2]">
+                            <input type="radio" name="package" value="@p.Name" checked="@(p.Name == package.Name)" />
+                            <span class="portal-option__body"><strong>@p.Name</strong><small>@p.Text</small></span>
+                            <span class="portal-price"><span class="for-small">₱@p.Price[0].ToString("N0")</span><span class="for-medium">₱@p.Price[1].ToString("N0")</span><span class="for-large">₱@p.Price[2].ToString("N0")</span></span>
+                        </label>
+                    }
+
+                    <h2 class="portal-section-title">Add-ons (Optional)</h2>
+                    <div class="portal-addons">
+                        @foreach (var a in addons)
+                        {
+                            <label class="portal-option portal-option--check portal-priced" style="--s:@a.Price[0];--m:@a.Price[1];--l:@a.Price[2]">
+                                <input type="checkbox" name="addon" value="@a.Name" checked="@chosen.Contains(a.Name)" />
+                                <span class="portal-option__body">@a.Name</span>
+                                <span class="portal-price"><span class="for-small">₱@a.Price[0]</span><span class="for-medium">₱@a.Price[1]</span><span class="for-large">₱@a.Price[2]</span></span>
+                            </label>
+                        }
+                        <label class="portal-option portal-option--check portal-addons__wide">
+                            <input type="checkbox" name="addon" value="Vitamin Added" checked="@vitamin" />
+                            <span class="portal-option__body">Vitamin Added</span>
+                            <span class="portal-price">₱50/vitamin/day</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="portal-bar">
+                <div><strong>Total: <span class="portal-total"></span></strong><small>Deposit due ₱@deposit</small></div>
+                <div class="portal-actions">
+                    <a class="btn portal-btn-outline" asp-controller="Portal" asp-action="Dashboard">Back</a>
+                    <button type="submit" class="btn portal-btn">Next: Date &amp; Time →</button>
+                </div>
+            </footer>
+        </form>
+    }
+    else if (step == 2)
+    {
+        <div class="portal-wizard">
+            <div class="portal-book-grid">
+                <section class="portal-card portal-panel align-self-start">
+                    <h2 class="portal-card__title portal-card__title--dark">Select Date</h2>
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        @if (canGoPrev)
+                        {
+                            <a class="btn btn-sm portal-btn-outline" asp-controller="Portal" asp-action="BookAppointment" asp-all-route-data="Route(2, toYear: prevDate.Year, toMonth: prevDate.Month)" aria-label="Previous month">←</a>
+                        }
+                        else
+                        {
+                            <span class="btn btn-sm portal-btn-outline disabled" aria-disabled="true">←</span>
+                        }
+                        <strong>@date.ToString("MMMM yyyy", english)</strong>
+                        @if (canGoNext)
+                        {
+                            <a class="btn btn-sm portal-btn-outline" asp-controller="Portal" asp-action="BookAppointment" asp-all-route-data="Route(2, toYear: nextDate.Year, toMonth: nextDate.Month)" aria-label="Next month">→</a>
+                        }
+                        else
+                        {
+                            <span class="btn btn-sm portal-btn-outline disabled" aria-disabled="true">→</span>
+                        }
+                    </div>
+                    <div class="d-flex gap-1 mb-2">
+                        @for (var yr = minYear; yr <= maxYear; yr++)
+                        {
+                            <a class="btn btn-sm @(yr == year ? "portal-btn" : "portal-btn-outline")" asp-controller="Portal" asp-action="BookAppointment" asp-all-route-data="Route(2, toYear: yr)">@yr</a>
+                        }
+                    </div>
+                    <div class="d-flex flex-wrap gap-1 mb-2">
+                        @for (var mo = 1; mo <= 12; mo++)
+                        {
+                            var shortMonth = new DateTime(year, mo, 1).ToString("MMM", english);
+                            <a class="btn btn-sm @(mo == month ? "portal-btn" : "portal-btn-outline")" asp-controller="Portal" asp-action="BookAppointment" asp-all-route-data="Route(2, toYear: year, toMonth: mo)">@shortMonth</a>
+                        }
+                    </div>
+                    <div class="portal-calendar">
+                        @foreach (var name in new[] { "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" })
+                        {
+                            <span class="portal-calendar__head">@name</span>
+                        }
+                        @for (var blank = 0; blank < firstDayOffset; blank++)
+                        {
+                            <span></span>
+                        }
+                        @for (var n = 1; n <= daysInMonth; n++)
+                        {
+                            <a class="@(n == day ? "active" : "")" asp-controller="Portal" asp-action="BookAppointment" asp-all-route-data="Route(2, toDay: n)">@n</a>
+                        }
+                    </div>
+                    <p>Selected: <strong>@date.ToString("dddd, MMMM d, yyyy", english)</strong></p>
+                </section>
+
+                <section class="portal-card portal-panel">
+                    <h2 class="portal-card__title portal-card__title--dark">Select Time Slot</h2>
+                    @foreach (var group in new[] { ("Morning", new[] { "08:00 AM", "09:00 AM", "10:00 AM", "11:00 AM" }), ("Afternoon", new[] { "01:00 PM", "02:00 PM", "03:00 PM", "04:00 PM", "05:00 PM", "06:00 PM" }) })
+                    {
+                        <h3 class="portal-group">@group.Item1</h3>
+                        <div class="portal-slots">
+                            @foreach (var slot in group.Item2)
+                            {
+                                if (slot is "11:00 AM" or "05:00 PM")
+                                {
+                                    <span class="portal-slot disabled" aria-disabled="true">@slot</span>
+                                }
+                                else
+                                {
+                                    <a class="portal-slot @(slot == time ? "active" : "")" asp-controller="Portal" asp-action="BookAppointment" asp-all-route-data="Route(2, toTime: slot)">@slot</a>
+                                }
+                            }
+                        </div>
+                    }
+                    <div class="portal-summary">
+                        <strong>Appointment Summary</strong>
+                        <p><b>Pet:</b> @petLine</p>
+                        <p><b>Package:</b> @serviceLine</p>
+                        <p><b>Schedule:</b> @schedule</p>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="portal-bar">
+                <div><strong>Total: ₱@total.ToString("N0")</strong><small>Deposit due ₱@deposit</small></div>
+                <div class="portal-actions">
+                    <a class="btn portal-btn-outline" asp-controller="Portal" asp-action="BookAppointment" asp-all-route-data="Route(1)">Back</a>
+                    <a class="btn portal-btn" asp-controller="Portal" asp-action="BookAppointment" asp-all-route-data="Route(3)">Next: Deposit Payment →</a>
+                </div>
+            </footer>
+        </div>
+    }
+    else if (step == 3)
+    {
+        <form class="portal-wizard" method="get" asp-controller="Portal" asp-action="BookAppointment">
+            @foreach (var item in Route(4))
+            {
+                <input type="hidden" name="@item.Key" value="@item.Value" />
+            }
+            <div class="portal-book-grid portal-book-grid--even">
+                <section class="portal-card portal-panel">
+                    <h2 class="portal-card__title portal-card__title--dark">Payment Details</h2>
+                    <p class="portal-muted">Send your deposit payment to the details below:</p>
+                    <div class="portal-pay"><strong>GCash: 0917-XXX-XXXX</strong><span>FURFRESH</span></div>
+                    <div class="portal-pay portal-pay--due"><strong>Deposit Amount Due: ₱@deposit</strong></div>
+                    <div class="portal-field">
+                        <label class="portal-label" for="reference">Reference Number</label>
+                        <input class="form-control portal-input" id="reference" name="reference" inputmode="numeric" placeholder="Enter your reference number" required />
+                    </div>
+                    <div class="portal-field">
+                        <label class="portal-label" for="proof">Proof of Payment</label>
+                        <input class="form-control portal-input" id="proof" name="proof" type="file" accept="image/*" />
+                    </div>
+                    <p class="portal-muted text-center">Booking will be marked pending until payment is verified.</p>
+                </section>
+
+                <section class="portal-card portal-panel align-self-start">
+                    <h2 class="portal-card__title portal-card__title--dark">Booking Summary</h2>
+                    <dl class="portal-lines">
+                        <div><dt>Pet</dt><dd>@petLine</dd></div>
+                        <div><dt>Package</dt><dd>@package.Name — ₱@package.Price[sizeIndex].ToString("N0")</dd></div>
+                        <div>
+                            <dt>Add-ons</dt>
+                            <dd>
+                                @foreach (var a in picked)
+                                {
+                                    <div>@a.Name — ₱@a.Price[sizeIndex]</div>
+                                }
+                                @if (vitamin)
+                                {
+                                    <div>Vitamin Added — ₱50/vitamin/day</div>
+                                }
+                                @if (chosen.Count == 0)
+                                {
+                                    <div>None</div>
+                                }
+                            </dd>
+                        </div>
+                        <div><dt>Schedule</dt><dd>@schedule</dd></div>
+                        <div class="portal-lines__total"><dt>Total Amount</dt><dd>₱@total.ToString("N0")</dd></div>
+                        <div class="portal-lines__due"><dt>Deposit Paid / Due Now</dt><dd>₱@deposit</dd></div>
+                        <div><dt>Remaining Balance (Pay at salon)</dt><dd>₱@((total - deposit).ToString("N0"))</dd></div>
+                    </dl>
+                    <p class="portal-note">Please settle the ₱@deposit deposit to secure your slot. The remaining balance is payable at the salon after grooming.</p>
+                </section>
+            </div>
+
+            <footer class="portal-bar">
+                <div><strong>Total: ₱@total.ToString("N0")</strong><small>Deposit due ₱@deposit</small></div>
+                <div class="portal-actions">
+                    <a class="btn portal-btn-outline" asp-controller="Portal" asp-action="BookAppointment" asp-all-route-data="Route(2)">Back</a>
+                    <button type="submit" class="btn portal-btn">Submit Booking</button>
+                </div>
+            </footer>
+        </form>
+    }
+    else
+    {
+        <section class="portal-card portal-panel portal-done">
+            <span class="portal-done__icon" aria-hidden="true">✓</span>
+            <h2 class="portal-card__title portal-card__title--dark">Appointment Request Submitted!</h2>
+            <div class="portal-actions justify-content-center">
+                <span class="portal-status portal-status--pending">Status: Pending Deposit Verification</span>
+                <span class="portal-status portal-status--info">Pending Verification</span>
+            </div>
+            <p class="portal-muted">Booking ID: #FF-2026-12048 • Thank you for choosing FURFRESH! Our team is reviewing your deposit payment. You will receive an email and notification once verified.</p>
+            <div class="portal-details">
+                <strong>Appointment Details</strong>
+                <dl class="portal-lines">
+                    <div><dt>Pet</dt><dd>@petLine</dd></div>
+                    <div><dt>Service</dt><dd>@serviceLine</dd></div>
+                    <div><dt>Schedule</dt><dd>@schedule</dd></div>
+                    <div><dt>Reference No.</dt><dd>@(reference == "" ? "201948520391" : reference)</dd></div>
+                    <div><dt>Deposit Paid</dt><dd>₱@deposit (Total: ₱@total.ToString("N0") • Balance at salon: ₱@((total - deposit).ToString("N0")))</dd></div>
+                </dl>
+            </div>
+            <p class="portal-note">Verification usually takes 10–30 minutes. You can check the status anytime under “Bookings” in your dashboard.</p>
+            <div class="portal-actions justify-content-center">
+                <a class="btn portal-btn" asp-controller="Portal" asp-action="Bookings">View My Bookings</a>
+                <a class="btn portal-btn-outline" asp-controller="Portal" asp-action="Dashboard">Go to Dashboard</a>
+            </div>
+        </section>
+    }
+</div>

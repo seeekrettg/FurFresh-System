@@ -80,7 +80,7 @@ namespace FurFresh_System.Controllers
             var email = vm.Email.Trim().ToLower();
             var user = await _db.Users.FirstOrDefaultAsync(u => u.Email == email);
 
-            if (user == null)
+            if (user == null || !user.IsActive)
             {
                 ModelState.AddModelError("", "Invalid email or password.");
                 return View(vm);

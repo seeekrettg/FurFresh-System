@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261213073139_RemoveVaccinationStatusFromPets";
+    public override string LastMigrationId => "20261213121904_SetUserIsActiveDefault";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -90,20 +90,21 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(100)
                     .HasColumnType("nvarchar(100)");
 
+                b.Property<string>("GroomingNotes")
+                    .HasColumnType("nvarchar(max)");
+
                 b.Property<bool>("IsArchived")
                     .HasColumnType("bit");
-
-                b.Property<string>("Notes")
-                    .HasColumnType("nvarchar(max)");
 
                 b.Property<string>("PetName")
                     .IsRequired()
                     .HasMaxLength(100)
                     .HasColumnType("nvarchar(100)");
 
-                b.Property<int>("PetSize")
+                b.Property<string>("PetSize")
+                    .IsRequired()
                     .HasMaxLength(100)
-                    .HasColumnType("int");
+                    .HasColumnType("nvarchar(100)");
 
                 b.Property<int>("UserId")
                     .HasColumnType("int");
@@ -134,6 +135,11 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("FullName")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
+
+                b.Property<bool>("IsActive")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasDefaultValue(true);
 
                 b.Property<string>("PasswordHash")
                     .IsRequired()

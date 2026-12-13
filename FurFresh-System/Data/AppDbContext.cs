@@ -22,6 +22,9 @@ namespace FurFresh_System.Data
             modelBuilder.Entity<User>()
                 .HasIndex(u => u.Email)
                 .IsUnique();
+            modelBuilder.Entity<User>()
+            .Property(u => u.IsActive)
+            .HasDefaultValue(true);
 
             modelBuilder.Entity<Appointment>()
                 .HasOne<User>()

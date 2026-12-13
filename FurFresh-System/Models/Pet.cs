@@ -18,8 +18,8 @@ namespace FurFresh_System.Models
         public string Breed { get; set; } = "";
 
         [Required, StringLength(maximumLength: 100)]        
-        public int PetSize { get; set; }
-        public string? Notes { get; set; } = "";
+        public string PetSize { get; set; } = "";
+        public string? GroomingNotes { get; set; } = "";
 
         public bool IsArchived { get; set; } = false;  
     }

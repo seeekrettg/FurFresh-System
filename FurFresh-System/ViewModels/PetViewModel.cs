@@ -17,11 +17,11 @@ namespace FurFresh_System.ViewModels
         public string PetBreed { get; set; } = "";
 
         [Required (ErrorMessage = "Size is required.")]
-        [StringLength(20)]
+        [RegularExpression("^(|Small|Medium|Large|Extra Large)$", ErrorMessage = "Please select a valid size.")]
         public string PetSize { get; set; } = "";
-        [Required]
-
+      
+      
         [StringLength(500)]
-        public string GroomingNotes { get; set; } = string.Empty;
+        public string? GroomingNotes { get; set; }
     }
 }

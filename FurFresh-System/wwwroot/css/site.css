@@ -1436,3 +1436,137 @@ body.auth-page {
         grid-template-columns: minmax(0, 1fr) auto;
     }
 }
+
+/* ==========================================================================
+   feature/profile-pets: Larger My Pets + Profile cards & typography
+   ========================================================================== */
+.portal-page .pp-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 40px 0 16px 6px;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 30px;
+}
+
+.portal-page .pp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 10px 0 0 6px;
+}
+
+.portal-page .pp-card {
+    min-height: 220px;
+    padding: 30px 32px;
+    border: 1px solid #e3e8ee;
+    border-radius: 20px;
+    box-shadow: 0 6px 18px rgba(35, 46, 60, 0.07);
+}
+
+.portal-page .pp-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #e3e8ee;
+}
+
+.portal-page .pp-card__name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.portal-page .pp-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 18px;
+    border: 1px solid #9db3cc;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--auth-primary);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 20px;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+    .portal-page .pp-btn-outline:hover {
+        background: var(--auth-primary);
+        color: #fff;
+    }
+
+.portal-page .pp-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 32px;
+    margin-top: 26px;
+}
+
+.portal-page .pp-card--wide {
+    min-height: 260px;
+    margin: 36px 0 0 6px;
+    padding: 32px 36px;
+    border-radius: 22px;
+}
+
+.portal-page .pp-card__intro {
+    padding-bottom: 22px;
+    border-bottom: 1px solid #e3e8ee;
+}
+
+.portal-page .pp-fields--profile {
+    gap: 26px 32px;
+    margin-top: 24px;
+}
+
+.portal-page .portal-content .pp-card .pp-card__intro h2 {
+    margin: 0;
+    padding: 0;
+    font: 600 26px/34px "Poppins", system-ui, sans-serif;
+    color: var(--auth-text);
+}
+
+.portal-page .portal-content .pp-card .pp-card__intro p {
+    margin: 6px 0 0;
+    padding: 0;
+    font: 400 15px/22px "Poppins", system-ui, sans-serif;
+    color: #4b5563;
+}
+
+.portal-page .portal-content .pp-card .pp-card__name h3 {
+    margin: 0;
+    font: 600 28px/36px "Poppins", system-ui, sans-serif;
+    color: var(--auth-text);
+}
+
+.portal-page .portal-content .pp-card .pp-label {
+    margin: 0;
+    font: 400 14px/20px "Poppins", system-ui, sans-serif;
+    color: #5f6b7a;
+}
+
+.portal-page .portal-content .pp-card .pp-value {
+    margin: 4px 0 0;
+    font: 500 18px/28px "Poppins", system-ui, sans-serif;
+    color: var(--auth-text);
+}
+
+@media (max-width: 991.98px) {
+    .portal-page .pp-section,
+    .portal-page .pp-grid,
+    .portal-page .pp-card--wide {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .portal-page .pp-grid,
+    .portal-page .pp-fields {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,34 @@
+﻿@{
+    Layout = "~/Views/Shared/_PortalLayout.cshtml";
+    ViewData["Title"] = "Profile";
+
+    // Static sample data matching User naming (frontend only)
+    var user = new
+    {
+        FirstName = "Theresa",
+        LastName = "Gilliam",
+        Email = "theresa.gilliam@example.com",
+        Phone = (string?)null // shows "Not added yet"
+    };
+}
+
+<div class="portal-header">
+    <div>
+        <h1 class="portal-title">Profile</h1>
+        <p class="portal-subtitle">View and update your personal and contact details.</p>
+    </div>
+    <a href="#" class="portal-btn btn">Edit Profile</a>
+</div>
+
+<article class="portal-card pp-card pp-card--wide">
+    <div class="pp-card__intro">
+        <h2>Personal information</h2>
+        <p>Keep your email and phone number up to date for appointment updates.</p>
+    </div>
+    <div class="pp-fields pp-fields--profile">
+        <div><div class="pp-label">First name</div><div class="pp-value">@user.FirstName</div></div>
+        <div><div class="pp-label">Last name</div><div class="pp-value">@user.LastName</div></div>
+        <div><div class="pp-label">Email address</div><div class="pp-value">@user.Email</div></div>
+        <div><div class="pp-label">Phone number</div><div class="pp-value">@(string.IsNullOrWhiteSpace(user.Phone) ? "Not added yet" : user.Phone)</div></div>
+    </div>
+</article>

@@ -1,0 +1,40 @@
+﻿@{
+    Layout = "~/Views/Shared/_PortalLayout.cshtml";
+    ViewData["Title"] = "My Pets";
+
+    // Static sample data (frontend only)
+    var pets = new[]
+    {
+        new { Name = "Milo", Type = "Dog", Breed = "Shih Tzu", Size = "Small" },
+        new { Name = "Pepper", Type = "Cat", Breed = "Persian", Size = "Small" }
+    };
+}
+
+<div class="portal-header">
+    <div>
+        <h1 class="portal-title">My Pets</h1>
+        <p class="portal-subtitle">Manage the pet profiles you use when booking grooming appointments.</p>
+    </div>
+    <a href="#" class="portal-btn btn">+ Add Pet</a>
+</div>
+
+<h2 class="pp-section">Saved pets <span class="portal-status">@pets.Length pets</span></h2>
+
+<div class="pp-grid">
+    @foreach (var p in pets)
+    {
+        <article class="portal-card pp-card">
+            <div class="pp-card__head">
+                <div class="pp-card__name">
+                    <h3>@p.Name</h3>
+                    <span class="portal-species portal-species--@p.Type.ToLower()">@p.Type</span>
+                </div>
+                <a href="#" class="pp-btn-outline">Edit Details</a>
+            </div>
+            <div class="pp-fields">
+                <div><div class="pp-label">Breed</div><div class="pp-value">@p.Breed</div></div>
+                <div><div class="pp-label">Size</div><div class="pp-value">@p.Size</div></div>
+            </div>
+        </article>
+    }
+</div>

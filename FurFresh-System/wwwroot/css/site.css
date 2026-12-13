@@ -1,38 +1,680 @@
-html {
-  font-size: 14px;
+/* ==========================================================================
+   FurFresh auth pages (Login / Create Account)
+   Sizes are in px so a site-wide html { font-size } cannot shift the layout.
+   ========================================================================== */
+:root {
+    --auth-bg: #f4faf8;
+    --auth-surface: #ffffff;
+    --auth-panel: #edf4fb;
+    --auth-input-bg: #ddebf8;
+    --auth-input-bg-soft: #edf4fb;
+    --auth-primary: #2f5c8e;
+    --auth-primary-hover: #254b75;
+    --auth-primary-text: #ddf0ff;
+    --auth-border: #3a6ea5;
+    --auth-text: #232e3c;
+    --auth-muted: #7a7a7a;
+    --auth-placeholder: #6b6b6b;
+    --auth-error: #d92d2d;
+    --auth-wave-back: #eaf4f7;
+    --auth-wave-front: #ddebf8;
 }
 
-@media (min-width: 768px) {
-  html {
+body.auth-page {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--auth-bg);
+    color: var(--auth-text);
+    font-family: "Poppins", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ---------- Background ---------- */
+.auth-page .portal-bubbles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+    .auth-page .portal-bubbles img {
+        position: absolute;
+        height: auto;
+        opacity: .7;
+    }
+
+.auth-page--login .portal-bubbles img:nth-child(1) {
+    width: 100px;
+    left: 43.2%;
+    top: -4.3%;
+}
+
+.auth-page--login .portal-bubbles img:nth-child(2) {
+    width: 96px;
+    left: 91.1%;
+    top: 1.2%;
+}
+
+.auth-page--login .portal-bubbles img:nth-child(3) {
+    width: 30px;
+    left: 18.5%;
+    top: 8.6%;
+}
+
+.auth-page--login .portal-bubbles img:nth-child(4) {
+    width: 61px;
+    left: 1.7%;
+    top: 21.6%;
+}
+
+.auth-page--login .portal-bubbles img:nth-child(5) {
+    width: 110px;
+    left: 86.3%;
+    top: 40%;
+}
+
+.auth-page--login .portal-bubbles img:nth-child(6) {
+    width: 51px;
+    left: .7%;
+    top: 82%;
+}
+
+.auth-page--login .portal-bubbles img:nth-child(7) {
+    width: 84px;
+    left: 92.8%;
+    top: 81.6%;
+}
+
+.auth-page--register .portal-bubbles img:nth-child(1) {
+    width: 100px;
+    left: 43.2%;
+    top: -4.3%;
+}
+
+.auth-page--register .portal-bubbles img:nth-child(2) {
+    width: 96px;
+    left: 91.1%;
+    top: 1.2%;
+}
+
+.auth-page--register .portal-bubbles img:nth-child(3) {
+    width: 130px;
+    left: 82.9%;
+    top: 2.5%;
+}
+
+.auth-page--register .portal-bubbles img:nth-child(4) {
+    width: 30px;
+    left: 18.5%;
+    top: 8.6%;
+}
+
+.auth-page--register .portal-bubbles img:nth-child(5) {
+    width: 61px;
+    left: .25%;
+    top: 13.8%;
+}
+
+.auth-page--register .portal-bubbles img:nth-child(6) {
+    width: 130px;
+    left: 95.4%;
+    top: 41.7%;
+}
+
+.auth-page--register .portal-bubbles img:nth-child(7) {
+    width: 51px;
+    left: .7%;
+    top: 82%;
+}
+
+.auth-page--register .portal-bubbles img:nth-child(8) {
+    width: 84px;
+    left: 92.8%;
+    top: 81.6%;
+}
+
+.auth-wave {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 160px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.auth-wave__back {
+    fill: var(--auth-wave-back);
+}
+
+.auth-wave__front {
+    fill: var(--auth-wave-front);
+}
+
+/* ---------- Back button ---------- */
+.auth-back {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 32px;
+    padding: 0 11px 0 9px;
+    border: 1px solid #000;
+    border-radius: 999px;
+    color: #000;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+    .auth-back:hover {
+        background: var(--auth-surface);
+        color: #000;
+    }
+
+/* ---------- Shell and card ---------- */
+.auth-shell {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 64px 24px;
+}
+/* The back link sits above this layer on short or narrow screens. */
+.auth-card {
+    display: flex;
+    width: 100%;
+    max-width: 1226px;
+    min-height: 791px;
+    background: var(--auth-surface);
+    border-radius: 24px;
+    box-shadow: 0 8px 28px rgba(35, 46, 60, .14);
+}
+
+.auth-page--register .auth-card {
+    max-width: 1238px;
+}
+
+.auth-image-panel {
+    position: relative;
+    flex: 0 0 50.7%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--auth-panel);
+    border-radius: 24px;
+}
+
+.auth-page--register .auth-image-panel {
+    flex-basis: 50.25%;
+}
+
+.auth-wordmark {
+    position: absolute;
+    top: 32px;
+    z-index: 1;
+    color: #000;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.auth-page--login .auth-wordmark {
+    right: 45px;
+}
+
+.auth-page--register .auth-wordmark {
+    top: 30px;
+    left: 38px;
+}
+
+.auth-image-slot {
+    color: #000;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.auth-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.auth-form-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+}
+
+.auth-page--login .auth-form-panel {
+    padding: 150px 82px 44px 104px;
+}
+    /* Figma places the login block 30px lower when the error banner shows. */
+    .auth-page--login .auth-form-panel:has(.auth-alert) {
+        padding-top: 180px;
+    }
+
+.auth-page--register .auth-form-panel {
+    padding: 73px 102px 16px 96px;
+}
+
+.auth-form,
+.auth-title {
+    width: 100%;
+    max-width: 418px;
+}
+
+/* ---------- Text ---------- */
+.auth-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 36px;
+    text-align: center;
+}
+
+.auth-page--register .auth-title {
+    color: #000;
+}
+
+.auth-subtitle {
+    margin: 6px 0 0;
+    color: var(--auth-muted);
+    line-height: 21px;
+}
+
+.auth-section-title {
+    margin: 0;
+    color: #000;
     font-size: 16px;
-  }
+    font-weight: 700;
+    line-height: 24px;
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+.auth-section-subtitle {
+    margin: 0;
+    color: var(--auth-muted);
+    font-size: 12px;
+    line-height: 18px;
 }
 
-.navbar-light .navbar-brand:focus-visible, .navbar-light .navbar-nav .nav-link:focus-visible {
-  outline: 2px solid #212529;
-  outline-offset: 2px;
-  border-radius: 2px;
-  box-shadow: none;
+/* ---------- Alert ---------- */
+.auth-page--login .auth-alert-slot {
+    min-height: 79px;
 }
 
-html {
-  position: relative;
-  min-height: 100%;
+.auth-page--register .auth-alert-slot {
+    min-height: 64px;
 }
 
-body {
-  margin-bottom: 60px;
+.auth-alert {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 40px;
+    border: 1.5px solid var(--auth-error);
+    border-radius: 12px;
+    color: var(--auth-error);
+    font-size: 13px;
+    font-weight: 500;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+    .auth-alert ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+.auth-page--login .auth-alert {
+    position: relative;
+    top: 29px;
+    left: -2px;
+    padding: 8px 14px 8px 19px;
+}
+/* Wider than the 418px column, as in Figma. */
+.auth-page--register .auth-alert {
+    position: relative;
+    top: 8px;
+    width: max-content;
+    max-width: calc(100% + 26px);
+    padding: 8px 8px 8px 11px;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+/* ---------- Fields ---------- */
+.auth-label {
+    display: block;
+    margin: 0;
+    font-weight: 500;
+    line-height: 21px;
+}
+
+.auth-page--login .auth-label[for="Email"] {
+    margin-bottom: 8px;
+}
+
+.auth-page--login .auth-label[for="Password"] {
+    margin-bottom: 3px;
+}
+
+.auth-page--login .auth-message-slot {
+    min-height: 30px;
+}
+
+.auth-page--register .auth-label {
+    margin: 0 0 2px 2px;
+    color: #000;
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.auth-page--register span.auth-label {
+    margin-top: 16px;
+}
+
+.auth-page--register label[for="Email"] {
+    margin-top: 12px;
+}
+
+.auth-page--register label[for="PhoneNumber"] {
+    margin: 8px 0 2px;
+}
+
+.auth-page--register label[for="Password"] {
+    margin: 10px 0 0 2px;
+}
+
+.auth-page--register label[for="ConfirmPassword"] {
+    margin-bottom: 0;
+}
+
+.auth-page--register .auth-message-slot {
+    min-height: 31px;
+}
+
+.auth-page--register .auth-field + .auth-field .auth-message-slot {
+    min-height: 37px;
+}
+
+.auth-name-row {
+    --bs-gutter-x: 8px;
+}
+
+.auth-input.form-control {
+    height: 46px;
+    min-height: 46px;
+    padding: 0 17px;
+    background-color: var(--auth-input-bg);
+    border: 1px solid var(--auth-border);
+    border-radius: 10px;
+    color: var(--auth-text);
+    font-size: 13px;
+}
+
+.auth-page--register .auth-input.form-control {
+    height: 47px;
+    padding: 0 15px;
+    background-color: var(--auth-input-bg-soft);
+    border-color: var(--auth-primary);
+}
+
+.auth-input.form-control::placeholder {
+    color: var(--auth-placeholder);
+}
+
+.auth-input.form-control:focus {
+    border-color: var(--auth-primary);
+    box-shadow: 0 0 0 3px rgba(47, 92, 142, .25);
+}
+
+.auth-password {
+    position: relative;
+}
+
+    .auth-password .auth-input.form-control {
+        padding-right: 68px;
+    }
+
+.auth-toggle {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    transform: translateY(-50%);
+    padding: 4px 6px;
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    color: var(--auth-placeholder);
+    font: 500 13px/20px "Poppins", system-ui, sans-serif;
+}
+
+.auth-page--register .auth-toggle {
+    right: 3px;
+}
+
+.auth-toggle:focus-visible {
+    outline: 2px solid var(--auth-primary);
+}
+
+/* ---------- Validation ---------- */
+.auth-input.form-control.input-validation-error,
+.auth-input.form-control.auth-input--error {
+    border-color: var(--auth-error);
+}
+/* Figma reds the Email and Password placeholders, but not Confirm Password. */
+#Email.auth-input--error::placeholder,
+.auth-page--register #Password.input-validation-error::placeholder {
+    color: var(--auth-error);
+}
+
+.auth-page--register .auth-input.input-validation-error + .auth-toggle {
+    color: var(--auth-error);
+}
+
+.auth-error {
+    display: block;
+    color: var(--auth-error);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 16px;
+}
+
+    .auth-error.field-validation-valid {
+        display: none;
+    }
+
+.auth-message-slot .auth-error {
+    padding-top: 6px;
+}
+
+.auth-help {
+    display: block;
+    padding: 4px 0 0 6px;
+    color: var(--auth-muted);
+    font-size: 11px;
+    line-height: 16px;
+}
+
+.auth-message-slot:has(.field-validation-error) .auth-help {
+    display: none;
+}
+
+/* ---------- Remember me / Forgot ---------- */
+.auth-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 9px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
+}
+
+.auth-check.form-check {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    min-height: 0;
+    padding-left: 12px;
+}
+
+.auth-check .form-check-input {
+    float: none;
+    width: 12px;
+    height: 12px;
+    margin: 0;
+    border: 1px solid #000;
+    border-radius: 2px;
+}
+
+    .auth-check .form-check-input:checked {
+        background-color: var(--auth-primary);
+        border-color: var(--auth-primary);
+    }
+
+.auth-forgot {
+    position: relative;
+    top: 3px;
+    color: #000;
+    text-decoration: none;
+}
+
+    .auth-forgot:hover {
+        color: var(--auth-primary);
+        text-decoration: underline;
+    }
+
+/* ---------- Submit and switch link ---------- */
+.auth-submit.btn {
+    width: 100%;
+    height: 46px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--auth-primary);
+    color: var(--auth-primary-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.auth-page--login .auth-submit.btn {
+    margin-top: 37px;
+}
+
+.auth-page--register .auth-submit.btn {
+    height: 44px;
+    font-size: 16px;
+}
+
+.auth-submit.btn:hover,
+.auth-submit.btn:active {
+    background: var(--auth-primary-hover);
+    color: #fff;
+}
+
+.auth-submit.btn:focus-visible {
+    background: var(--auth-primary-hover);
+    box-shadow: 0 0 0 3px rgba(47, 92, 142, .35);
+}
+
+.auth-switch {
+    margin: auto 0 0;
+    color: var(--auth-muted);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    text-align: center;
+}
+
+.auth-page--login .auth-switch {
+    position: relative;
+    left: -10px;
+}
+
+.auth-page--register .auth-switch {
+    margin-top: 23px;
+}
+
+.auth-switch a {
+    color: inherit;
+    text-decoration: none;
+}
+
+    .auth-switch a:hover {
+        color: var(--auth-primary);
+        text-decoration: underline;
+    }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 991.98px) {
+    .auth-card {
+        flex-direction: column;
+        max-width: 520px !important;
+        min-height: 0;
+    }
+
+    .auth-image-panel,
+    .auth-page--register .auth-image-panel {
+        order: -1;
+        flex: 0 0 180px;
+    }
+
+    .auth-page--login .auth-wordmark {
+        top: 20px;
+        right: 24px;
+    }
+
+    .auth-page--register .auth-wordmark {
+        top: 20px;
+        left: 24px;
+    }
+
+    .auth-page--login .auth-form-panel,
+    .auth-page--login .auth-form-panel:has(.auth-alert),
+    .auth-page--register .auth-form-panel {
+        padding: 32px 24px;
+    }
+
+    .auth-page--login .auth-alert-slot {
+        min-height: 0;
+        padding: 20px 0;
+    }
+
+    .auth-page--login .auth-alert {
+        position: static;
+    }
+
+    .auth-page--register .auth-alert {
+        position: static;
+        width: auto;
+        max-width: 100%;
+        margin: 8px 0 12px;
+    }
+
+    .auth-page--login .auth-switch {
+        left: 0;
+        margin-top: 24px;
+    }
+}
+
+/* ---------- Card size (desktop) ---------- */
+/* 1 = original Figma size. Lower is smaller. */
+:root {
+    --auth-scale: .85;
+}
+
+@media (min-width: 992px) {
+    .auth-card {
+        zoom: var(--auth-scale);
+    }
 }

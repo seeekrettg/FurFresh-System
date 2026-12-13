@@ -19,10 +19,6 @@ namespace FurFresh_System.Models
 
         [Required, StringLength(maximumLength: 100)]        
         public int PetSize { get; set; }
-
-        [Required, StringLength(maximumLength: 100)]
-        public string VaccinationStatus { get; set; } = "";
-
         public string? Notes { get; set; } = "";
 
         public bool IsArchived { get; set; } = false;  

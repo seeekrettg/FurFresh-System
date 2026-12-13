@@ -1,34 +1,56 @@
 ﻿@{
     Layout = "~/Views/Shared/_PortalLayout.cshtml";
     ViewData["Title"] = "Profile";
-
-    // Static sample data matching User naming (frontend only)
-    var user = new
-    {
-        FirstName = "Theresa",
-        LastName = "Gilliam",
-        Email = "theresa.gilliam@example.com",
-        Phone = (string?)null // shows "Not added yet"
-    };
 }
 
-<div class="portal-header">
+<header class="portal-header">
     <div>
         <h1 class="portal-title">Profile</h1>
-        <p class="portal-subtitle">View and update your personal and contact details.</p>
+        <p class="portal-subtitle">Review your account details and contact information.</p>
     </div>
-    <a href="#" class="portal-btn btn">Edit Profile</a>
-</div>
+</header>
 
-<article class="portal-card pp-card pp-card--wide">
-    <div class="pp-card__intro">
-        <h2>Personal information</h2>
-        <p>Keep your email and phone number up to date for appointment updates.</p>
+<div class="portal-body">
+    <div class="portal-two">
+        <section class="portal-card portal-panel">
+            <div class="portal-card__head portal-divider">
+                <h2 class="portal-card__title portal-card__title--dark">Account Information</h2>
+                <button type="button" class="btn portal-btn-small" data-bs-toggle="collapse" data-bs-target="#editProfilePanel" aria-expanded="false" aria-controls="editProfilePanel">Edit</button>
+            </div>
+            <dl class="portal-fields">
+                <div><dt>Full Name</dt><dd>Theresa Gilliam Mayo</dd></div>
+                <div><dt>Email</dt><dd>theresa@example.com</dd></div>
+                <div><dt>Phone Number</dt><dd>0917-123-4567</dd></div>
+                <div><dt>Preferred Branch</dt><dd>FurFresh Main Salon</dd></div>
+            </dl>
+        </section>
+
+        <section class="portal-card portal-panel">
+            <h2 class="portal-card__title portal-card__title--dark portal-divider">Security</h2>
+            <p class="portal-muted">Keep your account protected by updating your password periodically.</p>
+            <div class="portal-actions justify-content-start">
+                <button type="button" class="btn portal-btn-outline">Change Password</button>
+            </div>
+        </section>
     </div>
-    <div class="pp-fields pp-fields--profile">
-        <div><div class="pp-label">First name</div><div class="pp-value">@user.FirstName</div></div>
-        <div><div class="pp-label">Last name</div><div class="pp-value">@user.LastName</div></div>
-        <div><div class="pp-label">Email address</div><div class="pp-value">@user.Email</div></div>
-        <div><div class="pp-label">Phone number</div><div class="pp-value">@(string.IsNullOrWhiteSpace(user.Phone) ? "Not added yet" : user.Phone)</div></div>
+
+    <div class="collapse mt-4" id="editProfilePanel">
+        <section class="portal-card portal-panel">
+            <h2 class="portal-card__title portal-card__title--dark">Update Profile</h2>
+            <div class="portal-fields">
+                <div class="portal-field">
+                    <label class="portal-label" for="profileName">Full Name</label>
+                    <input class="form-control portal-input" id="profileName" type="text" value="Theresa Gilliam Mayo" />
+                </div>
+                <div class="portal-field">
+                    <label class="portal-label" for="profilePhone">Phone Number</label>
+                    <input class="form-control portal-input" id="profilePhone" type="tel" value="0917-123-4567" />
+                </div>
+            </div>
+            <div class="portal-actions">
+                <button type="button" class="btn portal-btn-outline" data-bs-toggle="collapse" data-bs-target="#editProfilePanel">Cancel</button>
+                <button type="button" class="btn portal-btn">Save Changes</button>
+            </div>
+        </section>
     </div>
-</article>
+</div>

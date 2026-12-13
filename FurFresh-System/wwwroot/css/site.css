@@ -679,6 +679,7 @@ body.auth-page {
     }
 }
 
+
 /* ==========================================================================
    FurFresh customer portal (everything is scoped under .portal-page)
    Needs the --auth-* variables from the auth styles.
@@ -1338,4 +1339,100 @@ body.auth-page {
         .portal-page .portal-row .portal-link {
             justify-self: end;
         }
+}
+
+/* Larger, thicker sidebar menu */
+.portal-page {
+    --portal-sidebar: 300px;
+}
+
+    .portal-page .portal-nav {
+        gap: 8px;
+    }
+
+    .portal-page .portal-nav__link {
+        padding: 22px 22px;
+        border-radius: 20px;
+        font-size: 20px;
+    }
+
+    /* Log out matches the other menu items */
+    .portal-page .portal-logout {
+        text-align: left;
+    }
+
+        .portal-page .portal-logout button {
+            display: flex;
+            width: 100%;
+            padding: 22px;
+            border-radius: 20px;
+            font-size: 20px;
+            font-weight: 500;
+            line-height: 23px;
+        }
+
+    /* Bigger logo, and dashboard text the same size as the sidebar menu */
+    .portal-page .portal-sidebar__inner .portal-brand {
+        font-size: 40px;
+        line-height: 48px;
+    }
+
+    .portal-page .portal-subtitle,
+    .portal-page .portal-banner,
+    .portal-page .portal-eyebrow,
+    .portal-page .portal-next__date,
+    .portal-page .portal-link,
+    .portal-page .portal-status,
+    .portal-page .portal-species,
+    .portal-page .portal-row,
+    .portal-page .portal-pet__details,
+    .portal-page .portal-muted,
+    .portal-page .portal-btn.btn,
+    .portal-page .portal-btn-outline.btn {
+        font-size: 20px;
+        line-height: 1.5;
+    }
+
+    .portal-page .portal-pet__name,
+    .portal-page .portal-empty__title {
+        font-size: 22px;
+        line-height: 1.4;
+    }
+
+    .portal-page .portal-card__title,
+    .portal-page .portal-next__title {
+        font-size: 26px;
+        line-height: 1.4;
+    }
+
+    .portal-page .portal-title {
+        font-size: 34px;
+        line-height: 1.3;
+    }
+
+    .portal-page .portal-banner {
+        max-width: 760px;
+    }
+
+    .portal-page .portal-species {
+        padding: 0 10px;
+    }
+
+    .portal-page .portal-row {
+        grid-template-columns: 140px minmax(0, 1fr) auto auto;
+        min-height: 58px;
+    }
+
+    .portal-page .portal-empty__pets .portal-muted {
+        max-width: 360px;
+    }
+
+@media (max-width: 575.98px) {
+    .portal-page .portal-title {
+        font-size: 24px;
+    }
+
+    .portal-page .portal-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
 }

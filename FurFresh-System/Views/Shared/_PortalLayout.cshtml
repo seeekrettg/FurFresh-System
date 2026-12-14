@@ -52,12 +52,12 @@
                 }
             </nav>
 
-            <form class="portal-logout" asp-controller="Account" asp-action="Logout" method="post">
-                <button type="submit">
+            <div class="portal-logout">
+                <button type="button" data-open-modal="logoutModal">
                     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2h8v14H8M12 9H1M5 5L1 9l4 4" /></svg>
                     Log out
                 </button>
-            </form>
+            </div>
         </div>
     </aside>
 
@@ -67,7 +67,10 @@
         </div>
     </main>
 
+    <partial name="~/Views/Modals/_LogoutModal.cshtml" />
+
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
+    <script src="~/js/site.js" asp-append-version="true"></script>
 </body>
 </html>

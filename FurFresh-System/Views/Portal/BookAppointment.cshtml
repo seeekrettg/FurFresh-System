@@ -47,8 +47,7 @@
         .Distinct()
         .ToList();
     var picked = addons.Where(a => chosen.Contains(a.Name)).ToList();
-    var vitamin = chosen.Contains("Vitamin Added");
-    var hasService = hasPackage || picked.Count > 0 || vitamin;
+    var hasService = hasPackage || picked.Count > 0;
 
     if (step > 1 && (!hasPet || !hasService))
     {
@@ -56,7 +55,7 @@
     }
 
     var packagePrice = hasPackage ? package.Price[sizeIndex] : 0;
-    var total = packagePrice + picked.Sum(a => a.Price[sizeIndex]) + (vitamin ? 50 : 0);
+    var total = packagePrice + picked.Sum(a => a.Price[sizeIndex]);
     const int deposit = 150;
 
     const int minYear = 2026;
@@ -73,7 +72,6 @@
     var serviceItems = new List<string>();
     if (hasPackage) { serviceItems.Add(package.Name!); }
     serviceItems.AddRange(picked.Select(a => a.Name));
-    if (vitamin) { serviceItems.Add("Vitamin Added"); }
     var serviceLine = serviceItems.Count > 0 ? string.Join(" • ", serviceItems) : "None";
     var petLine = hasPet ? $"{pet.Name} ({pet.Species} • {pet.Details})" : "None";
     var reference = Get("reference", "");
@@ -215,17 +213,12 @@
                     <div class="portal-addons">
                         @foreach (var a in addons)
                         {
-                            <label class="portal-option portal-option--check portal-priced" style="--s:@a.Price[0];--m:@a.Price[1];--l:@a.Price[2]">
+                            <label class="portal-option portal-priced" style="--s:@a.Price[0];--m:@a.Price[1];--l:@a.Price[2]">
                                 <input type="checkbox" name="addon" value="@a.Name" checked="@chosen.Contains(a.Name)" />
                                 <span class="portal-option__body">@a.Name</span>
                                 <span class="portal-price"><span class="for-small">₱@a.Price[0]</span><span class="for-medium">₱@a.Price[1]</span><span class="for-large">₱@a.Price[2]</span></span>
                             </label>
                         }
-                        <label class="portal-option portal-option--check portal-addons__wide">
-                            <input type="checkbox" name="addon" value="Vitamin Added" checked="@vitamin" />
-                            <span class="portal-option__body">Vitamin Added</span>
-                            <span class="portal-price">₱50/vitamin/day</span>
-                        </label>
                     </div>
                 </div>
             </div>
@@ -245,47 +238,24 @@
 
         <script>
             (() => {
-                const form = document.querySelector('.portal-wizard');
-                const petInputs = Array.from(document.querySelectorAll('input[type="radio"][name="pet"]'));
-                const packageInputs = Array.from(document.querySelectorAll('input[type="radio"][name="package"]'));
-                const addonInputs = Array.from(document.querySelectorAll('input[type="checkbox"][name="addon"]'));
-                const nextBtn = document.getElementById('step1NextBtn');
-                const msg = document.getElementById('step1ValidationMsg');
-
-                if (!(form instanceof HTMLFormElement) || !(nextBtn instanceof HTMLButtonElement)) return;
-
-                const btn = nextBtn;
-
-                function isChecked(el) {
-                    return el instanceof HTMLInputElement && el.checked;
-                }
-
-                function hasSelection() {
-                    const petOk = petInputs.some(isChecked);
-                    const serviceOk = packageInputs.some(isChecked) || addonInputs.some(isChecked);
-                    return petOk && serviceOk;
-                }
-
                 function syncNextState() {
-                    const valid = hasSelection();
-                    btn.disabled = !valid;
-                    btn.setAttribute('aria-disabled', String(!valid));
-                    btn.style.opacity = valid ? '' : '0.5';
-                    btn.style.pointerEvents = valid ? '' : 'none';
+                    const el = document.getElementById('step1NextBtn');
+                    const nextBtn = el instanceof HTMLButtonElement ? el : null;
+                    const msg = document.getElementById('step1ValidationMsg');
+                    if (!nextBtn) return;
+
+                    const petOk = !!document.querySelector('input[name="pet"]:checked');
+                    const serviceOk = !!document.querySelector('input[name="package"]:checked, input[name="addon"]:checked');
+                    const valid = petOk && serviceOk;
+
+                    nextBtn.disabled = !valid;
+                    nextBtn.setAttribute('aria-disabled', String(!valid));
+                    nextBtn.style.opacity = valid ? '' : '0.5';
+                    nextBtn.style.pointerEvents = valid ? '' : 'none';
                     if (valid && msg) msg.style.display = 'none';
                 }
 
-                form.addEventListener('change', syncNextState);
-
-                form.addEventListener('submit', (e) => {
-                    if (!hasSelection()) {
-                        e.preventDefault();
-                        e.stopImmediatePropagation();
-                        if (msg) msg.style.display = 'block';
-                        syncNextState();
-                    }
-                }, true);
-
+                document.addEventListener('change', syncNextState);
                 syncNextState();
             })();
         </script>
@@ -417,10 +387,6 @@
                                 @foreach (var a in picked)
                                 {
                                     <div>@a.Name — ₱@a.Price[sizeIndex]</div>
-                                }
-                                @if (vitamin)
-                                {
-                                    <div>Vitamin Added — ₱50/vitamin/day</div>
                                 }
                                 @if (chosen.Count == 0)
                                 {

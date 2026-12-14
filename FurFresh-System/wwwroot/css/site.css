@@ -3080,9 +3080,9 @@ dialog.ff-modal.ff-modal--forgot[open] {
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    width: min(440px, calc(100vw - 32px)) !important;
-    max-width: 440px !important;
-    min-height: 290px !important;
+    width: min(450px, calc(100vw - 32px)) !important;
+    max-width: 450px !important;
+    min-height: fit-content content !important;
     padding: 44px 48px !important;
     border: none !important;
     border-radius: 26px !important;
@@ -3152,17 +3152,17 @@ dialog.ff-modal.ff-modal--forgot[open] {
         background: #21496b !important;
     }
 
-/* Forgot Password modal — square, larger text, button pushed lower */
-dialog.ff-modal[open]:not(:has(form)) {
+/* Forgot Password modal — larger size, centered content */
+dialog.ff-modal[open]:not(:has(form)):not(#bookingDetailsModal) {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    width: min(500 px, calc(100vw - 32px)) !important;
-    max-width: 480px !important;
-    height: 360px !important;
+    width: min(560px, calc(100vw - 32px)) !important;
+    max-width: 560px !important;
+    height: 430px !important;
     min-height: 0 !important;
-    padding: 32px 28px !important;
+    padding: 40px 36px !important;
     border: none !important;
     border-radius: 24px !important;
     background: #fff !important;
@@ -3170,40 +3170,43 @@ dialog.ff-modal[open]:not(:has(form)) {
     text-align: center !important;
 }
 
-    dialog.ff-modal[open]:not(:has(form)) :is(h1, h2, h3, .ff-modal__title) {
+    dialog.ff-modal[open]:not(:has(form)):not(#bookingDetailsModal) :is(h1, h2, h3, .ff-modal__title) {
+        width: 100% !important;
         margin: 0 0 20px !important;
+        padding: 0 !important;
         color: #000 !important;
-        font-size: 28px !important;
+        font-size: 31px !important;
         font-weight: 700 !important;
         line-height: 1.25 !important;
+        text-align: center !important;
     }
 
-    dialog.ff-modal[open]:not(:has(form)) p {
+    dialog.ff-modal[open]:not(:has(form)):not(#bookingDetailsModal) p {
         margin: 0 0 16px !important;
+        padding: 0 !important;
+        background: none !important;
         color: #111827 !important;
-        font-size: 17.5px !important;
+        font-size: 19px !important;
         font-weight: 500 !important;
         line-height: 1.5 !important;
-        background: none !important;
-        padding: 0 !important;
     }
 
-    dialog.ff-modal[open]:not(:has(form)) :is(a, .ff-forgot__email, p:has(+ [data-close-modal])) {
+    dialog.ff-modal[open]:not(:has(form)):not(#bookingDetailsModal) :is(a, .ff-forgot__email, p:has(+ [data-close-modal])) {
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
         margin: 10px 0 0 !important;
-        padding: 9px 20px !important;
+        padding: 11px 24px !important;
         border-radius: 999px !important;
         background: #eef6fc !important;
         color: #2b5b84 !important;
-        font-size: 16.5px !important;
+        font-size: 18px !important;
         font-weight: 500 !important;
         line-height: 1.2 !important;
         text-decoration: none !important;
     }
 
-    dialog.ff-modal[open]:not(:has(form)) [data-close-modal]:not(.ff-modal__close) {
+    dialog.ff-modal[open]:not(:has(form)):not(#bookingDetailsModal) [data-close-modal]:not(.ff-modal__close) {
         position: static !important;
         top: auto !important;
         right: auto !important;
@@ -3212,21 +3215,53 @@ dialog.ff-modal[open]:not(:has(form)) {
         justify-content: center !important;
         width: fit-content !important;
         min-width: fit-content !important;
-        height: 40px !important;
-        min-height: 40px !important;
+        height: 44px !important;
+        min-height: 44px !important;
         margin: 38px 0 0 !important;
-        padding: 0 28px !important;
+        padding: 0 32px !important;
         border: none !important;
         border-radius: 999px !important;
         background: #2b5b84 !important;
         color: #fff !important;
-        font-size: 16px !important;
+        font-size: 17px !important;
         font-weight: 500 !important;
         line-height: 1 !important;
         white-space: nowrap !important;
         cursor: pointer !important;
     }
 
-        dialog.ff-modal[open]:not(:has(form)) [data-close-modal]:not(.ff-modal__close):hover {
+        dialog.ff-modal[open]:not(:has(form)):not(#bookingDetailsModal) [data-close-modal]:not(.ff-modal__close):hover {
             background: #21496b !important;
         }
+
+/* Booking Details modal — compact width, hug content height */
+dialog.ff-modal#bookingDetailsModal[open] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    width: min(560px, calc(100vw - 32px)) !important;
+    max-width: 560px !important;
+    height: fit-content !important;
+    min-height: 0 !important;
+    max-height: calc(100vh - 32px) !important;
+    padding: 24px 28px !important;
+    text-align: left !important;
+    overflow-y: auto !important;
+}
+
+dialog.ff-modal[open] {
+    position: fixed !important;
+    inset: auto !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    margin: 0 !important;
+    zoom: 1 !important;
+}
+
+    dialog.ff-modal[open]:not(:has(form)):not(#bookingDetailsModal) :is(h1, h2, h3, .ff-modal__title) {
+        padding: 0 !important;
+        width: 100% !important;
+        text-align: center !important;
+    }

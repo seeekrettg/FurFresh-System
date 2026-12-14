@@ -71,7 +71,7 @@
     var english = System.Globalization.CultureInfo.GetCultureInfo("en-US");
     var schedule = $"{date.ToString("dddd, MMM d, yyyy", english)} • {time}";
     var serviceItems = new List<string>();
-    if (hasPackage) { serviceItems.Add(package.Name); }
+    if (hasPackage) { serviceItems.Add(package.Name!); }
     serviceItems.AddRange(picked.Select(a => a.Name));
     if (vitamin) { serviceItems.Add("Vitamin Added"); }
     var serviceLine = serviceItems.Count > 0 ? string.Join(" • ", serviceItems) : "None";
@@ -93,9 +93,9 @@
         return new()
         {
             ["step"] = toStep.ToString(),
-            ["pet"] = hasPet ? pet.Name : "",
+            ["pet"] = hasPet ? pet.Name! : "",
             ["size"] = sizes[sizeIndex].Key,
-            ["package"] = hasPackage ? package.Name : "",
+            ["package"] = hasPackage ? package.Name! : "",
             ["year"] = nextYear.ToString(),
             ["month"] = nextMonth.ToString(),
             ["day"] = nextDay.ToString(),
@@ -246,28 +246,32 @@
         <script>
             (() => {
                 const form = document.querySelector('.portal-wizard');
-                const petInputs = document.querySelectorAll('input[type="radio"][name="pet"]');
-                const packageInputs = document.querySelectorAll('input[type="radio"][name="package"]');
-                const addonInputs = document.querySelectorAll('input[type="checkbox"][name="addon"]');
+                const petInputs = Array.from(document.querySelectorAll('input[type="radio"][name="pet"]'));
+                const packageInputs = Array.from(document.querySelectorAll('input[type="radio"][name="package"]'));
+                const addonInputs = Array.from(document.querySelectorAll('input[type="checkbox"][name="addon"]'));
                 const nextBtn = document.getElementById('step1NextBtn');
                 const msg = document.getElementById('step1ValidationMsg');
 
-                if (!form || !nextBtn) return;
+                if (!(form instanceof HTMLFormElement) || !(nextBtn instanceof HTMLButtonElement)) return;
+
+                const btn = nextBtn;
+
+                function isChecked(el) {
+                    return el instanceof HTMLInputElement && el.checked;
+                }
 
                 function hasSelection() {
-                    const petOk = Array.from(petInputs).some(el => el.checked);
-                    const serviceOk =
-                        Array.from(packageInputs).some(el => el.checked) ||
-                        Array.from(addonInputs).some(el => el.checked);
+                    const petOk = petInputs.some(isChecked);
+                    const serviceOk = packageInputs.some(isChecked) || addonInputs.some(isChecked);
                     return petOk && serviceOk;
                 }
 
                 function syncNextState() {
                     const valid = hasSelection();
-                    nextBtn.disabled = !valid;
-                    nextBtn.setAttribute('aria-disabled', String(!valid));
-                    nextBtn.style.opacity = valid ? '' : '0.5';
-                    nextBtn.style.pointerEvents = valid ? '' : 'none';
+                    btn.disabled = !valid;
+                    btn.setAttribute('aria-disabled', String(!valid));
+                    btn.style.opacity = valid ? '' : '0.5';
+                    btn.style.pointerEvents = valid ? '' : 'none';
                     if (valid && msg) msg.style.display = 'none';
                 }
 

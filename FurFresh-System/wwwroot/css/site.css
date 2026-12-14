@@ -3153,12 +3153,12 @@ dialog.ff-modal.ff-modal--forgot[open] {
     }
 
 /* Forgot Password modal — square, larger text, button pushed lower */
-dialog.ff-modal[open]:not(:has(form)) {
+dialog.ff-modal[open]:not(:has(form)):not(#bookingDetailsModal) {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    width: min(500 px, calc(100vw - 32px)) !important;
+    width: min(500px, calc(100vw - 32px)) !important;
     max-width: 480px !important;
     height: 360px !important;
     min-height: 0 !important;
@@ -3170,7 +3170,7 @@ dialog.ff-modal[open]:not(:has(form)) {
     text-align: center !important;
 }
 
-    dialog.ff-modal[open]:not(:has(form)) :is(h1, h2, h3, .ff-modal__title) {
+    dialog.ff-modal[open]:not(:has(form)):not(#bookingDetailsModal) :is(h1, h2, h3, .ff-modal__title) {
         margin: 0 0 20px !important;
         color: #000 !important;
         font-size: 28px !important;
@@ -3178,7 +3178,7 @@ dialog.ff-modal[open]:not(:has(form)) {
         line-height: 1.25 !important;
     }
 
-    dialog.ff-modal[open]:not(:has(form)) p {
+    dialog.ff-modal[open]:not(:has(form)):not(#bookingDetailsModal) p {
         margin: 0 0 16px !important;
         color: #111827 !important;
         font-size: 17.5px !important;
@@ -3188,7 +3188,7 @@ dialog.ff-modal[open]:not(:has(form)) {
         padding: 0 !important;
     }
 
-    dialog.ff-modal[open]:not(:has(form)) :is(a, .ff-forgot__email, p:has(+ [data-close-modal])) {
+    dialog.ff-modal[open]:not(:has(form)):not(#bookingDetailsModal) :is(a, .ff-forgot__email, p:has(+ [data-close-modal])) {
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
@@ -3203,7 +3203,7 @@ dialog.ff-modal[open]:not(:has(form)) {
         text-decoration: none !important;
     }
 
-    dialog.ff-modal[open]:not(:has(form)) [data-close-modal]:not(.ff-modal__close) {
+    dialog.ff-modal[open]:not(:has(form)):not(#bookingDetailsModal) [data-close-modal]:not(.ff-modal__close) {
         position: static !important;
         top: auto !important;
         right: auto !important;
@@ -3227,6 +3227,215 @@ dialog.ff-modal[open]:not(:has(form)) {
         cursor: pointer !important;
     }
 
-        dialog.ff-modal[open]:not(:has(form)) [data-close-modal]:not(.ff-modal__close):hover {
+        dialog.ff-modal[open]:not(:has(form)):not(#bookingDetailsModal) [data-close-modal]:not(.ff-modal__close):hover {
             background: #21496b !important;
         }
+
+dialog#logoutModal[open] {
+    position: fixed !important;
+    inset: 0 !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    transform: none !important;
+    translate: none !important;
+    margin: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: min(480px, calc(100vw - 32px)) !important;
+    max-width: 480px !important;
+    height: 360px !important;
+    min-height: 360px !important;
+    max-height: 360px !important;
+    padding: 32px 28px !important;
+    border: none !important;
+    border-radius: 24px !important;
+    background: #fff !important;
+    box-shadow: 0 20px 44px rgba(15, 23, 42, 0.22) !important;
+    text-align: center !important;
+    overflow: hidden !important;
+}
+
+    dialog#logoutModal[open] :is(h1, h2, h3, .ff-modal__title) {
+        margin: 14px 0 10px !important;
+        color: #000 !important;
+        font-size: 26px !important;
+        font-weight: 700 !important;
+        line-height: 1.25 !important;
+        text-align: center !important;
+    }
+
+    dialog#logoutModal[open] p {
+        margin: 0 0 28px !important;
+        color: #111827 !important;
+        font-size: 16.5px !important;
+        font-weight: 500 !important;
+        line-height: 1.5 !important;
+        text-align: center !important;
+    }
+
+    dialog#logoutModal[open] :is(div, form):has(button) {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 14px !important;
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    dialog#logoutModal[open] :is(button, [data-close-modal]) {
+        position: static !important;
+        top: auto !important;
+        right: auto !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: auto !important;
+        min-width: max-content !important;
+        max-width: none !important;
+        flex: 0 0 auto !important;
+        height: 44px !important;
+        min-height: 44px !important;
+        margin: 0 !important;
+        padding: 0 28px !important;
+        border-radius: 999px !important;
+        font-size: 15px !important;
+        font-weight: 500 !important;
+        line-height: 1 !important;
+        white-space: nowrap !important;
+    }
+
+    dialog#logoutModal[open] [data-close-modal] {
+        background: #fff !important;
+        color: #2b5b84 !important;
+        border: 1.5px solid #2b5b84 !important;
+        border-radius: 999px !important;
+        width: auto !important;
+        min-width: max-content !important;
+        padding: 0 28px !important;
+    }
+
+        dialog#logoutModal[open] [data-close-modal]:hover {
+            background: #eef6fc !important;
+        }
+
+#editProfilePanel .portal-actions .btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 30px !important;
+    border-radius: 999px !important;
+    font-size: 15.5px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+}
+
+.portal-main,
+.portal-content,
+.book-appointment-page {
+    max-height: 100dvh;
+}
+
+    .book-appointment-page .portal-header {
+        margin-bottom: 8px !important;
+    }
+
+    .book-appointment-page .portal-title {
+        font-size: 24px !important;
+        line-height: 1.2 !important;
+    }
+
+    .book-appointment-page .portal-subtitle {
+        font-size: 13px !important;
+        margin-top: 2px !important;
+    }
+
+    .book-appointment-page .portal-stepper {
+        margin-bottom: 10px !important;
+        padding: 10px 16px !important;
+    }
+
+    .book-appointment-page .package-card,
+    .book-appointment-page .portal-package-card {
+        padding: 10px 14px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .book-appointment-page .addons-grid,
+    .book-appointment-page .portal-addons-grid {
+        max-height: 120px;
+        overflow-y: auto;
+        gap: 8px !important;
+    }
+
+    .book-appointment-page .addon-item,
+    .book-appointment-page .portal-addon-item {
+        padding: 8px 12px !important;
+    }
+
+    .book-appointment-page textarea {
+        min-height: 64px !important;
+        max-height: 76px !important;
+    }
+
+/* larger fonts — register & login (slight bump) */
+.auth-card h1,
+.login-card h1,
+.register-card h1,
+.auth-card h2,
+.login-card h2,
+.register-card h2 {
+    font-size: 34px !important;
+    line-height: 1.25 !important;
+}
+
+.auth-card label,
+.login-card label,
+.register-card label,
+.auth-card .form-label,
+.login-card .form-label,
+.register-card .form-label {
+    font-size: 17.5px !important;
+    line-height: 1.4 !important;
+    font-weight: 600 !important;
+}
+
+.auth-card .form-control,
+.login-card .form-control,
+.register-card .form-control,
+.auth-card input,
+.login-card input,
+.register-card input {
+    font-size: 17.5px !important;
+    line-height: 1.45 !important;
+}
+
+.auth-card p,
+.login-card p,
+.register-card p,
+.auth-card .form-text,
+.login-card .form-text,
+.register-card .form-text,
+.auth-card a,
+.login-card a,
+.register-card a {
+    font-size: 16.5px !important;
+    line-height: 1.45 !important;
+}
+
+.auth-card .btn-primary,
+.login-card .btn-primary,
+.register-card .btn-primary,
+.login-card button[type="submit"],
+.register-card button[type="submit"] {
+    font-size: 18px !important;
+    min-height: 50px !important;
+}

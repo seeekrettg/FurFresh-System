@@ -19,7 +19,7 @@ namespace FurFresh_System.Controllers
             return View();
         }
 
-        public IActionResult User()
+        public IActionResult Profile()
         {
             return View();
         }

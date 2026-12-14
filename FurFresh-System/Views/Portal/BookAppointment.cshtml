@@ -31,11 +31,15 @@
         (Name: "Medicated Bath", Price: new[] { 250, 250, 250 })
     };
 
-    var pet = pets.FirstOrDefault(p => p.Name == Get("pet", "Milo"));
-    if (pet.Name == null) { pet = pets[0]; }
+    var selectedPetName = Get("pet", "");
+    var pet = pets.FirstOrDefault(p => p.Name == selectedPetName);
+    var hasPet = pet.Name != null;
+
     var sizeIndex = Math.Max(0, Array.FindIndex(sizes, x => x.Key == Get("size", "small")));
-    var package = packages.FirstOrDefault(p => p.Name == Get("package", "Essential Care"));
-    if (package.Name == null) { package = packages[0]; }
+    var selectedPackageName = Get("package", "");
+    var package = packages.FirstOrDefault(p => p.Name == selectedPackageName);
+    var hasPackage = package.Name != null;
+
     // Step 1 sends repeated "addon" values; later steps carry them as one "addons" value.
     var chosen = query["addon"]
         .Select(x => x!)
@@ -44,7 +48,15 @@
         .ToList();
     var picked = addons.Where(a => chosen.Contains(a.Name)).ToList();
     var vitamin = chosen.Contains("Vitamin Added");
-    var total = package.Price[sizeIndex] + picked.Sum(a => a.Price[sizeIndex]) + (vitamin ? 50 : 0);
+    var hasService = hasPackage || picked.Count > 0 || vitamin;
+
+    if (step > 1 && (!hasPet || !hasService))
+    {
+        step = 1;
+    }
+
+    var packagePrice = hasPackage ? package.Price[sizeIndex] : 0;
+    var total = packagePrice + picked.Sum(a => a.Price[sizeIndex]) + (vitamin ? 50 : 0);
     const int deposit = 150;
 
     const int minYear = 2026;
@@ -58,10 +70,12 @@
     var date = new DateTime(year, month, day);
     var english = System.Globalization.CultureInfo.GetCultureInfo("en-US");
     var schedule = $"{date.ToString("dddd, MMM d, yyyy", english)} • {time}";
-    var serviceItems = new[] { package.Name }.Concat(picked.Select(a => a.Name)).ToList();
+    var serviceItems = new List<string>();
+    if (hasPackage) { serviceItems.Add(package.Name); }
+    serviceItems.AddRange(picked.Select(a => a.Name));
     if (vitamin) { serviceItems.Add("Vitamin Added"); }
-    var serviceLine = string.Join(" • ", serviceItems);
-    var petLine = $"{pet.Name} ({pet.Species} • {pet.Details})";
+    var serviceLine = serviceItems.Count > 0 ? string.Join(" • ", serviceItems) : "None";
+    var petLine = hasPet ? $"{pet.Name} ({pet.Species} • {pet.Details})" : "None";
     var reference = Get("reference", "");
 
     var prevDate = new DateTime(year, month, 1).AddMonths(-1);
@@ -79,9 +93,9 @@
         return new()
         {
             ["step"] = toStep.ToString(),
-            ["pet"] = pet.Name,
+            ["pet"] = hasPet ? pet.Name : "",
             ["size"] = sizes[sizeIndex].Key,
-            ["package"] = package.Name,
+            ["package"] = hasPackage ? package.Name : "",
             ["year"] = nextYear.ToString(),
             ["month"] = nextMonth.ToString(),
             ["day"] = nextDay.ToString(),
@@ -166,7 +180,7 @@
                     @foreach (var p in pets)
                     {
                         <label class="portal-option">
-                            <input type="radio" name="pet" value="@p.Name" checked="@(p.Name == pet.Name)" />
+                            <input type="radio" name="pet" value="@p.Name" checked="@(hasPet && p.Name == pet.Name)" />
                             <span class="portal-option__body">
                                 <span class="portal-pet__name"><strong>@p.Name</strong><span class="portal-species portal-species--@p.Species.ToLower()">@p.Species</span></span>
                                 <small>@p.Details</small>
@@ -191,7 +205,7 @@
                     @foreach (var p in packages)
                     {
                         <label class="portal-option portal-priced" style="--s:@p.Price[0];--m:@p.Price[1];--l:@p.Price[2]">
-                            <input type="radio" name="package" value="@p.Name" checked="@(p.Name == package.Name)" />
+                            <input type="radio" name="package" value="@p.Name" checked="@(hasPackage && p.Name == package.Name)" />
                             <span class="portal-option__body"><strong>@p.Name</strong><small>@p.Text</small></span>
                             <span class="portal-price"><span class="for-small">₱@p.Price[0].ToString("N0")</span><span class="for-medium">₱@p.Price[1].ToString("N0")</span><span class="for-large">₱@p.Price[2].ToString("N0")</span></span>
                         </label>
@@ -217,13 +231,60 @@
             </div>
 
             <footer class="portal-bar">
-                <div><strong>Total: <span class="portal-total"></span></strong><small>Deposit due ₱@deposit</small></div>
+                <div>
+                    <strong>Total: <span class="portal-total"></span></strong>
+                    <small>Deposit due ₱@deposit</small>
+                    <small id="step1ValidationMsg" style="display:none; color:#b91c1c;">Please select a pet and at least one package or add-on before proceeding.</small>
+                </div>
                 <div class="portal-actions">
                     <a class="btn portal-btn-outline" asp-controller="Portal" asp-action="Dashboard">Back</a>
-                    <button type="submit" class="btn portal-btn">Next: Date &amp; Time →</button>
+                    <button type="submit" id="step1NextBtn" class="btn portal-btn">Next: Date &amp; Time →</button>
                 </div>
             </footer>
         </form>
+
+        <script>
+            (() => {
+                const form = document.querySelector('.portal-wizard');
+                const petInputs = document.querySelectorAll('input[type="radio"][name="pet"]');
+                const packageInputs = document.querySelectorAll('input[type="radio"][name="package"]');
+                const addonInputs = document.querySelectorAll('input[type="checkbox"][name="addon"]');
+                const nextBtn = document.getElementById('step1NextBtn');
+                const msg = document.getElementById('step1ValidationMsg');
+
+                if (!form || !nextBtn) return;
+
+                function hasSelection() {
+                    const petOk = Array.from(petInputs).some(el => el.checked);
+                    const serviceOk =
+                        Array.from(packageInputs).some(el => el.checked) ||
+                        Array.from(addonInputs).some(el => el.checked);
+                    return petOk && serviceOk;
+                }
+
+                function syncNextState() {
+                    const valid = hasSelection();
+                    nextBtn.disabled = !valid;
+                    nextBtn.setAttribute('aria-disabled', String(!valid));
+                    nextBtn.style.opacity = valid ? '' : '0.5';
+                    nextBtn.style.pointerEvents = valid ? '' : 'none';
+                    if (valid && msg) msg.style.display = 'none';
+                }
+
+                form.addEventListener('change', syncNextState);
+
+                form.addEventListener('submit', (e) => {
+                    if (!hasSelection()) {
+                        e.preventDefault();
+                        e.stopImmediatePropagation();
+                        if (msg) msg.style.display = 'block';
+                        syncNextState();
+                    }
+                }, true);
+
+                syncNextState();
+            })();
+        </script>
     }
     else if (step == 2)
     {
@@ -345,7 +406,7 @@
                     <h2 class="portal-card__title portal-card__title--dark">Booking Summary</h2>
                     <dl class="portal-lines">
                         <div><dt>Pet</dt><dd>@petLine</dd></div>
-                        <div><dt>Package</dt><dd>@package.Name — ₱@package.Price[sizeIndex].ToString("N0")</dd></div>
+                        <div><dt>Package</dt><dd>@(hasPackage ? $"{package.Name} — ₱{package.Price[sizeIndex]:N0}" : "None")</dd></div>
                         <div>
                             <dt>Add-ons</dt>
                             <dd>

@@ -2167,3 +2167,1066 @@ body.auth-page {
         text-align: left;
     }
 }
+
+/* Base modal shell & backdrop */
+dialog.ff-modal,
+.ff-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(560px, calc(100vw - 32px));
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    padding: 28px 30px;
+    border: 0;
+    border-radius: 18px;
+    background: #fff;
+    color: #16202a;
+    box-shadow: 0 20px 50px rgba(22, 32, 42, 0.18);
+}
+
+    dialog.ff-modal.ff-modal--wide,
+    .ff-modal.ff-modal--wide {
+        width: min(680px, calc(100vw - 32px));
+    }
+
+    dialog.ff-modal.ff-modal--sm,
+    .ff-modal.ff-modal--sm {
+        width: min(440px, calc(100vw - 32px));
+        text-align: center;
+    }
+
+    dialog.ff-modal::backdrop,
+    .ff-modal-backdrop {
+        background: rgba(22, 32, 42, 0.42);
+    }
+
+    .ff-modal > header,
+    .ff-modal__header,
+    .ff-modal__head {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 16px;
+        margin-bottom: 16px;
+        border-bottom: 1px solid #e6edf3;
+    }
+
+    .ff-modal h2,
+    .ff-modal__title {
+        margin: 0;
+        padding-right: 36px;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.25;
+        color: #16202a;
+    }
+
+.ff-modal__subtitle {
+    margin: 0;
+    font-size: 13px;
+    color: #526273;
+}
+
+.ff-modal__title-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+/* Borderless × aligned with the first line of the title */
+.ff-modal [data-close-modal]:not(.ff-modal__footer button):not(footer button),
+.ff-modal__close {
+    position: absolute;
+    top: 26px;
+    right: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #334155;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* Status pills */
+.ff-pill,
+.ff-modal [data-bd-status] {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.ff-pill--confirmed {
+    background: #dff5ea;
+    color: #166534;
+}
+
+.ff-pill--pending {
+    background: #fdf3dc;
+    color: #92400e;
+}
+
+.ff-pill--rejected {
+    background: #fde8e8;
+    color: #b4232c;
+}
+
+/* Mint pet / schedule banner */
+.ff-pet-banner {
+    padding: 13px 16px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    background: #dff5ea;
+    color: #16202a;
+}
+
+    .ff-pet-banner strong {
+        display: block;
+        font-size: 13.5px;
+        font-weight: 700;
+    }
+
+    .ff-pet-banner span {
+        display: block;
+        margin-top: 2px;
+        font-size: 12.5px;
+        color: #475569;
+    }
+
+/* Soft slate breakdown / summary box */
+.ff-modal__rows {
+    display: grid;
+    gap: 9px;
+    margin: 0 0 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #f4f7fa;
+}
+
+.ff-modal__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 13px;
+    color: #475569;
+}
+
+    .ff-modal__row > :last-child {
+        font-weight: 600;
+        color: #16202a;
+        text-align: right;
+    }
+
+.ff-modal__row--total {
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Amber deposit reminder / rejection notice */
+.ff-callout-warn {
+    padding: 13px 16px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    background: #fdf3dc;
+    color: #7c4a03;
+    font-size: 12.5px;
+    line-height: 1.45;
+}
+
+    .ff-callout-warn strong {
+        display: block;
+        margin-bottom: 3px;
+        font-weight: 700;
+    }
+
+/* Proof of payment row (flat white, bordered thumbnail) */
+.ff-proof-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 4px 0;
+    background: transparent;
+}
+
+    .ff-proof-card img {
+        width: 68px;
+        height: 68px;
+        border: 1px solid #d5dde6;
+        border-radius: 10px;
+        object-fit: cover;
+        background: #fff;
+        flex-shrink: 0;
+    }
+
+/* Dashed receipt upload dropzone (Rejected Proof state) */
+.ff-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 16px;
+    margin-top: 10px;
+    border: 1.5px dashed #5d7e9e;
+    border-radius: 12px;
+    background: #f6f9fc;
+    text-align: center;
+    font-size: 12.5px;
+    color: #475569;
+    cursor: pointer;
+}
+
+    .ff-dropzone strong {
+        color: #16202a;
+    }
+
+/* Form fields, read-only input & pill toggles inside modals */
+.ff-modal label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #16202a;
+}
+
+.ff-modal input[type="text"],
+.ff-modal input[type="email"],
+.ff-modal input[type="tel"],
+.ff-modal select,
+.ff-modal textarea {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1px solid #d5dde6;
+    border-radius: 10px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    color: #16202a;
+}
+
+.ff-modal input[readonly] {
+    background: #eef3f7;
+    color: #475569;
+}
+
+/* Email pill on Forgot Password & icon badge on Logout */
+.ff-email-pill {
+    display: inline-block;
+    margin: 14px 0 18px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: #eef4fa;
+    color: #2b5b84;
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+.ff-logout-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+    border: 1px solid #a7f3d0;
+    border-radius: 999px;
+    background: #dff5ea;
+    color: #1f5c7a;
+}
+
+/* Footer actions */
+.ff-modal__footer,
+.ff-modal footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e6edf3;
+}
+
+.ff-modal--sm .ff-modal__footer,
+.ff-modal--sm footer {
+    justify-content: center;
+    padding-top: 0;
+    border-top: 0;
+}
+
+.ff-modal__link-danger {
+    margin-right: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #b4232c;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.ff-modal__footer button:not(.ff-modal__link-danger),
+.ff-modal footer button:not(.ff-modal__link-danger),
+.ff-modal button[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 7px 18px;
+    border: 1px solid #2b5b84;
+    border-radius: 999px;
+    background: #fff;
+    color: #2b5b84;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.ff-modal button[type="submit"],
+.ff-modal__footer button:last-child:not([data-close-modal]),
+.ff-modal footer button:last-child:not([data-close-modal]) {
+    border-color: #2b5b84;
+    background: #2b5b84;
+    color: #fff;
+}
+
+.ff-modal button.ff-btn-danger {
+    border-color: #b4232c;
+    background: #b4232c;
+    color: #fff;
+}
+
+.ff-rs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+}
+
+.ff-rs-panel {
+    padding: 14px 16px;
+    border: 1px solid #d5dde6;
+    border-radius: 14px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ff-cal__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #16202a;
+}
+
+.ff-cal__nav button {
+    border: 0;
+    background: none;
+    color: #2b5b84;
+    font-size: 18px;
+    padding: 0 6px;
+    cursor: pointer;
+}
+
+.ff-cal__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+    font-size: 12.5px;
+}
+
+.ff-cal__dow {
+    color: #64748b;
+    padding: 4px 0;
+    font-weight: 500;
+}
+
+.ff-cal__day {
+    border: 0;
+    background: none;
+    border-radius: 999px;
+    height: 30px;
+    color: #16202a;
+    cursor: pointer;
+}
+
+    .ff-cal__day.is-selected {
+        background: #2b5b84;
+        color: #fff;
+        font-weight: 600;
+    }
+
+.ff-rs-group {
+    color: #16202a;
+    font-weight: 600;
+    font-size: 12.5px;
+}
+
+.ff-slot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.ff-slot input {
+    display: none;
+}
+
+.ff-slot span {
+    display: block;
+    text-align: center;
+    padding: 7px 10px;
+    border: 1px solid #2b5b84;
+    border-radius: 999px;
+    color: #2b5b84;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.ff-slot input:checked + span {
+    background: #2b5b84;
+    color: #fff;
+}
+
+.ff-slot.is-unavailable span {
+    border-color: #eef2f6;
+    background: #eef2f6;
+    color: #64748b;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+/* Aliases para sa existing partial class names (.ff-modal--lg, __sub, __mint, __foot) */
+dialog.ff-modal.ff-modal--lg,
+.ff-modal.ff-modal--lg {
+    width: min(680px, calc(100vw - 32px));
+}
+
+.ff-modal__sub {
+    margin: 0;
+    font-size: 13px;
+    color: #526273;
+}
+
+.ff-modal__mint {
+    padding: 13px 16px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    background: #dff5ea;
+    color: #16202a;
+}
+
+    .ff-modal__mint strong {
+        display: block;
+        font-size: 13.5px;
+        font-weight: 700;
+    }
+
+    .ff-modal__mint span {
+        display: block;
+        margin-top: 2px;
+        font-size: 12.5px;
+        color: #475569;
+    }
+
+.ff-modal__foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e6edf3;
+}
+
+    .ff-modal__foot [data-close-modal] {
+        position: static;
+        width: auto;
+        height: auto;
+        font-size: 13px;
+    }
+
+    .ff-modal__foot button:not(.ff-modal__link-danger) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 36px;
+        padding: 7px 18px;
+        border: 1px solid #2b5b84;
+        border-radius: 999px;
+        background: #fff;
+        color: #2b5b84;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.2;
+        cursor: pointer;
+    }
+
+    .ff-modal__foot button[type="submit"],
+    .ff-modal__foot button:last-child:not([data-close-modal]) {
+        border-color: #2b5b84;
+        background: #2b5b84;
+        color: #fff;
+    }
+
+/* Aliases para sa _CancelBookingModal at _PetFormModal */
+.ff-modal__box {
+    display: grid;
+    gap: 9px;
+    margin: 0 0 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #f4f7fa;
+}
+
+.ff-modal__warn {
+    padding: 13px 16px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    background: #fdf3dc;
+    color: #7c4a03;
+    font-size: 12.5px;
+    line-height: 1.45;
+}
+
+    .ff-modal__warn strong {
+        display: block;
+        margin-bottom: 3px;
+        font-weight: 700;
+    }
+
+.ff-modal__foot button.ff-modal__btn-danger,
+.ff-modal button[type="submit"].ff-modal__btn-danger {
+    border-color: #b4232c;
+    background: #b4232c;
+    color: #fff;
+}
+
+.portal-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.portal-chip {
+    margin: 0;
+    cursor: pointer;
+}
+
+    .portal-chip input {
+        display: none;
+    }
+
+    .portal-chip span {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 14px;
+        border: 1px solid #2b5b84;
+        border-radius: 999px;
+        background: #fff;
+        color: #2b5b84;
+        font-size: 12.5px;
+        font-weight: 500;
+        line-height: 1.2;
+    }
+
+    .portal-chip input:checked + span {
+        background: #2b5b84;
+        color: #fff;
+        font-weight: 600;
+    }
+
+/* Fix: ibalik ang footer [data-close-modal] sa ilalim at pantayin ang font sizes */
+.ff-modal .ff-modal__foot [data-close-modal],
+.ff-modal .ff-modal__footer [data-close-modal],
+.ff-modal footer [data-close-modal] {
+    position: static;
+    top: auto;
+    right: auto;
+    width: auto;
+    height: auto;
+    min-height: 36px;
+    padding: 7px 18px;
+    border: 1px solid #2b5b84;
+    border-radius: 999px;
+    background: #fff;
+    color: #2b5b84;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.ff-modal__close {
+    position: absolute;
+    top: 26px;
+    right: 26px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #334155;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.ff-modal label:not(.portal-chip):not(.ff-slot),
+.ff-modal .portal-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #16202a;
+}
+
+.ff-modal .portal-chip span,
+.ff-modal .ff-slot span {
+    font-size: 12.5px;
+}
+
+.ff-modal .ff-modal__foot button,
+.ff-modal .ff-modal__footer button,
+.ff-modal footer button {
+    font-size: 13px;
+}
+
+/* Final override: slight font bump (+1px) pati sa reschedule banner at calendar */
+dialog.ff-modal {
+    width: min(720px, calc(100vw - 32px)) !important;
+    max-width: 720px !important;
+    padding: 34px 36px !important;
+}
+
+    dialog.ff-modal:has(.ff-resched-grid),
+    dialog.ff-modal#rescheduleModal {
+        width: min(780px, calc(100vw - 32px)) !important;
+        max-width: 780px !important;
+    }
+
+.ff-modal h2,
+.ff-modal h3,
+.ff-modal .ff-modal__title {
+    font-size: 29.5px !important;
+}
+
+.ff-modal .ff-modal__sub,
+.ff-modal .ff-modal__subtitle {
+    font-size: 18.5px !important;
+}
+
+.ff-modal label:not(.portal-chip):not(.ff-slot),
+.ff-modal .portal-label,
+.ff-modal .ff-modal__row,
+.ff-modal .ff-modal__warn {
+    font-size: 18px !important;
+}
+
+.ff-modal input[type="text"],
+.ff-modal input[type="email"],
+.ff-modal input[type="tel"],
+.ff-modal select,
+.ff-modal textarea {
+    font-size: 18px !important;
+    padding: 13px 16px !important;
+}
+
+.ff-modal .portal-chip span,
+.ff-modal .ff-slot span {
+    font-size: 17.5px !important;
+    padding: 10px 18px !important;
+}
+
+/* Reschedule mint banner, calendar days, at time slot boxes */
+.ff-modal__banner,
+.ff-modal [data-rs-pet] {
+    font-size: 18px !important;
+}
+
+    .ff-modal__banner span,
+    .ff-modal [data-rs-current] {
+        font-size: 16.5px !important;
+    }
+
+.ff-modal .ff-resched-grid {
+    gap: 18px !important;
+}
+
+.ff-modal .ff-resched-card,
+.ff-modal .ff-resched-card button,
+.ff-modal .ff-resched-card span,
+.ff-modal .ff-resched-card strong,
+.ff-modal .ff-cal,
+.ff-modal .ff-cal button,
+.ff-modal .ff-cal span,
+.ff-modal .ff-slots,
+.ff-modal .ff-slots button,
+.ff-modal .ff-slots span {
+    font-size: 16.5px !important;
+}
+
+.ff-modal__status {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #fdf3dc;
+    color: #7c4a03;
+    font-size: 16px !important;
+    font-weight: 600;
+}
+
+    .ff-modal__status.is-confirmed {
+        background: #dff3e8;
+        color: #1f6b45;
+    }
+
+    .ff-modal__status.is-completed {
+        background: #e6ecf2;
+        color: #475569;
+    }
+
+.ff-modal__banner {
+    display: grid;
+    gap: 4px;
+    margin: 0 0 16px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: #e6f6ec;
+    color: #16202a;
+}
+
+.ff-modal__divider {
+    height: 1px;
+    margin: 4px 0;
+    background: #dce4ec;
+}
+
+.ff-modal__proof {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 6px 0 16px;
+}
+
+.ff-modal__proof-img {
+    width: 74px;
+    height: 74px;
+    border: 1px solid #d5dfe8;
+    border-radius: 10px;
+    object-fit: cover;
+    background: #f1f5f9;
+    font-size: 0;
+}
+
+.ff-modal__proof-meta {
+    display: grid;
+    gap: 4px;
+    font-size: 17px !important;
+    color: #475569;
+}
+
+    .ff-modal__proof-meta strong {
+        color: #16202a;
+        font-size: 17.5px !important;
+    }
+
+.ff-modal .ff-modal__foot,
+.ff-modal .ff-modal__footer,
+.ff-modal footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 12px !important;
+}
+
+    .ff-modal .ff-modal__foot button,
+    .ff-modal .ff-modal__footer button,
+    .ff-modal footer button {
+        position: static !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin: 0 !important;
+        vertical-align: middle !important;
+        width: auto !important;
+        height: 48px !important;
+        min-height: 48px !important;
+        padding: 0 28px !important;
+        box-sizing: border-box !important;
+        border-width: 1.5px !important;
+        border-style: solid !important;
+        border-radius: 999px !important;
+        font-size: 17.5px !important;
+        font-weight: 600 !important;
+        line-height: 1 !important;
+    }
+
+        .ff-modal .ff-modal__foot button[data-close-modal],
+        .ff-modal .ff-modal__footer button[data-close-modal],
+        .ff-modal footer button[data-close-modal] {
+            border-color: #2b5b84 !important;
+            background: #fff !important;
+            color: #2b5b84 !important;
+        }
+
+.ff-modal button.ff-modal__close {
+    position: absolute !important;
+    top: 26px !important;
+    right: 26px !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #334155 !important;
+    font-size: 26px !important;
+    line-height: 1 !important;
+}
+
+/* Reschedule & close (×): mas malaking ×, headers, Morning/Afternoon, at Note (optional) */
+.ff-modal button.ff-modal__close,
+#rescheduleModal button.ff-modal__close {
+    position: absolute !important;
+    top: 24px !important;
+    right: 24px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #334155 !important;
+    font-size: 32px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+}
+
+/* Select Date, Select Time Slot, December 2026 */
+#rescheduleModal :is(div, section) :is(h4, h5, strong):not([data-rs-pet]):not(.ff-modal__foot *) {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+}
+
+/* Morning, Afternoon, at Note (optional) */
+#rescheduleModal label[for],
+#rescheduleModal .portal-label,
+#rescheduleModal :is(div, section) :is(p, span, small, label):not(.ff-slot):not(.ff-slot span):not([data-rs-pet]):not([data-rs-current]) {
+    font-size: 16.5px !important;
+}
+
+/* Calendar month arrows at day buttons */
+#rescheduleModal :is(div, section) button:not(.ff-modal__close):not(.ff-modal__foot button):not(.ff-slot) {
+    min-width: 36px;
+    min-height: 36px;
+    font-size: 16px !important;
+}
+
+/* Itago ang scrollbar sa modals at sikipan nang slight ang vertical spacing */
+dialog.ff-modal {
+    max-height: calc(100vh - 24px) !important;
+    padding: 24px 36px !important;
+    overflow-y: auto !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+    dialog.ff-modal::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+    }
+
+#rescheduleModal .ff-modal__head,
+#rescheduleModal .ff-modal__banner {
+    margin-bottom: 12px !important;
+}
+
+#rescheduleModal textarea {
+    rows: 2;
+    min-height: 68px !important;
+    padding: 10px 14px !important;
+}
+
+/* Forgot Password modal — exact proportions from Forgot Password_2.png */
+dialog.ff-modal.ff-modal--forgot[open] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: min(440px, calc(100vw - 32px)) !important;
+    max-width: 440px !important;
+    min-height: 290px !important;
+    padding: 44px 48px !important;
+    border: none !important;
+    border-radius: 26px !important;
+    background: #fff !important;
+    box-shadow: 0 20px 44px rgba(15, 23, 42, 0.22) !important;
+    text-align: center !important;
+}
+
+.ff-modal--forgot .ff-modal__title {
+    margin: 0 0 18px !important;
+    color: #000 !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+}
+
+.ff-modal--forgot .ff-forgot__desc {
+    margin: 0 0 28px !important;
+    color: #111827 !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+}
+
+.ff-modal--forgot .ff-forgot__email {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 0 28px !important;
+    padding: 7px 14px !important;
+    border-radius: 999px !important;
+    background: #eef6fc !important;
+    color: #2b5b84 !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.2 !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+}
+
+    .ff-modal--forgot .ff-forgot__email:hover {
+        background: #dfeef9 !important;
+    }
+
+.ff-modal--forgot .ff-forgot__btn {
+    position: static !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: fit-content !important;
+    height: 26px !important;
+    min-height: 26px !important;
+    margin: 0 !important;
+    padding: 0 22px !important;
+    border: none !important;
+    border-radius: 999px !important;
+    background: #2b5b84 !important;
+    color: #fff !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+}
+
+    .ff-modal--forgot .ff-forgot__btn:hover {
+        background: #21496b !important;
+    }
+
+/* Forgot Password modal — square, larger text, button pushed lower */
+dialog.ff-modal[open]:not(:has(form)) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: min(500 px, calc(100vw - 32px)) !important;
+    max-width: 480px !important;
+    height: 360px !important;
+    min-height: 0 !important;
+    padding: 32px 28px !important;
+    border: none !important;
+    border-radius: 24px !important;
+    background: #fff !important;
+    box-shadow: 0 20px 44px rgba(15, 23, 42, 0.22) !important;
+    text-align: center !important;
+}
+
+    dialog.ff-modal[open]:not(:has(form)) :is(h1, h2, h3, .ff-modal__title) {
+        margin: 0 0 20px !important;
+        color: #000 !important;
+        font-size: 28px !important;
+        font-weight: 700 !important;
+        line-height: 1.25 !important;
+    }
+
+    dialog.ff-modal[open]:not(:has(form)) p {
+        margin: 0 0 16px !important;
+        color: #111827 !important;
+        font-size: 17.5px !important;
+        font-weight: 500 !important;
+        line-height: 1.5 !important;
+        background: none !important;
+        padding: 0 !important;
+    }
+
+    dialog.ff-modal[open]:not(:has(form)) :is(a, .ff-forgot__email, p:has(+ [data-close-modal])) {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin: 10px 0 0 !important;
+        padding: 9px 20px !important;
+        border-radius: 999px !important;
+        background: #eef6fc !important;
+        color: #2b5b84 !important;
+        font-size: 16.5px !important;
+        font-weight: 500 !important;
+        line-height: 1.2 !important;
+        text-decoration: none !important;
+    }
+
+    dialog.ff-modal[open]:not(:has(form)) [data-close-modal]:not(.ff-modal__close) {
+        position: static !important;
+        top: auto !important;
+        right: auto !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: fit-content !important;
+        min-width: fit-content !important;
+        height: 40px !important;
+        min-height: 40px !important;
+        margin: 38px 0 0 !important;
+        padding: 0 28px !important;
+        border: none !important;
+        border-radius: 999px !important;
+        background: #2b5b84 !important;
+        color: #fff !important;
+        font-size: 16px !important;
+        font-weight: 500 !important;
+        line-height: 1 !important;
+        white-space: nowrap !important;
+        cursor: pointer !important;
+    }
+
+        dialog.ff-modal[open]:not(:has(form)) [data-close-modal]:not(.ff-modal__close):hover {
+            background: #21496b !important;
+        }

@@ -27,7 +27,7 @@
         <h1 class="portal-title">Welcome back, @displayName!</h1>
         <p class="portal-subtitle">Fresh, gentle grooming for your furry friends.</p>
     </div>
-    <a class="btn portal-btn" asp-controller="Portal" asp-action="Book">Book Appointment</a>
+    <a class="btn portal-btn" asp-controller="Portal" asp-action="BookAppointment">Book Appointment</a>
 </header>
 
 <div class="portal-banner-slot">
@@ -75,7 +75,7 @@
                             <span class="portal-row__date">@booking.Date</span>
                             <span class="portal-row__service">@booking.Service</span>
                             <span class="portal-status">Completed</span>
-                            <a class="portal-link" asp-controller="Portal" asp-action="Book">Book again</a>
+                            <a class="portal-link" asp-controller="Portal" asp-action="BookAppointment">Book again</a>
                         </li>
                     }
                 </ul>
@@ -109,7 +109,7 @@ else
             </span>
             <h2 class="portal-empty__title">No upcoming appointments</h2>
             <p class="portal-muted">Book your pet's first grooming.</p>
-            <a class="btn portal-btn portal-btn--small" asp-controller="Portal" asp-action="Book">Book Appointment</a>
+            <a class="btn portal-btn portal-btn--small" asp-controller="Portal" asp-action="BookAppointment">Book Appointment</a>
         </section>
 
         <section class="portal-card portal-empty__pets">

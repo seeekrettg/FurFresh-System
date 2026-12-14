@@ -16,6 +16,6 @@ namespace FurFresh_System.Controllers
 
         public IActionResult Bookings() => View();
 
-        public IActionResult Book() => View();
+        public IActionResult BookAppointment() => View();
     }
 }

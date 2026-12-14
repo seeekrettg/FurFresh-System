@@ -19,16 +19,17 @@
         (Name: "Complete Care", Text: "Essential Care plus paw pad trim, cologne, and a basic trim.", Price: new[] { 550, 680, 810 }),
         (Name: "Deluxe Care", Text: "Complete Care plus a special cut, nail filing, teeth brushing, tear stain wipe, and priority handling.", Price: new[] { 720, 890, 1020 })
     };
+
     var addons = new[]
     {
-        (Name: "Dematting", Price: new[] { 200, 300, 400 }),
-        (Name: "Deshedding", Price: new[] { 150, 200, 300 }),
-        (Name: "Tear Stain Wipe", Price: new[] { 100, 100, 100 }),
-        (Name: "Whitening Shampoo", Price: new[] { 150, 150, 150 }),
-        (Name: "Teeth Brushing", Price: new[] { 150, 150, 150 }),
-        (Name: "Anal Sac", Price: new[] { 200, 200, 200 }),
-        (Name: "Nail Filing", Price: new[] { 150, 150, 150 }),
-        (Name: "Medicated Bath", Price: new[] { 250, 250, 250 })
+        (Name: "Dematting", Price: 200),
+        (Name: "Deshedding", Price: 150),
+        (Name: "Tear Stain Wipe", Price: 100),
+        (Name: "Whitening Shampoo", Price: 150),
+        (Name: "Teeth Brushing", Price: 150),
+        (Name: "Anal Sac", Price: 200),
+        (Name: "Nail Filing", Price: 150),
+        (Name: "Medicated Bath", Price: 250)
     };
 
     var pet = pets.FirstOrDefault(p => p.Name == Get("pet", "Milo"));
@@ -44,7 +45,7 @@
         .ToList();
     var picked = addons.Where(a => chosen.Contains(a.Name)).ToList();
     var vitamin = chosen.Contains("Vitamin Added");
-    var total = package.Price[sizeIndex] + picked.Sum(a => a.Price[sizeIndex]) + (vitamin ? 50 : 0);
+    var total = package.Price[sizeIndex] + picked.Sum(a => a.Price) + (vitamin ? 50 : 0);
     const int deposit = 150;
 
     const int minYear = 2026;
@@ -201,10 +202,10 @@
                     <div class="portal-addons">
                         @foreach (var a in addons)
                         {
-                            <label class="portal-option portal-option--check portal-priced" style="--s:@a.Price[0];--m:@a.Price[1];--l:@a.Price[2]">
+                            <label class="portal-option portal-option--check portal-priced" style="--s:@a.Price;--m:@a.Price;--l:@a.Price">
                                 <input type="checkbox" name="addon" value="@a.Name" checked="@chosen.Contains(a.Name)" />
                                 <span class="portal-option__body">@a.Name</span>
-                                <span class="portal-price"><span class="for-small">₱@a.Price[0]</span><span class="for-medium">₱@a.Price[1]</span><span class="for-large">₱@a.Price[2]</span></span>
+                                <span class="portal-price">₱@a.Price</span>
                             </label>
                         }
                         <label class="portal-option portal-option--check portal-addons__wide">
@@ -351,7 +352,7 @@
                             <dd>
                                 @foreach (var a in picked)
                                 {
-                                    <div>@a.Name — ₱@a.Price[sizeIndex]</div>
+                                    <div>@a.Name — ₱@a.Price</div>
                                 }
                                 @if (vitamin)
                                 {

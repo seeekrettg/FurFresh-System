@@ -5,9 +5,45 @@
     var hasData = true; // Preview toggle.
     var bookings = new[]
     {
-        (Id: "#FF-2026-12048", Service: "Milo • Essential Care +2", Schedule: "Dec 9, 2026 • 9:00 AM", Payment: "₱775 (Bal: ₱625)", Status: "Pending Verification"),
-        (Id: "#FF-2026-11890", Service: "Pepper • Essential Care", Schedule: "Dec 19, 2026 • 2:00 PM", Payment: "₱425 (Bal: ₱275)", Status: "Confirmed"),
-        (Id: "#FF-2026-11512", Service: "Milo • Complete Care", Schedule: "Nov 22, 2026 • 10:00 AM", Payment: "₱550 (Paid)", Status: "Completed")
+        new
+        {
+            Id = "#FF-2026-12048",
+            Service = "Milo • Essential Care +2",
+            PetSummary = "Milo • Dog / Shih Tzu / Small",
+            Schedule = "Dec 9, 2026 • 9:00 AM",
+            Payment = "₱775 (Bal: ₱625)",
+            Status = "Pending Verification",
+            Breakdown = "Essential Care:₱425|Add-on · Dematting:₱200|Add-on · Whitening Shampoo:₱150|sep:Total Amount:₱775|Deposit Paid:₱150 submitted|Remaining Balance at salon:₱625",
+            ReceiptFile = "receipt_deposit_150.jpg",
+            GcashRef = "201948520391",
+            RejectionReason = ""
+        },
+        new
+        {
+            Id = "#FF-2026-11890",
+            Service = "Pepper • Essential Care",
+            PetSummary = "Pepper • Cat / Persian / Small",
+            Schedule = "Dec 19, 2026 • 2:00 PM",
+            Payment = "₱425 (Bal: ₱275)",
+            Status = "Confirmed",
+            Breakdown = "Essential Care:₱425|sep:Total Amount:₱425|Deposit Paid:₱150|Remaining Balance at salon:₱275",
+            ReceiptFile = "receipt_deposit_150.jpg",
+            GcashRef = "201948520412",
+            RejectionReason = ""
+        },
+        new
+        {
+            Id = "#FF-2026-11512",
+            Service = "Milo • Complete Care",
+            PetSummary = "Milo • Dog / Shih Tzu / Small",
+            Schedule = "Nov 22, 2026 • 10:00 AM",
+            Payment = "₱550 (Paid)",
+            Status = "Completed",
+            Breakdown = "Complete Care:₱550|sep:Total Amount:₱550|Deposit Paid:₱550|Remaining Balance at salon:₱0",
+            ReceiptFile = "",
+            GcashRef = "",
+            RejectionReason = ""
+        }
     };
 }
 
@@ -41,9 +77,35 @@
                                     <div class="portal-actions">
                                         @if (b.Status == "Confirmed")
                                         {
-                                            <button type="button" class="btn portal-btn-small">View Details</button>
-                                            <button type="button" class="btn portal-btn-small">Reschedule</button>
-                                            <button type="button" class="btn portal-btn-small">Cancel</button>
+                                            <button type="button"
+                                                    class="btn portal-btn-small"
+                                                    data-booking-details
+                                                    data-id="@b.Id"
+                                                    data-status="@b.Status"
+                                                    data-pet="@b.PetSummary"
+                                                    data-meta="@b.Id · @b.Schedule"
+                                                    data-breakdown="@b.Breakdown"
+                                                    data-filename="@b.ReceiptFile"
+                                                    data-ref="@b.GcashRef"
+                                                    data-reason="@b.RejectionReason">
+                                                View Details
+                                            </button>
+                                            <button type="button"
+                                                    class="btn portal-btn-small"
+                                                    data-reschedule-booking
+                                                    data-id="@b.Id"
+                                                    data-pet="@b.PetSummary"
+                                                    data-current="@b.Service · Current: @b.Schedule">
+                                                Reschedule
+                                            </button>
+                                            <button type="button"
+                                                    class="btn portal-btn-small"
+                                                    data-cancel-booking
+                                                    data-id="@b.Id"
+                                                    data-pet="@b.PetSummary.Split(' ')[0]"
+                                                    data-schedule="@b.Schedule">
+                                                Cancel
+                                            </button>
                                         }
                                         else if (b.Status == "Completed")
                                         {
@@ -51,7 +113,19 @@
                                         }
                                         else
                                         {
-                                            <button type="button" class="btn portal-btn-small">View Receipt</button>
+                                            <button type="button"
+                                                    class="btn portal-btn-small"
+                                                    data-booking-details
+                                                    data-id="@b.Id"
+                                                    data-status="@b.Status"
+                                                    data-pet="@b.PetSummary"
+                                                    data-meta="@b.Id · @b.Schedule"
+                                                    data-breakdown="@b.Breakdown"
+                                                    data-filename="@b.ReceiptFile"
+                                                    data-ref="@b.GcashRef"
+                                                    data-reason="@b.RejectionReason">
+                                                View Receipt
+                                            </button>
                                         }
                                     </div>
                                 </td>
@@ -70,4 +144,9 @@
             <a class="btn portal-btn" asp-controller="Portal" asp-action="BookAppointment">Book Appointment</a>
         </section>
     }
+
+    <partial name="~/Views/Modals/_BookingDetailsModal.cshtml" />
+    <partial name="~/Views/Modals/_CancelBookingModal.cshtml" />
+    <partial name="~/Views/Modals/_RescheduleModal.cshtml" />
+
 </div>

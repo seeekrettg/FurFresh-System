@@ -1,0 +1,76 @@
+﻿@{
+    var morningSlots = new[] { "08:00 AM", "09:00 AM", "10:00 AM", "11:00 AM" };
+    var afternoonSlots = new[] { "01:00 PM", "02:00 PM", "03:00 PM", "04:00 PM", "05:00 PM", "06:00 PM" };
+    var unavailable = new HashSet<string> { "11:00 AM", "05:00 PM" };
+}
+
+<dialog id="rescheduleModal" class="ff-modal ff-modal--lg">
+    <div class="ff-modal__head">
+        <div>
+            <h3 class="ff-modal__title">Reschedule Appointment</h3>
+            <p class="ff-modal__sub">Choose a new date and time for this appointment.</p>
+        </div>
+        <button type="button" class="ff-modal__close" data-close-modal aria-label="Close">&times;</button>
+    </div>
+
+    <form asp-controller="Portal" asp-action="RescheduleBooking" method="post" class="portal-stack">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="BookingId" data-rs-id />
+        <input type="hidden" name="NewDate" value="2026-12-15" data-rs-date />
+
+        <div class="ff-modal__mint">
+            <strong data-rs-pet>Pepper • Cat / Persian / Small</strong>
+            <span data-rs-current>Complete Care · Current: Dec 10, 2026 • 11:00 AM</span>
+        </div>
+
+        <div class="ff-rs-grid">
+            <div class="ff-rs-panel">
+                <span class="portal-label">Select Date</span>
+                <div class="ff-cal__head">
+                    <strong data-rs-month>December 2026</strong>
+                    <div class="ff-cal__nav">
+                        <button type="button" data-rs-prev aria-label="Previous month">&lsaquo;</button>
+                        <button type="button" data-rs-next aria-label="Next month">&rsaquo;</button>
+                    </div>
+                </div>
+                <div class="ff-cal__grid" data-rs-days></div>
+            </div>
+
+            <div class="ff-rs-panel">
+                <span class="portal-label">Select Time Slot</span>
+                <small class="ff-rs-group">Morning</small>
+                <div class="ff-slot-grid">
+                    @foreach (var slot in morningSlots)
+                    {
+                        var isOff = unavailable.Contains(slot);
+                        <label class="ff-slot @(isOff ? "is-unavailable" : "")">
+                            <input type="radio" name="NewTimeSlot" value="@slot" disabled="@isOff" checked="@(slot == "10:00 AM")" required />
+                            <span>@slot</span>
+                        </label>
+                    }
+                </div>
+                <small class="ff-rs-group">Afternoon</small>
+                <div class="ff-slot-grid">
+                    @foreach (var slot in afternoonSlots)
+                    {
+                        var isOff = unavailable.Contains(slot);
+                        <label class="ff-slot @(isOff ? "is-unavailable" : "")">
+                            <input type="radio" name="NewTimeSlot" value="@slot" disabled="@isOff" required />
+                            <span>@slot</span>
+                        </label>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="portal-field">
+            <label class="portal-label" for="reschedNote">Note (optional)</label>
+            <textarea id="reschedNote" name="Note" rows="2" class="form-control portal-input" placeholder="Anything we should know about the new schedule?"></textarea>
+        </div>
+
+        <div class="ff-modal__foot">
+            <button type="button" class="btn portal-btn-small" data-close-modal>Keep Current Schedule</button>
+            <button type="submit" class="btn portal-btn">Confirm Reschedule</button>
+        </div>
+    </form>
+</dialog>

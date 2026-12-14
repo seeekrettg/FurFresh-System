@@ -1,0 +1,50 @@
+﻿<dialog id="petFormModal" class="ff-modal">
+    <div class="ff-modal__head">
+        <div>
+            <h3 class="ff-modal__title" data-pet-title>Add Pet</h3>
+            <p class="ff-modal__sub" data-pet-sub>Create a pet profile to use when booking.</p>
+        </div>
+        <button type="button" class="ff-modal__close" data-close-modal aria-label="Close">&times;</button>
+    </div>
+
+    <form asp-controller="Portal" asp-action="SavePet" method="post" class="portal-stack">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="Id" value="" />
+
+        <div class="portal-field">
+            <label class="portal-label" for="petName">Pet Name</label>
+            <input id="petName" name="Name" class="form-control portal-input" placeholder="Enter your pet’s name" required />
+        </div>
+
+        <div class="portal-field">
+            <span class="portal-label">Species</span>
+            <div class="portal-chips">
+                <label class="portal-chip"><input type="radio" name="Species" value="Dog" checked /><span>Dog</span></label>
+                <label class="portal-chip"><input type="radio" name="Species" value="Cat" /><span>Cat</span></label>
+            </div>
+        </div>
+
+        <div class="portal-field">
+            <label class="portal-label" for="petBreed">Breed</label>
+            <input id="petBreed" name="Breed" class="form-control portal-input" placeholder="Enter a breed" required />
+        </div>
+
+        <div class="portal-field">
+            <span class="portal-label">Size</span>
+            <div class="portal-chips">
+                @foreach (var size in new[] { "Small", "Medium", "Large", "XL", "XXL" })
+                {
+                    <label class="portal-chip">
+                        <input type="radio" name="Size" value="@size" checked="@(size == "Small")" />
+                        <span>@size</span>
+                    </label>
+                }
+            </div>
+        </div>
+
+        <div class="ff-modal__foot">
+            <button type="button" class="btn portal-btn-small" data-close-modal>Cancel</button>
+            <button type="submit" class="btn portal-btn">Save Pet</button>
+        </div>
+    </form>
+</dialog>

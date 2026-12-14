@@ -5,8 +5,8 @@
     var hasData = true; // Preview toggle.
     var pets = new[]
     {
-        (Name: "Milo", Species: "Dog", Breed: "Shih Tzu", Size: "Small"),
-        (Name: "Pepper", Species: "Cat", Breed: "Persian", Size: "Small")
+        (Id: 1, Name: "Milo", Species: "Dog", Breed: "Shih Tzu", Size: "Small"),
+        (Id: 2, Name: "Pepper", Species: "Cat", Breed: "Persian", Size: "Small")
     };
 }
 
@@ -15,7 +15,7 @@
         <h1 class="portal-title">My Pets</h1>
         <p class="portal-subtitle">Manage the pet profiles you use when booking grooming appointments.</p>
     </div>
-    <button type="button" class="btn portal-btn" data-bs-toggle="modal" data-bs-target="#addPetModal">+ Add Pet</button>
+    <button type="button" class="btn portal-btn" data-pet-modal>+ Add Pet</button>
 </header>
 
 <div class="portal-body">
@@ -34,7 +34,16 @@
                             <h3 class="portal-card__title portal-card__title--dark">@pet.Name</h3>
                             <span class="portal-species portal-species--@pet.Species.ToLower()">@pet.Species</span>
                         </div>
-                        <button type="button" class="btn portal-btn-outline">Edit Details</button>
+                        <button type="button"
+                                class="btn portal-btn-outline"
+                                data-pet-modal
+                                data-id="@pet.Id"
+                                data-name="@pet.Name"
+                                data-species="@pet.Species"
+                                data-breed="@pet.Breed"
+                                data-size="@pet.Size">
+                            Edit Details
+                        </button>
                     </div>
                     <dl class="portal-fields">
                         <div><dt>Breed</dt><dd>@pet.Breed</dd></div>
@@ -49,43 +58,9 @@
         <section class="portal-card portal-blank">
             <h2 class="portal-empty__title">No pets added yet</h2>
             <p class="portal-muted">Add your first pet</p>
-            <button type="button" class="btn portal-btn" data-bs-toggle="modal" data-bs-target="#addPetModal">+ Add pet</button>
+            <button type="button" class="btn portal-btn" data-pet-modal>+ Add pet</button>
         </section>
     }
-</div>
 
-<div class="modal fade" id="addPetModal" tabindex="-1" aria-labelledby="addPetTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content portal-modal">
-            <div class="portal-card__head">
-                <h2 class="portal-card__title portal-card__title--dark" id="addPetTitle">Add Pet</h2>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="portal-field">
-                <label class="portal-label" for="petName">Name</label>
-                <input class="form-control portal-input" id="petName" type="text" placeholder="Enter your pet's name" />
-            </div>
-            <div class="portal-field">
-                <span class="portal-label">Type</span>
-                <div class="portal-chips">
-                    <label class="portal-chip"><input type="radio" name="newPetType" value="Dog" checked /><span>Dog</span></label>
-                    <label class="portal-chip"><input type="radio" name="newPetType" value="Cat" /><span>Cat</span></label>
-                </div>
-            </div>
-            <div class="portal-field">
-                <label class="portal-label" for="petBreed">Breed</label>
-                <input class="form-control portal-input" id="petBreed" type="text" placeholder="Enter pet's breed (e.g., Shih Tzu, Aspin)" />
-            </div>
-            <div class="portal-field">
-                <span class="portal-label">Size</span>
-                <div class="portal-chips">
-                    @foreach (var size in new[] { "Small", "Medium", "Large", "XL", "XXL" })
-                    {
-                        <label class="portal-chip"><input type="radio" name="newPetSize" value="@size" checked="@(size == "Small")" /><span>@size</span></label>
-                    }
-                </div>
-            </div>
-            <button type="button" class="btn portal-btn">+ Add Pet</button>
-        </div>
-    </div>
+    <partial name="~/Views/Modals/_PetFormModal.cshtml" />
 </div>

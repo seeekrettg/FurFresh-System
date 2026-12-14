@@ -1,0 +1,46 @@
+﻿<dialog id="cancelBookingModal" class="ff-modal">
+    <div class="ff-modal__head">
+        <div>
+            <h3 class="ff-modal__title">Cancel Booking?</h3>
+            <p class="ff-modal__sub">Review the appointment before confirming.</p>
+        </div>
+        <button type="button" class="ff-modal__close" data-close-modal aria-label="Close">&times;</button>
+    </div>
+
+    <form asp-controller="Portal" asp-action="CancelBooking" method="post" class="portal-stack">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="BookingId" data-cb-id />
+
+        <div class="ff-modal__box">
+            <div class="ff-modal__row"><span>Booking ID</span><strong data-cb-code></strong></div>
+            <div class="ff-modal__row"><span>Pet</span><strong data-cb-pet></strong></div>
+            <div class="ff-modal__row"><span>Schedule</span><strong data-cb-schedule></strong></div>
+        </div>
+
+        <div class="ff-modal__warn">
+            <strong>Deposit policy reminder</strong>
+            <span>Your deposit is subject to FurFresh’s cancellation policy.</span>
+        </div>
+
+        <div class="portal-field">
+            <label class="portal-label" for="cancelReason">Cancellation reason</label>
+            <select id="cancelReason" name="Reason" class="form-control portal-input" required>
+                <option value="">Select a reason</option>
+                <option value="Schedule conflict">Schedule conflict</option>
+                <option value="Pet is unwell">Pet is unwell</option>
+                <option value="Transportation issue">Transportation issue</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="portal-field">
+            <label class="portal-label" for="cancelDetails">Details (optional)</label>
+            <textarea id="cancelDetails" name="Details" rows="3" class="form-control portal-input" placeholder="Tell us more, if you’d like."></textarea>
+        </div>
+
+        <div class="ff-modal__foot">
+            <button type="button" class="btn portal-btn-small" data-close-modal>Back</button>
+            <button type="submit" class="ff-modal__btn-danger">Confirm Cancellation</button>
+        </div>
+    </form>
+</dialog>

@@ -2,6 +2,7 @@
    FurFresh auth pages (Login / Create Account)
    Sizes are in px so a site-wide html { font-size } cannot shift the layout.
    ========================================================================== */
+
 :root {
     --auth-bg: #f4faf8;
     --auth-surface: #ffffff;
@@ -18,6 +19,7 @@
     --auth-error: #d92d2d;
     --auth-wave-back: #eaf4f7;
     --auth-wave-front: #ddebf8;
+    --auth-scale: .85;
 }
 
 body.auth-page {
@@ -31,6 +33,7 @@ body.auth-page {
 }
 
 /* ---------- Background ---------- */
+
 .auth-page .portal-bubbles {
     position: fixed;
     inset: 0;
@@ -154,6 +157,7 @@ body.auth-page {
 }
 
 /* ---------- Back button ---------- */
+
 .auth-back {
     position: absolute;
     top: 20px;
@@ -177,6 +181,7 @@ body.auth-page {
     }
 
 /* ---------- Shell and card ---------- */
+
 .auth-shell {
     position: relative;
     z-index: 1;
@@ -275,6 +280,7 @@ body.auth-page {
 }
 
 /* ---------- Text ---------- */
+
 .auth-title {
     margin: 0;
     font-size: 24px;
@@ -309,6 +315,7 @@ body.auth-page {
 }
 
 /* ---------- Alert ---------- */
+
 .auth-page--login .auth-alert-slot {
     min-height: 79px;
 }
@@ -351,6 +358,7 @@ body.auth-page {
 }
 
 /* ---------- Fields ---------- */
+
 .auth-label {
     display: block;
     margin: 0;
@@ -466,6 +474,7 @@ body.auth-page {
 }
 
 /* ---------- Validation ---------- */
+
 .auth-input.form-control.input-validation-error,
 .auth-input.form-control.auth-input--error {
     border-color: var(--auth-error);
@@ -509,6 +518,7 @@ body.auth-page {
 }
 
 /* ---------- Remember me / Forgot ---------- */
+
 .auth-options {
     display: flex;
     align-items: center;
@@ -556,6 +566,7 @@ body.auth-page {
     }
 
 /* ---------- Submit and switch link ---------- */
+
 .auth-submit.btn {
     width: 100%;
     height: 46px;
@@ -616,6 +627,7 @@ body.auth-page {
     }
 
 /* ---------- Smaller screens ---------- */
+
 @media (max-width: 991.98px) {
     .auth-card {
         flex-direction: column;
@@ -667,20 +679,51 @@ body.auth-page {
     }
 }
 
-/* ---------- Card size (desktop) ---------- */
-:root {
-    --auth-scale: .85;
-}
-
 @media (min-width: 992px) {
     .auth-card {
         zoom: var(--auth-scale);
     }
 }
 
+/* ---------- Auth text sizes (moved up from the end of the file) ----------
+   !important is kept so Bootstrap and the base auth rules below the card cannot shrink them. */
+
+:is(.auth-card, .login-card, .register-card) h1,
+:is(.auth-card, .login-card, .register-card) h2 {
+    font-size: 34px !important;
+    line-height: 1.25 !important;
+}
+
+:is(.auth-card, .login-card, .register-card) label,
+:is(.auth-card, .login-card, .register-card) .form-label {
+    font-size: 17.5px !important;
+    line-height: 1.4 !important;
+    font-weight: 600 !important;
+}
+
+:is(.auth-card, .login-card, .register-card) .form-control,
+:is(.auth-card, .login-card, .register-card) input {
+    font-size: 17.5px !important;
+    line-height: 1.45 !important;
+}
+
+:is(.auth-card, .login-card, .register-card) p,
+:is(.auth-card, .login-card, .register-card) .form-text,
+:is(.auth-card, .login-card, .register-card) a {
+    font-size: 16.5px !important;
+    line-height: 1.45 !important;
+}
+
+:is(.auth-card, .login-card, .register-card) .btn-primary,
+:is(.login-card, .register-card) button[type="submit"] {
+    font-size: 18px !important;
+    min-height: 50px !important;
+}
+
 /* ==========================================================================
    FurFresh customer portal (everything is scoped under .portal-page)
    ========================================================================== */
+
 .portal-page {
     --portal-scale: var(--auth-scale, .85);
     --portal-sidebar: 300px;
@@ -697,11 +740,14 @@ body.auth-page {
     line-height: 1.5;
 }
 
-    .portal-page h1, .portal-page h2, .portal-page p {
+    .portal-page h1,
+    .portal-page h2,
+    .portal-page p {
         margin: 0;
     }
 
     /* ---------- Background ---------- */
+
     .portal-page .portal-backdrop {
         position: fixed;
         inset: 0;
@@ -799,6 +845,7 @@ body.auth-page {
     }
 
     /* ---------- Sidebar ---------- */
+
     .portal-page .portal-sidebar {
         background: var(--auth-surface);
     }
@@ -873,6 +920,7 @@ body.auth-page {
             }
 
     /* ---------- Canvas ---------- */
+
     .portal-page .portal-main {
         position: relative;
         z-index: 1;
@@ -883,6 +931,7 @@ body.auth-page {
     }
 
     /* ---------- Header and banner ---------- */
+
     .portal-page .portal-header {
         display: flex;
         flex-wrap: wrap;
@@ -970,6 +1019,7 @@ body.auth-page {
     }
 
     /* ---------- Cards ---------- */
+
     .portal-page .portal-grid {
         display: grid;
         grid-template-columns: minmax(0, 720fr) minmax(0, 373fr);
@@ -1170,6 +1220,7 @@ body.auth-page {
     }
 
     /* ---------- Empty state ---------- */
+
     .portal-page .portal-empty {
         margin: -4px -17px 0 6px;
     }
@@ -1222,6 +1273,7 @@ body.auth-page {
         }
 
 /* ---------- Desktop: fixed sidebar at the same scale as the auth pages ---------- */
+
 @media (min-width: 992px) {
     .portal-page .portal-sidebar {
         position: fixed;
@@ -1252,6 +1304,7 @@ body.auth-page {
 }
 
 /* ---------- Narrower screens ---------- */
+
 @media (max-width: 1199.98px) {
     .portal-page .portal-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -1350,7 +1403,11 @@ body.auth-page {
 /* ==========================================================================
    Bookings & Book Appointment
    ========================================================================== */
-.portal-page dl, .portal-page dd, .portal-page ol, .portal-page h3 {
+
+.portal-page dl,
+.portal-page dd,
+.portal-page ol,
+.portal-page h3 {
     margin: 0;
 }
 
@@ -1492,15 +1549,18 @@ body.auth-page {
         font-weight: 700;
     }
 
-    .portal-page .portal-table th, .portal-page .portal-table td {
+    .portal-page .portal-table th,
+    .portal-page .portal-table td {
         padding: 18px 10px;
     }
 
-        .portal-page .portal-table th:first-child, .portal-page .portal-table td:first-child {
+        .portal-page .portal-table th:first-child,
+        .portal-page .portal-table td:first-child {
             padding-left: 24px;
         }
 
-        .portal-page .portal-table th:last-child, .portal-page .portal-table td:last-child {
+        .portal-page .portal-table th:last-child,
+        .portal-page .portal-table td:last-child {
             padding-right: 24px;
         }
 
@@ -1688,7 +1748,8 @@ body.auth-page {
             outline: 2px solid var(--auth-primary);
         }
 
-.portal-page .for-medium, .portal-page .for-large {
+.portal-page .for-medium,
+.portal-page .for-large {
     display: none;
 }
 
@@ -1885,7 +1946,8 @@ body.auth-page {
     font-weight: 700;
 }
 
-.portal-page .portal-lines__due dt, .portal-page .portal-lines__due dd {
+.portal-page .portal-lines__due dt,
+.portal-page .portal-lines__due dd {
     color: var(--auth-primary);
     font-weight: 700;
 }
@@ -1969,6 +2031,7 @@ body.auth-page {
 /* ==========================================================================
    feature/profile-pets: My Pets + Profile cards & typography
    ========================================================================== */
+
 .portal-page .pp-section {
     display: flex;
     align-items: center;
@@ -2168,8 +2231,31 @@ body.auth-page {
     }
 }
 
-/* Base modal shell & backdrop */
-dialog.ff-modal,
+/* ==========================================================================
+   Modals (.ff-modal)
+   !important here overrides Bootstrap and the earlier base sizes.
+   ========================================================================== */
+
+/* ---------- A. Base styles: shell, header, body blocks, fields, chips, buttons, reschedule ---------- */
+
+dialog.ff-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    border: 0;
+    border-radius: 18px;
+    background: #fff;
+    color: #16202a;
+    box-shadow: 0 20px 50px rgba(22, 32, 42, 0.18);
+    width: min(720px, calc(100vw - 32px)) !important;
+    max-width: 720px !important;
+    max-height: calc(100vh - 24px) !important;
+    padding: 24px 36px !important;
+    overflow-y: auto !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
 .ff-modal {
     position: fixed;
     inset: 0;
@@ -2185,43 +2271,57 @@ dialog.ff-modal,
     box-shadow: 0 20px 50px rgba(22, 32, 42, 0.18);
 }
 
-    dialog.ff-modal.ff-modal--wide,
     .ff-modal.ff-modal--wide {
         width: min(680px, calc(100vw - 32px));
     }
 
-    dialog.ff-modal.ff-modal--sm,
-    .ff-modal.ff-modal--sm {
-        width: min(440px, calc(100vw - 32px));
-        text-align: center;
-    }
+dialog.ff-modal.ff-modal--sm {
+    text-align: center;
+}
 
-    dialog.ff-modal::backdrop,
-    .ff-modal-backdrop {
-        background: rgba(22, 32, 42, 0.42);
-    }
+.ff-modal.ff-modal--sm {
+    width: min(440px, calc(100vw - 32px));
+    text-align: center;
+}
 
-    .ff-modal > header,
-    .ff-modal__header,
-    .ff-modal__head {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-        padding-bottom: 16px;
-        margin-bottom: 16px;
-        border-bottom: 1px solid #e6edf3;
-    }
+dialog.ff-modal::backdrop,
+.ff-modal-backdrop {
+    background: rgba(22, 32, 42, 0.42);
+}
 
-    .ff-modal h2,
-    .ff-modal__title {
-        margin: 0;
-        padding-right: 36px;
-        font-size: 20px;
-        font-weight: 700;
-        line-height: 1.25;
-        color: #16202a;
-    }
+.ff-modal.ff-modal--lg {
+    width: min(680px, calc(100vw - 32px));
+}
+
+.ff-modal > header,
+.ff-modal__header,
+.ff-modal__head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #e6edf3;
+}
+
+.ff-modal h2 {
+    margin: 0;
+    padding-right: 36px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #16202a;
+    font-size: 29.5px !important;
+}
+
+.ff-modal__title {
+    margin: 0;
+    padding-right: 36px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #16202a;
+}
 
 .ff-modal__subtitle {
     margin: 0;
@@ -2236,9 +2336,7 @@ dialog.ff-modal,
     gap: 8px;
 }
 
-/* Borderless × aligned with the first line of the title */
-.ff-modal [data-close-modal]:not(.ff-modal__footer button):not(footer button),
-.ff-modal__close {
+.ff-modal [data-close-modal]:not(.ff-modal__footer button):not(footer button) {
     position: absolute;
     top: 26px;
     right: 26px;
@@ -2256,7 +2354,13 @@ dialog.ff-modal,
     cursor: pointer;
 }
 
-/* Status pills */
+.ff-modal__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
 .ff-pill,
 .ff-modal [data-bd-status] {
     display: inline-flex;
@@ -2283,7 +2387,6 @@ dialog.ff-modal,
     color: #b4232c;
 }
 
-/* Mint pet / schedule banner */
 .ff-pet-banner {
     padding: 13px 16px;
     margin-bottom: 14px;
@@ -2292,7 +2395,8 @@ dialog.ff-modal,
     color: #16202a;
 }
 
-    .ff-pet-banner strong {
+    .ff-pet-banner strong,
+    .ff-modal__mint strong {
         display: block;
         font-size: 13.5px;
         font-weight: 700;
@@ -2305,7 +2409,6 @@ dialog.ff-modal,
         color: #475569;
     }
 
-/* Soft slate breakdown / summary box */
 .ff-modal__rows {
     display: grid;
     gap: 9px;
@@ -2335,7 +2438,245 @@ dialog.ff-modal,
     border-top: 1px solid #e2e8f0;
 }
 
-/* Amber deposit reminder / rejection notice */
+.ff-proof-card img {
+    width: 68px;
+    height: 68px;
+    border: 1px solid #d5dde6;
+    border-radius: 10px;
+    object-fit: cover;
+    background: #fff;
+    flex-shrink: 0;
+}
+
+.ff-dropzone strong {
+    color: #16202a;
+}
+
+.ff-modal__warn strong,
+.ff-callout-warn strong {
+    display: block;
+    margin-bottom: 3px;
+    font-weight: 700;
+}
+
+.ff-modal label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #16202a;
+}
+
+.ff-modal input[type="text"],
+.ff-modal input[type="email"],
+.ff-modal input[type="tel"],
+.ff-modal select,
+.ff-modal textarea {
+    width: 100%;
+    border: 1px solid #d5dde6;
+    border-radius: 10px;
+    background: #fff;
+    font-family: inherit;
+    color: #16202a;
+    font-size: 18px !important;
+    padding: 13px 16px !important;
+}
+
+.ff-modal input[readonly] {
+    background: #eef3f7;
+    color: #475569;
+}
+
+.ff-slot input,
+.portal-chip input {
+    display: none;
+}
+
+.ff-slot span {
+    display: block;
+    text-align: center;
+    padding: 7px 10px;
+    border: 1px solid #2b5b84;
+    border-radius: 999px;
+    color: #2b5b84;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.ff-modal__mint span {
+    display: block;
+    margin-top: 2px;
+    font-size: 12.5px;
+    color: #475569;
+}
+
+.ff-slot input:checked + span {
+    background: #2b5b84;
+    color: #fff;
+}
+
+.ff-slot.is-unavailable span {
+    border-color: #eef2f6;
+    background: #eef2f6;
+    color: #64748b;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+.portal-chip span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 14px;
+    border: 1px solid #2b5b84;
+    border-radius: 999px;
+    background: #fff;
+    color: #2b5b84;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.portal-chip input:checked + span,
+.ff-cal__day.is-selected {
+    background: #2b5b84;
+    color: #fff;
+    font-weight: 600;
+}
+
+.ff-modal label:not(.portal-chip):not(.ff-slot) {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #16202a;
+    font-size: 18px !important;
+}
+
+.ff-modal footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e6edf3;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 12px !important;
+}
+
+.ff-modal--sm .ff-modal__footer,
+.ff-modal--sm footer {
+    justify-content: center;
+    padding-top: 0;
+    border-top: 0;
+}
+
+.ff-modal__footer button:not(.ff-modal__link-danger),
+.ff-modal footer button:not(.ff-modal__link-danger) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 7px 18px;
+    border: 1px solid #2b5b84;
+    border-radius: 999px;
+    background: #fff;
+    color: #2b5b84;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.ff-modal button[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 7px 18px;
+    border: 1px solid #2b5b84;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    border-color: #2b5b84;
+    background: #2b5b84;
+    color: #fff;
+}
+
+.ff-modal__footer button:last-child:not([data-close-modal]),
+.ff-modal footer button:last-child:not([data-close-modal]),
+.ff-modal__foot button:last-child:not([data-close-modal]) {
+    border-color: #2b5b84;
+    background: #2b5b84;
+    color: #fff;
+}
+
+.ff-modal button.ff-btn-danger,
+.ff-modal button[type="submit"].ff-modal__btn-danger {
+    border-color: #b4232c;
+    background: #b4232c;
+    color: #fff;
+}
+
+.ff-modal__foot [data-close-modal] {
+    position: static;
+    width: auto;
+    height: auto;
+    font-size: 13px;
+}
+
+.ff-modal__foot button:not(.ff-modal__link-danger) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 7px 18px;
+    border: 1px solid #2b5b84;
+    border-radius: 999px;
+    background: #fff;
+    color: #2b5b84;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.ff-modal__foot button[type="submit"] {
+    border-color: #2b5b84;
+    background: #2b5b84;
+    color: #fff;
+}
+
+.ff-modal__foot button.ff-modal__btn-danger {
+    border-color: #b4232c;
+    background: #b4232c;
+    color: #fff;
+}
+
+.ff-modal .ff-modal__foot [data-close-modal],
+.ff-modal .ff-modal__footer [data-close-modal],
+.ff-modal footer [data-close-modal] {
+    position: static;
+    top: auto;
+    right: auto;
+    width: auto;
+    height: auto;
+    min-height: 36px;
+    padding: 7px 18px;
+    border: 1px solid #2b5b84;
+    border-radius: 999px;
+    background: #fff;
+    color: #2b5b84;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
 .ff-callout-warn {
     padding: 13px 16px;
     margin-bottom: 14px;
@@ -2346,13 +2687,6 @@ dialog.ff-modal,
     line-height: 1.45;
 }
 
-    .ff-callout-warn strong {
-        display: block;
-        margin-bottom: 3px;
-        font-weight: 700;
-    }
-
-/* Proof of payment row (flat white, bordered thumbnail) */
 .ff-proof-card {
     display: flex;
     align-items: center;
@@ -2361,17 +2695,6 @@ dialog.ff-modal,
     background: transparent;
 }
 
-    .ff-proof-card img {
-        width: 68px;
-        height: 68px;
-        border: 1px solid #d5dde6;
-        border-radius: 10px;
-        object-fit: cover;
-        background: #fff;
-        flex-shrink: 0;
-    }
-
-/* Dashed receipt upload dropzone (Rejected Proof state) */
 .ff-dropzone {
     display: flex;
     flex-direction: column;
@@ -2389,40 +2712,6 @@ dialog.ff-modal,
     cursor: pointer;
 }
 
-    .ff-dropzone strong {
-        color: #16202a;
-    }
-
-/* Form fields, read-only input & pill toggles inside modals */
-.ff-modal label {
-    display: block;
-    margin-bottom: 6px;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #16202a;
-}
-
-.ff-modal input[type="text"],
-.ff-modal input[type="email"],
-.ff-modal input[type="tel"],
-.ff-modal select,
-.ff-modal textarea {
-    width: 100%;
-    padding: 10px 13px;
-    border: 1px solid #d5dde6;
-    border-radius: 10px;
-    background: #fff;
-    font-family: inherit;
-    font-size: 13px;
-    color: #16202a;
-}
-
-.ff-modal input[readonly] {
-    background: #eef3f7;
-    color: #475569;
-}
-
-/* Email pill on Forgot Password & icon badge on Logout */
 .ff-email-pill {
     display: inline-block;
     margin: 14px 0 18px;
@@ -2447,9 +2736,7 @@ dialog.ff-modal,
     color: #1f5c7a;
 }
 
-/* Footer actions */
-.ff-modal__footer,
-.ff-modal footer {
+.ff-modal__footer {
     display: flex;
     align-items: center;
     justify-content: flex-end;
@@ -2457,13 +2744,6 @@ dialog.ff-modal,
     margin-top: 20px;
     padding-top: 16px;
     border-top: 1px solid #e6edf3;
-}
-
-.ff-modal--sm .ff-modal__footer,
-.ff-modal--sm footer {
-    justify-content: center;
-    padding-top: 0;
-    border-top: 0;
 }
 
 .ff-modal__link-danger {
@@ -2476,39 +2756,6 @@ dialog.ff-modal,
     font-weight: 600;
     text-decoration: underline;
     cursor: pointer;
-}
-
-.ff-modal__footer button:not(.ff-modal__link-danger),
-.ff-modal footer button:not(.ff-modal__link-danger),
-.ff-modal button[type="submit"] {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 36px;
-    padding: 7px 18px;
-    border: 1px solid #2b5b84;
-    border-radius: 999px;
-    background: #fff;
-    color: #2b5b84;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.2;
-    cursor: pointer;
-}
-
-.ff-modal button[type="submit"],
-.ff-modal__footer button:last-child:not([data-close-modal]),
-.ff-modal footer button:last-child:not([data-close-modal]) {
-    border-color: #2b5b84;
-    background: #2b5b84;
-    color: #fff;
-}
-
-.ff-modal button.ff-btn-danger {
-    border-color: #b4232c;
-    background: #b4232c;
-    color: #fff;
 }
 
 .ff-rs-grid {
@@ -2552,6 +2799,12 @@ dialog.ff-modal,
     font-size: 12.5px;
 }
 
+.ff-slot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
 .ff-cal__dow {
     color: #64748b;
     padding: 4px 0;
@@ -2567,57 +2820,18 @@ dialog.ff-modal,
     cursor: pointer;
 }
 
-    .ff-cal__day.is-selected {
-        background: #2b5b84;
-        color: #fff;
-        font-weight: 600;
-    }
+.ff-modal .portal-label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #16202a;
+}
 
 .ff-rs-group {
     color: #16202a;
     font-weight: 600;
     font-size: 12.5px;
-}
-
-.ff-slot-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-}
-
-.ff-slot input {
-    display: none;
-}
-
-.ff-slot span {
-    display: block;
-    text-align: center;
-    padding: 7px 10px;
-    border: 1px solid #2b5b84;
-    border-radius: 999px;
-    color: #2b5b84;
-    font-size: 12.5px;
-    font-weight: 500;
-    cursor: pointer;
-}
-
-.ff-slot input:checked + span {
-    background: #2b5b84;
-    color: #fff;
-}
-
-.ff-slot.is-unavailable span {
-    border-color: #eef2f6;
-    background: #eef2f6;
-    color: #64748b;
-    text-decoration: line-through;
-    cursor: not-allowed;
-}
-
-/* Aliases para sa existing partial class names (.ff-modal--lg, __sub, __mint, __foot) */
-dialog.ff-modal.ff-modal--lg,
-.ff-modal.ff-modal--lg {
-    width: min(680px, calc(100vw - 32px));
 }
 
 .ff-modal__sub {
@@ -2634,19 +2848,6 @@ dialog.ff-modal.ff-modal--lg,
     color: #16202a;
 }
 
-    .ff-modal__mint strong {
-        display: block;
-        font-size: 13.5px;
-        font-weight: 700;
-    }
-
-    .ff-modal__mint span {
-        display: block;
-        margin-top: 2px;
-        font-size: 12.5px;
-        color: #475569;
-    }
-
 .ff-modal__foot {
     display: flex;
     align-items: center;
@@ -2657,38 +2858,6 @@ dialog.ff-modal.ff-modal--lg,
     border-top: 1px solid #e6edf3;
 }
 
-    .ff-modal__foot [data-close-modal] {
-        position: static;
-        width: auto;
-        height: auto;
-        font-size: 13px;
-    }
-
-    .ff-modal__foot button:not(.ff-modal__link-danger) {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 36px;
-        padding: 7px 18px;
-        border: 1px solid #2b5b84;
-        border-radius: 999px;
-        background: #fff;
-        color: #2b5b84;
-        font-family: inherit;
-        font-size: 13px;
-        font-weight: 600;
-        line-height: 1.2;
-        cursor: pointer;
-    }
-
-    .ff-modal__foot button[type="submit"],
-    .ff-modal__foot button:last-child:not([data-close-modal]) {
-        border-color: #2b5b84;
-        background: #2b5b84;
-        color: #fff;
-    }
-
-/* Aliases para sa _CancelBookingModal at _PetFormModal */
 .ff-modal__box {
     display: grid;
     gap: 9px;
@@ -2708,74 +2877,6 @@ dialog.ff-modal.ff-modal--lg,
     line-height: 1.45;
 }
 
-    .ff-modal__warn strong {
-        display: block;
-        margin-bottom: 3px;
-        font-weight: 700;
-    }
-
-.ff-modal__foot button.ff-modal__btn-danger,
-.ff-modal button[type="submit"].ff-modal__btn-danger {
-    border-color: #b4232c;
-    background: #b4232c;
-    color: #fff;
-}
-
-.portal-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.portal-chip {
-    margin: 0;
-    cursor: pointer;
-}
-
-    .portal-chip input {
-        display: none;
-    }
-
-    .portal-chip span {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 6px 14px;
-        border: 1px solid #2b5b84;
-        border-radius: 999px;
-        background: #fff;
-        color: #2b5b84;
-        font-size: 12.5px;
-        font-weight: 500;
-        line-height: 1.2;
-    }
-
-    .portal-chip input:checked + span {
-        background: #2b5b84;
-        color: #fff;
-        font-weight: 600;
-    }
-
-/* Fix: ibalik ang footer [data-close-modal] sa ilalim at pantayin ang font sizes */
-.ff-modal .ff-modal__foot [data-close-modal],
-.ff-modal .ff-modal__footer [data-close-modal],
-.ff-modal footer [data-close-modal] {
-    position: static;
-    top: auto;
-    right: auto;
-    width: auto;
-    height: auto;
-    min-height: 36px;
-    padding: 7px 18px;
-    border: 1px solid #2b5b84;
-    border-radius: 999px;
-    background: #fff;
-    color: #2b5b84;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.2;
-}
-
 .ff-modal__close {
     position: absolute;
     top: 26px;
@@ -2790,41 +2891,25 @@ dialog.ff-modal.ff-modal--lg,
     line-height: 1;
 }
 
-.ff-modal label:not(.portal-chip):not(.ff-slot),
-.ff-modal .portal-label {
-    display: block;
-    margin-bottom: 6px;
-    font-size: 12.5px;
-    font-weight: 600;
-    line-height: 1.3;
-    color: #16202a;
+.portal-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
-.ff-modal .portal-chip span,
-.ff-modal .ff-slot span {
-    font-size: 12.5px;
+.portal-chip {
+    margin: 0;
+    cursor: pointer;
 }
 
-.ff-modal .ff-modal__foot button,
-.ff-modal .ff-modal__footer button,
-.ff-modal footer button {
-    font-size: 13px;
+/* ---------- B. Larger modal sizes and footer layout (keep these below section A) ---------- */
+
+dialog.ff-modal::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
 }
 
-/* Final override: slight font bump (+1px) pati sa reschedule banner at calendar */
-dialog.ff-modal {
-    width: min(720px, calc(100vw - 32px)) !important;
-    max-width: 720px !important;
-    padding: 34px 36px !important;
-}
-
-    dialog.ff-modal:has(.ff-resched-grid),
-    dialog.ff-modal#rescheduleModal {
-        width: min(780px, calc(100vw - 32px)) !important;
-        max-width: 780px !important;
-    }
-
-.ff-modal h2,
 .ff-modal h3,
 .ff-modal .ff-modal__title {
     font-size: 29.5px !important;
@@ -2835,55 +2920,28 @@ dialog.ff-modal {
     font-size: 18.5px !important;
 }
 
-.ff-modal label:not(.portal-chip):not(.ff-slot),
-.ff-modal .portal-label,
 .ff-modal .ff-modal__row,
-.ff-modal .ff-modal__warn {
-    font-size: 18px !important;
-}
-
-.ff-modal input[type="text"],
-.ff-modal input[type="email"],
-.ff-modal input[type="tel"],
-.ff-modal select,
-.ff-modal textarea {
-    font-size: 18px !important;
-    padding: 13px 16px !important;
-}
-
-.ff-modal .portal-chip span,
-.ff-modal .ff-slot span {
-    font-size: 17.5px !important;
-    padding: 10px 18px !important;
-}
-
-/* Reschedule mint banner, calendar days, at time slot boxes */
+.ff-modal .ff-modal__warn,
 .ff-modal__banner,
+.ff-modal .portal-label,
 .ff-modal [data-rs-pet] {
     font-size: 18px !important;
 }
 
     .ff-modal__banner span,
-    .ff-modal [data-rs-current] {
+    .ff-modal .ff-slots button,
+    .ff-modal .ff-slots,
+    .ff-modal [data-rs-current],
+    .ff-modal .ff-resched-card,
+    .ff-modal .ff-resched-card button,
+    .ff-modal .ff-resched-card strong,
+    .ff-modal .ff-cal,
+    .ff-modal .ff-cal button,
+    #rescheduleModal label[for],
+    #rescheduleModal .portal-label,
+    #rescheduleModal :is(div, section) :is(p, span, small, label):not(.ff-slot):not(.ff-slot span):not([data-rs-pet]):not([data-rs-current]) {
         font-size: 16.5px !important;
     }
-
-.ff-modal .ff-resched-grid {
-    gap: 18px !important;
-}
-
-.ff-modal .ff-resched-card,
-.ff-modal .ff-resched-card button,
-.ff-modal .ff-resched-card span,
-.ff-modal .ff-resched-card strong,
-.ff-modal .ff-cal,
-.ff-modal .ff-cal button,
-.ff-modal .ff-cal span,
-.ff-modal .ff-slots,
-.ff-modal .ff-slots button,
-.ff-modal .ff-slots span {
-    font-size: 16.5px !important;
-}
 
 .ff-modal__status {
     display: inline-flex;
@@ -2952,61 +3010,66 @@ dialog.ff-modal {
         font-size: 17.5px !important;
     }
 
+.ff-modal .portal-chip span,
+.ff-modal .ff-slot span {
+    font-size: 17.5px !important;
+    padding: 10px 18px !important;
+}
+
+.ff-modal .ff-slots span,
+.ff-modal .ff-resched-card span,
+.ff-modal .ff-cal span {
+    font-size: 16.5px !important;
+}
+
+.ff-modal footer button,
+.ff-modal .ff-modal__foot button,
+.ff-modal .ff-modal__footer button {
+    position: static !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    vertical-align: middle !important;
+    width: auto !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 28px !important;
+    box-sizing: border-box !important;
+    border-width: 1.5px !important;
+    border-style: solid !important;
+    border-radius: 999px !important;
+    font-size: 17.5px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+}
+
+    .ff-modal .ff-modal__foot button[data-close-modal],
+    .ff-modal .ff-modal__footer button[data-close-modal],
+    .ff-modal footer button[data-close-modal] {
+        border-color: #2b5b84 !important;
+        background: #fff !important;
+        color: #2b5b84 !important;
+    }
+
+dialog.ff-modal:has(.ff-resched-grid),
+dialog.ff-modal#rescheduleModal {
+    width: min(780px, calc(100vw - 32px)) !important;
+    max-width: 780px !important;
+}
+
+.ff-modal .ff-resched-grid {
+    gap: 18px !important;
+}
+
 .ff-modal .ff-modal__foot,
-.ff-modal .ff-modal__footer,
-.ff-modal footer {
+.ff-modal .ff-modal__footer {
     display: flex !important;
     align-items: center !important;
     justify-content: flex-end !important;
     gap: 12px !important;
 }
 
-    .ff-modal .ff-modal__foot button,
-    .ff-modal .ff-modal__footer button,
-    .ff-modal footer button {
-        position: static !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        margin: 0 !important;
-        vertical-align: middle !important;
-        width: auto !important;
-        height: 48px !important;
-        min-height: 48px !important;
-        padding: 0 28px !important;
-        box-sizing: border-box !important;
-        border-width: 1.5px !important;
-        border-style: solid !important;
-        border-radius: 999px !important;
-        font-size: 17.5px !important;
-        font-weight: 600 !important;
-        line-height: 1 !important;
-    }
-
-        .ff-modal .ff-modal__foot button[data-close-modal],
-        .ff-modal .ff-modal__footer button[data-close-modal],
-        .ff-modal footer button[data-close-modal] {
-            border-color: #2b5b84 !important;
-            background: #fff !important;
-            color: #2b5b84 !important;
-        }
-
-.ff-modal button.ff-modal__close {
-    position: absolute !important;
-    top: 26px !important;
-    right: 26px !important;
-    width: 34px !important;
-    height: 34px !important;
-    min-height: 34px !important;
-    padding: 0 !important;
-    border: 0 !important;
-    background: transparent !important;
-    color: #334155 !important;
-    font-size: 26px !important;
-    line-height: 1 !important;
-}
-
-/* Reschedule & close (×): mas malaking ×, headers, Morning/Afternoon, at Note (optional) */
 .ff-modal button.ff-modal__close,
 #rescheduleModal button.ff-modal__close {
     position: absolute !important;
@@ -3028,40 +3091,16 @@ dialog.ff-modal {
     line-height: 1 !important;
 }
 
-/* Select Date, Select Time Slot, December 2026 */
 #rescheduleModal :is(div, section) :is(h4, h5, strong):not([data-rs-pet]):not(.ff-modal__foot *) {
     font-size: 18px !important;
     font-weight: 700 !important;
 }
 
-/* Morning, Afternoon, at Note (optional) */
-#rescheduleModal label[for],
-#rescheduleModal .portal-label,
-#rescheduleModal :is(div, section) :is(p, span, small, label):not(.ff-slot):not(.ff-slot span):not([data-rs-pet]):not([data-rs-current]) {
-    font-size: 16.5px !important;
-}
-
-/* Calendar month arrows at day buttons */
 #rescheduleModal :is(div, section) button:not(.ff-modal__close):not(.ff-modal__foot button):not(.ff-slot) {
     min-width: 36px;
     min-height: 36px;
     font-size: 16px !important;
 }
-
-/* Itago ang scrollbar sa modals at sikipan nang slight ang vertical spacing */
-dialog.ff-modal {
-    max-height: calc(100vh - 24px) !important;
-    padding: 24px 36px !important;
-    overflow-y: auto !important;
-    scrollbar-width: none !important;
-    -ms-overflow-style: none !important;
-}
-
-    dialog.ff-modal::-webkit-scrollbar {
-        display: none !important;
-        width: 0 !important;
-        height: 0 !important;
-    }
 
 #rescheduleModal .ff-modal__head,
 #rescheduleModal .ff-modal__banner {
@@ -3069,12 +3108,12 @@ dialog.ff-modal {
 }
 
 #rescheduleModal textarea {
-    rows: 2;
     min-height: 68px !important;
     padding: 10px 14px !important;
 }
 
-/* Forgot Password modal — exact proportions from Forgot Password_2.png */
+/* ---------- Forgot Password modal ---------- */
+
 dialog.ff-modal.ff-modal--forgot[open] {
     display: flex !important;
     flex-direction: column !important;
@@ -3152,7 +3191,8 @@ dialog.ff-modal.ff-modal--forgot[open] {
         background: #21496b !important;
     }
 
-/* Forgot Password modal — square, larger text, button pushed lower */
+/* ---------- Dialogs without a form (square layout) ---------- */
+
 dialog.ff-modal[open]:not(:has(form)):not(#bookingDetailsModal) {
     display: flex !important;
     flex-direction: column !important;
@@ -3230,6 +3270,8 @@ dialog.ff-modal[open]:not(:has(form)):not(#bookingDetailsModal) {
         dialog.ff-modal[open]:not(:has(form)):not(#bookingDetailsModal) [data-close-modal]:not(.ff-modal__close):hover {
             background: #21496b !important;
         }
+
+/* ---------- Logout modal ---------- */
 
 dialog#logoutModal[open] {
     position: fixed !important;
@@ -3323,6 +3365,8 @@ dialog#logoutModal[open] {
             background: #eef6fc !important;
         }
 
+/* ---------- Edit Profile panel ---------- */
+
 #editProfilePanel .portal-actions .btn {
     display: inline-flex !important;
     align-items: center !important;
@@ -3338,8 +3382,10 @@ dialog#logoutModal[open] {
     white-space: nowrap !important;
 }
 
-.portal-main,
-.portal-content,
+/* ==========================================================================
+   Book Appointment page only
+   ========================================================================== */
+
 .book-appointment-page {
     max-height: 100dvh;
 }
@@ -3385,57 +3431,3 @@ dialog#logoutModal[open] {
         min-height: 64px !important;
         max-height: 76px !important;
     }
-
-/* larger fonts — register & login (slight bump) */
-.auth-card h1,
-.login-card h1,
-.register-card h1,
-.auth-card h2,
-.login-card h2,
-.register-card h2 {
-    font-size: 34px !important;
-    line-height: 1.25 !important;
-}
-
-.auth-card label,
-.login-card label,
-.register-card label,
-.auth-card .form-label,
-.login-card .form-label,
-.register-card .form-label {
-    font-size: 17.5px !important;
-    line-height: 1.4 !important;
-    font-weight: 600 !important;
-}
-
-.auth-card .form-control,
-.login-card .form-control,
-.register-card .form-control,
-.auth-card input,
-.login-card input,
-.register-card input {
-    font-size: 17.5px !important;
-    line-height: 1.45 !important;
-}
-
-.auth-card p,
-.login-card p,
-.register-card p,
-.auth-card .form-text,
-.login-card .form-text,
-.register-card .form-text,
-.auth-card a,
-.login-card a,
-.register-card a {
-    font-size: 16.5px !important;
-    line-height: 1.45 !important;
-}
-
-.auth-card .btn-primary,
-.login-card .btn-primary,
-.register-card .btn-primary,
-.login-card button[type="submit"],
-.register-card button[type="submit"] {
-    font-size: 18px !important;
-    min-height: 50px !important;
-}

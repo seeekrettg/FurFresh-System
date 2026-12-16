@@ -1,0 +1,18 @@
+﻿<dialog id="logoutModal" class="ff-modal ff-modal--sm">
+    <div style="width:48px; height:48px; border-radius:999px; background:#dff4e8; color:#2b5b84; display:grid; place-items:center;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+        </svg>
+    </div>
+    <div>
+        <h3 class="ff-modal__title">Log out?</h3>
+        <p class="ff-modal__sub">Are you sure you want to log out?</p>
+    </div>
+    <form asp-controller="Account" asp-action="Logout" method="post" class="portal-actions" style="justify-content:center;">
+        @Html.AntiForgeryToken()
+        <button type="button" class="btn portal-btn-small" data-close-modal>Cancel</button>
+        <button type="submit" class="btn portal-btn">Log out</button>
+    </form>
+</dialog>

@@ -1,6 +1,7 @@
 ﻿@model FurFresh_System.ViewModels.LoginViewModel
 @{
     Layout = null;
+    var showAccountPreview = User.Identity?.IsAuthenticated != true || User.IsInRole(Roles.Admin);
 }
 
 <!DOCTYPE html>
@@ -13,6 +14,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght%40400;500;600;700;800&amp;display=swap" />
+    @if (showAccountPreview)
+    {
+        <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+    }
     <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
 </head>
 <body class="af-page af-admin-login">
@@ -85,10 +90,28 @@
                     <button type="submit" class="btn btn-primary rounded-pill w-100">Log in</button>
                 </form>
 
+                @if (showAccountPreview)
+                {
+                    <div class="text-center mt-4">
+                        <button type="button" id="previewAccount" aria-haspopup="dialog" aria-controls="accountDialog"
+                                class="af-link bg-transparent border-0 p-0">Create Account</button>
+                        <p class="text-secondary small mt-1 mb-0">For authorized FurFresh team members only.</p>
+                    </div>
+                }
+
                 <p class="text-center text-secondary small mt-4 mb-0">Not an admin? <a asp-controller="Account" asp-action="Login" class="af-link">Customer Login</a></p>
             </div>
         </section>
     </main>
+
+    @if (showAccountPreview)
+    {
+        <div class="ff-admin ff-font-sans">
+            <partial name="_CreateAdminAccount" />
+            <div id="previewSuccess" role="status" hidden class="position-fixed ff-bottom-20px ff-right-20px ff-z-50 ff-bg-deep-green ff-text-white ff-px-16 ff-py-12 ff-radius-16 ff-shadow-lg ff-fs-12 ff-weight-semibold"></div>
+        </div>
+        <script src="~/js/admin-account.js" asp-append-version="true"></script>
+    }
 
     <script>
         document.querySelectorAll('[data-admin-toggle]').forEach(function (button) {

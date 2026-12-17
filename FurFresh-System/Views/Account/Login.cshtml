@@ -87,13 +87,15 @@
                     <button type="submit" class="btn btn-primary rounded-pill w-100">Log in</button>
                 </form>
 
-                <p class="text-center text-secondary small mt-4 mb-0">Don&rsquo;t have an account? <a class="af-link" asp-controller="Account" asp-action="Register">Create an account</a></p>
+                <p class="text-center text-secondary small mt-4 mb-0">Don&rsquo;t have an account? <a id="openCustomerRegister" class="af-link" asp-controller="Account" asp-action="Register" aria-haspopup="dialog" aria-controls="customerRegister">Create an account</a></p>
             </div>
         </section>
     </main>
 
     <partial name="~/Views/Modals/_ForgotPasswordModal.cshtml" />
+    <partial name="~/Views/Modals/_CustomerRegisterModal.cshtml" />
 
+    <script src="~/js/customer-register.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script>
         document.querySelectorAll('[data-auth-toggle]').forEach(function (button) {

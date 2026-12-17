@@ -608,6 +608,19 @@ function renderDashboardView() {
               </div>
             </div>
           </div>
+          <section class="ff-bg-white ff-radius-16 ff-border ff-border-line ff-p-20 ff-sm-p-24 ff-shadow-xs d-flex flex-wrap align-items-center justify-content-between ff-gap-12">
+            <div>
+              <h2 class="ff-fs-18 ff-weight-bold">Account Management</h2>
+              <p class="ff-fs-13 ff-text-muted ff-mt-4">Create an admin account for a team member.</p>
+            </div>
+            <button type="button" aria-haspopup="dialog" onclick="document.getElementById('accountDialog').showModal()"
+                    class="d-flex align-items-center ff-gap-8 ff-radius-999 ff-px-16 ff-py-12 ff-bg-primary ff-hover-bg-blue-hover ff-text-white ff-weight-semibold ff-fs-14">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="9" cy="7" r="4"/><path d="M2 21a7 7 0 0114 0M19 8v6m-3-3h6"/>
+              </svg>
+              Create Account
+            </button>
+          </section>
         </div>
       `;
 }

@@ -1,4 +1,4 @@
-﻿@{
+@{
     Layout = null;
     ViewData["Title"] = "Admin Dashboard";
 }
@@ -474,11 +474,14 @@
         </div>
     </div>
 
+    <partial name="_CreateAdminAccount" />
+
     <!-- Toast Notification -->
     <div id="toastContainer" class="position-fixed ff-bottom-20px ff-right-20px ff-z-50 d-flex flex-column ff-gap-8 ff-pointer-none"></div>
 
     <!-- ==================== APPLICATION LOGIC & STATE ==================== -->
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/admin.js" asp-append-version="true"></script>
+    <script src="~/js/admin-account.js" asp-append-version="true"></script>
 </body>
 </html>

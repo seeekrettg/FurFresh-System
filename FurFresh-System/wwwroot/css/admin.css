@@ -1600,7 +1600,7 @@ body, button, input, select, textarea {
 
 
 
-body.ff-admin {
+.ff-admin {
     --auth-bg: #f4faf8;
     --auth-surface: #ffffff;
     --auth-primary: #2f5c8e;
@@ -1614,6 +1614,9 @@ body.ff-admin {
     --portal-mint-border: #a8dcc3;
     --portal-border: #d8e2ec;
     --portal-shadow: 0 8px 24px rgba(35, 46, 60, .10);
+}
+
+body.ff-admin {
     margin: 0;
     min-height: 100vh;
     background: var(--auth-bg);
@@ -2139,3 +2142,88 @@ body.ff-admin {
     .ff-admin [id$="Modal"] textarea {
         font-size: 13px;
     }
+/* Admin account dialogs */
+.ff-admin .account-modal {
+    width: min(30rem, calc(100% - 2rem));
+    max-height: 92dvh;
+    margin: auto;
+    border: 0;
+    overscroll-behavior: contain;
+}
+
+.account-modal::backdrop {
+    background: rgb(15 23 42 / 40%);
+    backdrop-filter: blur(3px);
+}
+
+.account-modal + .account-modal::backdrop {
+    backdrop-filter: none;
+}
+
+#accountForm {
+    color: var(--ff-ink, #182c3a);
+}
+
+#accountForm label {
+    margin-bottom: 6px;
+}
+
+#accountForm input {
+    height: 48px;
+    font-size: 15px;
+    color: inherit;
+    border: 1.5px solid var(--ff-line, #b7cec5);
+    background: var(--ff-surface, #f4f7f6);
+}
+
+#accountForm input::placeholder {
+    color: var(--ff-muted, #5d6d76);
+    opacity: 1;
+}
+
+#accountForm input:focus {
+    outline: none;
+    background: white;
+    border-color: var(--ff-brand-blue, #325e8a);
+    box-shadow: 0 0 0 4px rgba(50, 94, 138, .15);
+}
+
+#accountCancel {
+    border: 1px solid #6c757d;
+    color: #6c757d;
+    font-size: 1rem;
+}
+
+#accountCancel:hover {
+    background: #6c757d;
+    color: white;
+}
+
+#accountSubmit {
+    min-height: 50px;
+    font-size: 1.05rem;
+    box-shadow: 0 4px 10px rgba(50, 94, 138, .15);
+}
+
+#accountForm input[aria-invalid="true"] {
+    border-color: #b42318;
+}
+
+.account-modal [aria-pressed="false"] .eye-slash,
+.account-modal .account-error:empty {
+    display: none;
+}
+
+.account-modal .account-error {
+    padding: 12px 16px;
+}
+
+.account-modal button:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.account-modal :focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}

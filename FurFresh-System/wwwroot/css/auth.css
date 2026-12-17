@@ -1,0 +1,392 @@
+﻿/* FurFresh auth pages (Login + Register).
+   Bootstrap handles layout/forms/buttons; this file only adds the FurFresh look.
+   Colors are the same tokens used in landing.css. */
+.af-page {
+    --ff-mint: #e1f1e7;
+    --ff-blue-soft: #dce8f5;
+    --ff-surface: #f4f7f6;
+    --ff-white: #ffffff;
+    --ff-ink: #182c3a;
+    --ff-muted: #5d6d76;
+    --ff-brand-blue: #325e8a;
+    --ff-brand-blue-dark: #264a6e;
+    --ff-line: #b7cec5;
+    --ff-green: #2c7a4b;
+    font-family: 'Poppins',system-ui,-apple-system,sans-serif;
+    color: var(--ff-ink);
+    background: var(--ff-white);
+}
+
+/* Brand panel (lg+) and slim bar (below lg): mint, like the landing hero */
+.af-brand, .af-mobile-bar {
+    background: var(--ff-mint);
+    color: var(--ff-ink)
+}
+
+.af-mobile-bar {
+    padding: 16px 24px
+}
+
+.af-wordmark {
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: .04em;
+    color: var(--ff-ink)
+}
+
+.af-brand__logo {
+    max-width: 150px;
+    height: auto
+}
+
+.af-brand__copy h2 {
+    font-size: clamp(2.2rem,3.6vw,3.2rem);
+    line-height: 1.1;
+    font-weight: 800;
+    color: var(--ff-brand-blue);
+    margin-bottom: 1rem
+}
+
+.af-brand__copy p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--ff-ink);
+    max-width: 34ch;
+    margin: 0
+}
+
+.af-brand__foot {
+    font-size: .85rem;
+    color: var(--ff-muted);
+    margin: 0
+}
+
+@media (min-width:992px) {
+    .af-row {
+        min-height: 100vh
+    }
+}
+
+/* Form panel */
+.af-form-wrap {
+    max-width: 440px
+}
+
+.af-page .text-secondary {
+    color: var(--ff-muted) !important
+}
+
+.af-back {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ff-muted);
+    text-decoration: none
+}
+
+    .af-back:hover {
+        color: var(--ff-brand-blue)
+    }
+
+.af-link, .af-forgot {
+    color: var(--ff-brand-blue);
+    text-decoration: none
+}
+
+.af-link {
+    font-weight: 600
+}
+
+.af-forgot {
+    font-size: 14px;
+    font-weight: 500
+}
+
+    .af-link:hover, .af-forgot:hover {
+        color: var(--ff-brand-blue-dark);
+        text-decoration: underline
+    }
+
+/* Pill inputs on top of Bootstrap's .form-control */
+.af-input {
+    height: 48px;
+    background: var(--ff-surface);
+    border: 1.5px solid var(--ff-line);
+    color: var(--ff-ink);
+    font-size: 15px
+}
+
+    .af-input::placeholder {
+        color: var(--ff-muted);
+        opacity: 1
+    }
+
+    .af-input:focus {
+        background: var(--ff-white);
+        color: var(--ff-ink);
+        border-color: var(--ff-brand-blue);
+        box-shadow: 0 0 0 4px rgba(50,94,138,.15)
+    }
+
+.af-input--error, .input-validation-error {
+    border-color: #dc2626;
+    background: var(--ff-white)
+}
+
+.af-page .form-label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--ff-ink)
+}
+
+.af-page .form-text {
+    color: var(--ff-muted)
+}
+
+.af-page .form-check-input {
+    border-color: var(--ff-line)
+}
+
+    .af-page .form-check-input:checked {
+        background-color: var(--ff-brand-blue);
+        border-color: var(--ff-brand-blue)
+    }
+
+    .af-page .form-check-input:focus {
+        border-color: var(--ff-brand-blue);
+        box-shadow: 0 0 0 .25rem rgba(50,94,138,.2)
+    }
+
+/* Password show/hide (eye icon) */
+.af-password {
+    position: relative
+}
+
+    .af-password .af-input {
+        padding-right: 56px
+    }
+
+.af-toggle {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    border-radius: 50%;
+    color: var(--ff-muted)
+}
+
+    .af-toggle:hover {
+        color: var(--ff-brand-blue)
+    }
+
+    .af-toggle:focus-visible {
+        outline: 2.5px solid var(--ff-brand-blue)
+    }
+
+    .af-toggle .af-eye-off {
+        display: none
+    }
+
+.af-toggle--on .af-eye {
+    display: none
+}
+
+.af-toggle--on .af-eye-off {
+    display: block
+}
+
+/* Brand button (same look as .ff-pill-btn on the landing page) */
+.af-page .btn-primary {
+    --bs-btn-bg: var(--ff-brand-blue);
+    --bs-btn-border-color: var(--ff-brand-blue);
+    --bs-btn-hover-bg: var(--ff-brand-blue-dark);
+    --bs-btn-hover-border-color: var(--ff-brand-blue-dark);
+    --bs-btn-active-bg: var(--ff-brand-blue-dark);
+    --bs-btn-active-border-color: var(--ff-brand-blue-dark);
+    --bs-btn-focus-shadow-rgb: 50,94,138;
+    height: 50px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    box-shadow: 0 4px 12px rgba(50,94,138,.16);
+    transition: transform .16s ease,background-color .18s ease,box-shadow .18s ease
+}
+
+    .af-page .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(38,74,110,.22)
+    }
+
+    .af-page .btn-primary:active {
+        transform: translateY(0)
+    }
+
+/* Bubbles (same image and feel as the landing page) */
+.af-brand, .af-panel {
+    position: relative;
+    overflow: hidden
+}
+
+    .af-brand > *:not(.af-bubble), .af-panel > *:not(.af-bubble) {
+        position: relative;
+        z-index: 1
+    }
+
+.af-bubble {
+    position: absolute;
+    z-index: 0;
+    border-radius: 50%;
+    background: url("/images/bubble.png") center / contain no-repeat;
+    opacity: .9;
+    pointer-events: none
+}
+/* brand panel */
+.af-bubble--b1 {
+    width: 96px;
+    height: 96px;
+    top: 6%;
+    right: -24px
+}
+
+.af-bubble--b2 {
+    width: 24px;
+    height: 24px;
+    top: 14%;
+    left: 18%
+}
+
+.af-bubble--b3 {
+    width: 44px;
+    height: 44px;
+    top: 24%;
+    right: 22%
+}
+
+.af-bubble--b4 {
+    width: 20px;
+    height: 20px;
+    top: 38%;
+    left: 8%
+}
+
+.af-bubble--b5 {
+    width: 118px;
+    height: 118px;
+    top: 48%;
+    left: -36px
+}
+
+.af-bubble--b6 {
+    width: 30px;
+    height: 30px;
+    top: 58%;
+    right: 12%
+}
+
+.af-bubble--b7 {
+    width: 56px;
+    height: 56px;
+    bottom: 16%;
+    right: 6%
+}
+
+.af-bubble--b8 {
+    width: 22px;
+    height: 22px;
+    bottom: 10%;
+    left: 34%
+}
+
+.af-bubble--b9 {
+    width: 80px;
+    height: 80px;
+    bottom: -20px;
+    left: 12%
+}
+/* form panel */
+.af-bubble--f1 {
+    width: 72px;
+    height: 72px;
+    top: 4%;
+    right: 3%
+}
+
+.af-bubble--f2 {
+    width: 22px;
+    height: 22px;
+    top: 16%;
+    right: 11%
+}
+
+.af-bubble--f3 {
+    width: 34px;
+    height: 34px;
+    top: 46%;
+    left: 2%
+}
+
+.af-bubble--f4 {
+    width: 58px;
+    height: 58px;
+    bottom: 6%;
+    left: 5%
+}
+
+.af-bubble--f5 {
+    width: 92px;
+    height: 92px;
+    bottom: -22px;
+    right: -18px
+}
+
+@media (max-width:991.98px) {
+    .af-bubble--f1 {
+        width: 52px;
+        height: 52px
+    }
+
+    .af-bubble--f5 {
+        width: 64px;
+        height: 64px
+    }
+
+    .af-bubble--f3 {
+        display: none
+    }
+}
+
+.af-panel::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100px;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cpath fill='%23eaf4f7' d='M0 41C100 52 170 65 260 64C400 62 520 9 675 9C800 9 900 28 1000 54C1080 72 1140 84 1200 86V160H0Z'/%3E%3Cpath fill='%23ddebf8' d='M0 73C50 80 100 87 150 87C260 88 340 38 490 38C580 38 660 52 760 80C850 104 920 108 980 108C1060 107 1140 96 1200 74V160H0Z'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.af-page .af-panel {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cpath fill='%23eaf4f7' d='M0 41C100 52 170 65 260 64C400 62 520 9 675 9C800 9 900 28 1000 54C1080 72 1140 84 1200 86V160H0Z'/%3E%3Cpath fill='%23ddebf8' d='M0 73C50 80 100 87 150 87C260 88 340 38 490 38C580 38 660 52 760 80C850 104 920 108 980 108C1060 107 1140 96 1200 74V160H0Z'/%3E%3C/svg%3E") !important;
+    background-position: center bottom !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 150px !important;
+}
+
+.af-brand::before,
+.af-panel::before {
+    content: none !important;
+    display: none !important;
+}
+
+.af-page .af-panel {
+    background-size: 100% 100px !important;
+    background-position: center bottom !important;
+    background-repeat: no-repeat !important;
+}

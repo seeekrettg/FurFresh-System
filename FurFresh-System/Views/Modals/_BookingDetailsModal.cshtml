@@ -188,7 +188,6 @@
         thumb.addEventListener('load', showImage);
         thumb.addEventListener('error', showMissing);
 
-        // Tandaan ang file ng huling pinindot na booking (capture phase = una).
         let lastFile = '';
         document.addEventListener('click', e => {
             const btn = e.target.closest('[data-booking-details]');
@@ -201,16 +200,12 @@
                 thumb.removeAttribute('src');
                 return;
             }
-            showMissing();                       // default hanggang ma-load
+            showMissing();                       
             thumb.src = RECEIPT_PATH + encodeURIComponent(lastFile);
         }
-
-        // Kapag talagang nabuksan na ang modal, saka i-set ang larawan.
-        // Tumatakbo ito pagkatapos mapunan ng ibang script ang modal, kaya hindi ma-o-overwrite.
         new MutationObserver(() => { if (details.open) loadReceipt(); })
             .observe(details, { attributes: true, attributeFilter: ['open'] });
 
-        // Buksan ang lightbox.
         thumbBtn.addEventListener('click', () => {
             if (!thumb.getAttribute('src') || thumb.naturalWidth === 0) return;
             bigImg.src = thumb.src;

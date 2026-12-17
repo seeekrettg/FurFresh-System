@@ -1,7 +1,6 @@
 ﻿@model FurFresh_System.ViewModels.RegisterViewModel
 @{
     Layout = null;
-    // The controller sets ViewData["EmailExists"] = true when the email is already registered.
     var emailExists = ViewData["EmailExists"] as bool? == true;
     var hasModelError = ViewData.ModelState[string.Empty]?.Errors.Count > 0;
 }
@@ -38,7 +37,6 @@
         <div class="auth-card">
             <aside class="auth-image-panel">
                 <span class="auth-wordmark">FURFRESH</span>
-                @* Replace the text with <img class="auth-image" src="~/images/your-image.jpg" alt="..." /> *@
                 <div class="auth-image-slot">image</div>
             </aside>
 

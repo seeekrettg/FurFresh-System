@@ -33,7 +33,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseStaticFiles();   // Inihahatid ang mga file sa wwwroot na idinagdag pagkatapos ng build (hal. /uploads/receipts)
+app.UseStaticFiles();  
 app.UseRouting();
 
 

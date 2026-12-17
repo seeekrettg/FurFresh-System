@@ -2,12 +2,10 @@
     Layout = "~/Views/Shared/_PortalLayout.cshtml";
     ViewData["Title"] = "Book Appointment";
 
-    // Frontend preview: choices travel in the query string. Replace with a ViewModel and POST later.
     var query = Context.Request.Query;
     string Get(string key, string fallback) => query.ContainsKey(key) ? query[key].ToString() : fallback;
 
     var step = int.TryParse(Get("step", "1"), out var s) ? Math.Clamp(s, 1, 4) : 1;
-    // Frontend: replace this empty collection with the current user's registered pets.
     var pets = Array.Empty<(string Name, string Species, string Details)>();
     var hasPets = pets.Length > 0;
     var sizes = new[]
@@ -25,7 +23,6 @@
         (Name: "Deluxe Care", Text: "Complete Care plus a special cut, nail filing, teeth brushing, tear stain wipe, and priority handling.", Price: new[] { 720, 890, 1150, 1400, 1615 })
     };
 
-    // Fixed-price add-ons use the same amount for every size.
     int[] Flat(int price) => new[] { price, price, price, price, price };
 
     var addons = new[]

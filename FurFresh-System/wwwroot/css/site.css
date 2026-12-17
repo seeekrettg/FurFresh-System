@@ -1,8 +1,4 @@
-﻿/* ==========================================================================
-   FurFresh auth pages (Login / Create Account)
-   Sizes are in px so a site-wide html { font-size } cannot shift the layout.
-   ========================================================================== */
-:root {
+﻿:root {
     --auth-bg: #f4faf8;
     --auth-surface: #ffffff;
     --auth-panel: #edf4fb;
@@ -31,7 +27,6 @@ body.auth-page {
     line-height: 1.5;
 }
 
-/* ---------- Background ---------- */
 .auth-page .portal-bubbles {
     position: fixed;
     inset: 0;
@@ -40,11 +35,11 @@ body.auth-page {
     z-index: 0;
 }
 
-    .auth-page .portal-bubbles img {
-        position: absolute;
-        height: auto;
-        opacity: .7;
-    }
+.auth-page .portal-bubbles img {
+     position: absolute;
+     height: auto;
+     opacity: .7;
+}
 
 .auth-page--login .portal-bubbles img:nth-child(1) {
     width: 100px;
@@ -154,7 +149,6 @@ body.auth-page {
     fill: var(--auth-wave-front);
 }
 
-/* ---------- Back button ---------- */
 .auth-back {
     position: absolute;
     top: 20px;
@@ -172,12 +166,11 @@ body.auth-page {
     text-decoration: none;
 }
 
-    .auth-back:hover {
-        background: var(--auth-surface);
-        color: #000;
-    }
+.auth-back:hover {
+     background: var(--auth-surface);
+     color: #000;
+}
 
-/* ---------- Shell and card ---------- */
 .auth-shell {
     position: relative;
     z-index: 1;
@@ -261,9 +254,9 @@ body.auth-page {
     padding: 150px 82px 44px 104px;
 }
 
-    .auth-page--login .auth-form-panel:has(.auth-alert) {
-        padding-top: 180px;
-    }
+.auth-page--login .auth-form-panel:has(.auth-alert) {
+    padding-top: 180px;
+}
 
 .auth-page--register .auth-form-panel {
     padding: 73px 102px 16px 96px;
@@ -275,7 +268,6 @@ body.auth-page {
     max-width: 418px;
 }
 
-/* ---------- Text ---------- */
 .auth-title {
     margin: 0;
     font-size: 24px;
@@ -309,7 +301,6 @@ body.auth-page {
     line-height: 18px;
 }
 
-/* ---------- Alert ---------- */
 .auth-page--login .auth-alert-slot {
     min-height: 79px;
 }
@@ -330,11 +321,11 @@ body.auth-page {
     font-weight: 500;
 }
 
-    .auth-alert ul {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-    }
+.auth-alert ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
 
 .auth-page--login .auth-alert {
     position: relative;
@@ -351,7 +342,6 @@ body.auth-page {
     padding: 8px 8px 8px 11px;
 }
 
-/* ---------- Fields ---------- */
 .auth-label {
     display: block;
     margin: 0;
@@ -441,9 +431,9 @@ body.auth-page {
     position: relative;
 }
 
-    .auth-password .auth-input.form-control {
-        padding-right: 68px;
-    }
+.auth-password .auth-input.form-control {
+    padding-right: 68px;
+}
 
 .auth-toggle {
     position: absolute;
@@ -466,7 +456,6 @@ body.auth-page {
     outline: 2px solid var(--auth-primary);
 }
 
-/* ---------- Validation ---------- */
 .auth-input.form-control.input-validation-error,
 .auth-input.form-control.auth-input--error {
     border-color: var(--auth-error);
@@ -489,9 +478,9 @@ body.auth-page {
     line-height: 16px;
 }
 
-    .auth-error.field-validation-valid {
-        display: none;
-    }
+.auth-error.field-validation-valid {
+    display: none;
+}
 
 .auth-message-slot .auth-error {
     padding-top: 6px;
@@ -509,7 +498,6 @@ body.auth-page {
     display: none;
 }
 
-/* ---------- Remember me / Forgot ---------- */
 .auth-options {
     display: flex;
     align-items: center;
@@ -539,10 +527,10 @@ body.auth-page {
     border-radius: 2px;
 }
 
-    .auth-check .form-check-input:checked {
-        background-color: var(--auth-primary);
-        border-color: var(--auth-primary);
-    }
+.auth-check .form-check-input:checked {
+     background-color: var(--auth-primary);
+     border-color: var(--auth-primary);
+}
 
 .auth-forgot {
     position: relative;
@@ -551,12 +539,11 @@ body.auth-page {
     text-decoration: none;
 }
 
-    .auth-forgot:hover {
-        color: var(--auth-primary);
-        text-decoration: underline;
-    }
+.auth-forgot:hover {
+     color: var(--auth-primary);
+     text-decoration: underline;
+}
 
-/* ---------- Submit and switch link ---------- */
 .auth-submit.btn {
     width: 100%;
     height: 46px;
@@ -611,12 +598,11 @@ body.auth-page {
     text-decoration: none;
 }
 
-    .auth-switch a:hover {
-        color: var(--auth-primary);
-        text-decoration: underline;
-    }
+.auth-switch a:hover {
+     color: var(--auth-primary);
+     text-decoration: underline;
+}
 
-/* ---------- Smaller screens ---------- */
 @media (max-width: 991.98px) {
     .auth-card {
         flex-direction: column;
@@ -674,8 +660,7 @@ body.auth-page {
     }
 }
 
-/* ---------- Auth text sizes (moved up from the end of the file) ----------
-   !important is kept so Bootstrap and the base auth rules below the card cannot shrink them. */
+
 :is(.auth-card, .login-card, .register-card) h1,
 :is(.auth-card, .login-card, .register-card) h2 {
     line-height: 1.25 !important;
@@ -700,9 +685,6 @@ body.auth-page {
     line-height: 1.45 !important;
 }
 
-/* ==========================================================================
-   FurFresh customer portal (everything is scoped under .portal-page)
-   ========================================================================== */
 .portal-page {
     --portal-scale: var(--auth-scale, .85);
     --portal-sidebar: 300px;
@@ -725,7 +707,7 @@ body.auth-page {
         margin: 0;
     }
 
-    /* ---------- Background ---------- */
+    
     .portal-page .portal-backdrop {
         position: fixed;
         inset: 0;
@@ -822,7 +804,7 @@ body.auth-page {
         fill: var(--auth-wave-front);
     }
 
-    /* ---------- Sidebar ---------- */
+    
     .portal-page .portal-sidebar {
         background: var(--auth-surface);
     }
@@ -896,13 +878,13 @@ body.auth-page {
                 background: var(--portal-mint);
             }
 
-    /* ---------- Canvas ---------- */
+    
     .portal-page .portal-main {
         position: relative;
         z-index: 1;
     }
 
-    /* ---------- Header and banner ---------- */
+    
     .portal-page .portal-header {
         display: flex;
         flex-wrap: wrap;
@@ -989,7 +971,7 @@ body.auth-page {
         color: var(--auth-primary);
     }
 
-    /* ---------- Cards ---------- */
+    
     .portal-page .portal-grid {
         display: grid;
         grid-template-columns: minmax(0, 720fr) minmax(0, 373fr);
@@ -1189,7 +1171,7 @@ body.auth-page {
         line-height: 1.5;
     }
 
-    /* ---------- Empty state ---------- */
+    
     .portal-page .portal-empty {
         margin: -4px -17px 0 6px;
     }
@@ -1241,7 +1223,6 @@ body.auth-page {
             text-align: center;
         }
 
-/* ---------- Desktop: fixed sidebar at the same scale as the auth pages ---------- */
 @media (min-width: 992px) {
     .portal-page .portal-sidebar {
         position: fixed;
@@ -1265,7 +1246,6 @@ body.auth-page {
     }
 }
 
-/* ---------- Narrower screens ---------- */
 @media (max-width: 1199.98px) {
     .portal-page .portal-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -1361,9 +1341,6 @@ body.auth-page {
         }
 }
 
-/* ==========================================================================
-   Bookings & Book Appointment
-   ========================================================================== */
 .portal-page dl,
 .portal-page dd,
 .portal-page ol,
@@ -1988,9 +1965,6 @@ body.auth-page {
     font-size: 18px;
 }
 
-/* ==========================================================================
-   feature/profile-pets: My Pets + Profile cards & typography
-   ========================================================================== */
 .portal-page .pp-section {
     display: flex;
     align-items: center;
@@ -2184,11 +2158,6 @@ body.auth-page {
     }
 }
 
-/* ==========================================================================
-   Modals (.ff-modal)
-   !important here overrides Bootstrap and the earlier base sizes.
-   ========================================================================== */
-/* ---------- A. Base styles: shell, header, body blocks, fields, chips, buttons, reschedule ---------- */
 dialog.ff-modal {
     position: fixed;
     inset: 0;
@@ -2853,7 +2822,6 @@ dialog.ff-modal::backdrop,
     cursor: pointer;
 }
 
-/* ---------- B. Larger modal sizes and footer layout (keep these below section A) ---------- */
 dialog.ff-modal::-webkit-scrollbar {
     display: none !important;
     width: 0 !important;
@@ -3062,7 +3030,6 @@ dialog.ff-modal#rescheduleModal {
     padding: 10px 14px !important;
 }
 
-/* ---------- Forgot Password modal ---------- */
 dialog.ff-modal.ff-modal--forgot[open] {
     display: flex !important;
     flex-direction: column !important;
@@ -3140,7 +3107,6 @@ dialog.ff-modal.ff-modal--forgot[open] {
         background: #21496b !important;
     }
 
-/* ---------- Dialogs without a form (square layout) ---------- */
 dialog.ff-modal[open]:not(:has(form)):not(#bookingDetailsModal) {
     display: flex !important;
     flex-direction: column !important;
@@ -3219,7 +3185,6 @@ dialog.ff-modal[open]:not(:has(form)):not(#bookingDetailsModal) {
             background: #21496b !important;
         }
 
-/* ---------- Logout modal ---------- */
 dialog#logoutModal[open] {
     position: fixed !important;
     inset: 0 !important;
@@ -3301,7 +3266,6 @@ dialog#logoutModal[open] {
             background: #eef6fc !important;
         }
 
-/* ---------- Edit Profile panel ---------- */
 #editProfilePanel .portal-actions .btn {
     display: inline-flex !important;
     align-items: center !important;
@@ -3313,10 +3277,6 @@ dialog#logoutModal[open] {
     white-space: nowrap !important;
 }
 
-/* ==========================================================================
-   Book Appointment page only
-   ========================================================================== */
-/* Uniform inner typography (~0.87rem body / ~0.79rem subtext) matching Bookings */
 .book-inner-match,
 .book-inner-match *,
 .book-inner-match *::before,
@@ -3357,7 +3317,6 @@ dialog#logoutModal[open] {
         margin-bottom: 0.35rem !important;
     }
 
-    /* Smaller, cleaner 01 / 02 / 03 stepper matching uniform inner text sizes */
     .book-inner-match .portal-steps {
         padding: 0.65rem 0.9rem !important;
     }
@@ -3381,7 +3340,6 @@ dialog#logoutModal[open] {
         line-height: 1.35 !important;
     }
 
-    /* Smaller, uniform buttons (+ Add a new pet & + Add Pet) */
     .book-inner-match .portal-btn-outline,
     .book-inner-match #newPet .portal-btn {
         font-size: 0.79rem !important;
@@ -3390,7 +3348,6 @@ dialog#logoutModal[open] {
         padding: 0.32rem 0.68rem !important;
     }
 
-    /* Keep size selector on a single line with NO scrollbar on desktop */
     .book-inner-match .portal-sizes {
         display: flex !important;
         align-items: center !important;
@@ -3490,7 +3447,6 @@ dialog#logoutModal[open] {
     cursor: pointer !important;
 }
 
-/* Sakto lang na sizing para sa Step 2 (Date, Time Slots, Summary) */
 .book-inner-match .portal-panel {
     padding: 0.95rem 1.05rem !important;
 }
@@ -3560,7 +3516,6 @@ dialog#logoutModal[open] {
             margin-bottom: 0 !important;
         }
 
-/* Static bottom bar at the foot of the wave without joining scrollbars */
 .book-inner-match .portal-bar {
     margin-top: auto !important;
     padding: 0.45rem 0.85rem !important;
@@ -3581,7 +3536,6 @@ dialog#logoutModal[open] {
         padding: 0.28rem 0.62rem !important;
     }
 
-/* ---------- Layout fixes ---------- */
 .portal-page .portal-main,
 .portal-page .portal-content,
 .portal-page .portal-book,
@@ -3609,7 +3563,6 @@ dialog#logoutModal[open] {
     height: 70px;
 }
 
-/* ---------- Footer: dikit sa pinakababa ---------- */
 .portal-page .book-inner-match .portal-bar {
     position: fixed;
     left: 300px;
@@ -3631,7 +3584,6 @@ dialog#logoutModal[open] {
     }
 }
 
-/* ---------- Step 2 and 3: compact ---------- */
 .portal-page .book-inner-match .portal-book-grid {
     gap: 20px;
 }
@@ -3640,7 +3592,6 @@ dialog#logoutModal[open] {
     gap: 10px;
 }
 
-    /* Year at month buttons: iisang size, kulay lang ang nagbabago */
     .portal-page .book-inner-match .portal-panel .btn.btn-sm {
         display: inline-flex;
         align-items: center;
@@ -3681,7 +3632,6 @@ dialog#logoutModal[open] {
     padding: 10px 14px;
 }
 
-/* ===== Booking Step 4: compact success card ===== */
 .portal-page .book-inner-match .portal-done {
     max-width: 560px;
     gap: 8px;
@@ -3713,7 +3663,6 @@ dialog#logoutModal[open] {
         font-size: 13px !important;
     }
 
-/* Pantay na size ang dalawang button */
 .portal-page .book-inner-match .portal-done .portal-btn.btn,
 .portal-page .book-inner-match .portal-done .portal-btn-outline.btn {
     min-width: 160px;
@@ -3725,7 +3674,6 @@ dialog#logoutModal[open] {
     line-height: 1.4 !important;
 }
 
-/* ===== Dashboard, My Pets, Profile: same size ng Book Appointment ===== */
 .portal-page .portal-content:not(:has(.book-inner-match)) {
     .portal-title {
         font-size: 24px;
@@ -3786,7 +3734,6 @@ dialog#logoutModal[open] {
     }
 }
 
-/* ===== My Pets at Profile: mas maliit na box ===== */
 .portal-page .pp-grid {
     max-width: 820px;
     gap: 16px;
@@ -3813,7 +3760,6 @@ dialog#logoutModal[open] {
     margin-top: 14px;
 }
 
-/* ===== Logout modal: mas maliit ===== */
 dialog#logoutModal[open] {
     width: min(340px, calc(100vw - 32px)) !important;
     height: fit-content !important;
@@ -3840,7 +3786,6 @@ dialog#logoutModal[open] {
         font-size: 13px !important;
     }
 
-/* ===== Edit Profile panel: mas maliit ===== */
 #editProfilePanel .portal-input.form-control {
     min-height: 34px;
     height: 34px;
@@ -3855,13 +3800,6 @@ dialog#logoutModal[open] {
     font-size: 13px !important;
 }
 
-/* ==========================================================================
-   Modals (mas maliit): Booking Details, Reschedule, Cancel, Edit Pet
-   Target: Booking Details + lahat ng dialog.ff-modal na may <form>
-   (Reschedule, Cancel, Edit Pet, atbp.) + .portal-modal.
-   Hindi apektado: Logout, Forgot Password, .ff-modal--sm.
-   ========================================================================== */
-/* Lapad */
 dialog.ff-modal:is(#bookingDetailsModal, :has(form)):not(#logoutModal, .ff-modal--forgot, .ff-modal--sm) {
     width: min(620px, calc(100vw - 32px)) !important;
     max-width: 620px !important;
@@ -3872,7 +3810,6 @@ dialog.ff-modal:is(#bookingDetailsModal, :has(form)):not(#logoutModal, .ff-modal
     max-width: 440px !important;
 }
 
-/* Lahat ng laman */
 dialog.ff-modal:is(#bookingDetailsModal, :has(form)):not(#logoutModal, .ff-modal--forgot, .ff-modal--sm),
 .portal-page .portal-modal {
     box-sizing: border-box;
@@ -3991,7 +3928,6 @@ dialog.ff-modal:is(#bookingDetailsModal, :has(form)):not(#logoutModal, .ff-modal
     }
 }
 
-/* Reschedule: calendar + time slots */
 #rescheduleModal {
     .ff-rs-grid {
         gap: 12px !important;
@@ -4055,12 +3991,6 @@ dialog.ff-modal:is(#bookingDetailsModal, :has(form)):not(#logoutModal, .ff-modal
     }
 }
 
-/* ==========================================================================
-   Success modals: Reschedule Successful / Booking Cancelled
-   I-paste sa PINAKADULO ng wwwroot/css/site.css (kailangang nasa huli).
-   May "html body ... [open][open]" para manaig sa rule na
-   dialog.ff-modal[open]:not(:has(form)) na nagpapatigil sa taas sa 360px.
-   ========================================================================== */
 html body dialog:is(#rescheduleSuccessModal, #cancelSuccessModal).ff-modal[open][open] {
     width: min(440px, calc(100vw - 32px)) !important;
     height: auto !important;
@@ -4068,7 +3998,6 @@ html body dialog:is(#rescheduleSuccessModal, #cancelSuccessModal).ff-modal[open]
     text-align: center !important;
 }
 
-    /* Walang laman ang head maliban sa X, kaya alisin ang espasyo nito */
     html body dialog:is(#rescheduleSuccessModal, #cancelSuccessModal).ff-modal[open][open] .ff-modal__head {
         min-height: 0 !important;
         margin: 0 !important;
@@ -4076,7 +4005,6 @@ html body dialog:is(#rescheduleSuccessModal, #cancelSuccessModal).ff-modal[open]
         border: 0 !important;
     }
 
-    /* X button: tanggalin ang kakaibang kahon (focus ring) */
     html body dialog:is(#rescheduleSuccessModal, #cancelSuccessModal).ff-modal[open][open] .ff-modal__close:focus,
     html body dialog:is(#rescheduleSuccessModal, #cancelSuccessModal).ff-modal[open][open] .ff-modal__close:focus-visible {
         outline: none !important;
@@ -4109,7 +4037,6 @@ html body dialog:is(#rescheduleSuccessModal, #cancelSuccessModal).ff-modal[open]
     text-align: center !important;
 }
 
-/* Check icon (CSS lang, hindi kailangan ng Font Awesome) */
 .ff-success-icon {
     align-self: center;
     display: grid;
@@ -4132,7 +4059,6 @@ html body dialog:is(#rescheduleSuccessModal, #cancelSuccessModal).ff-modal[open]
         line-height: 1;
     }
 
-/* Details card */
 .ff-success-details {
     display: flex;
     flex-direction: column;
@@ -4187,7 +4113,6 @@ html body dialog:is(#rescheduleSuccessModal, #cancelSuccessModal).ff-modal[open]
     text-align: center !important;
 }
 
-/* Back to Bookings button */
 html body dialog:is(#rescheduleSuccessModal, #cancelSuccessModal).ff-modal[open][open] button.btn {
     position: static !important;
     display: inline-flex !important;
@@ -4213,7 +4138,6 @@ html body dialog:is(#rescheduleSuccessModal, #cancelSuccessModal).ff-modal[open]
         background: #21496b !important;
     }
 
-/* Compact override: paliitin ang malalaking auth, portal, at modal sizes */
 :is(.auth-card, .login-card, .register-card) h1,
 :is(.auth-card, .login-card, .register-card) h2 {
     font-size: 24px !important;
@@ -4238,7 +4162,6 @@ html body dialog:is(#rescheduleSuccessModal, #cancelSuccessModal).ff-modal[open]
     min-height: 40px !important;
 }
 
-/* Mas compact na portal spacing at cards */
 .portal-page .portal-content {
     padding: 32px 32px 28px 24px;
 }
@@ -4251,14 +4174,12 @@ html body dialog:is(#rescheduleSuccessModal, #cancelSuccessModal).ff-modal[open]
     padding: 16px 18px;
 }
 
-/* Mas maliit na modals (maliban sa success modals na naka-set na sa dulo) */
 dialog.ff-modal:is(#bookingDetailsModal, :has(form)):not(#logoutModal, .ff-modal--forgot, .ff-modal--sm, #rescheduleSuccessModal, #cancelSuccessModal),
 .portal-page .portal-modal {
     padding: 16px 20px !important;
     font-size: 13.5px !important;
 }
 
-/* I-cut ang sobrang blank space sa ilalim ng success modals */
 html body dialog:is(#rescheduleSuccessModal, #cancelSuccessModal).ff-modal[open][open] {
     display: flex !important;
     flex-direction: column !important;
@@ -4281,7 +4202,6 @@ html body dialog:is(#rescheduleSuccessModal, #cancelSuccessModal).ff-modal[open]
         margin-bottom: 0 !important;
     }
 
-/* #rescheduleSuccessModal: kaparehong font size ng #cancelSuccessModal, pero compact height */
 html body dialog#rescheduleSuccessModal.ff-modal[open][open] {
     display: flex !important;
     flex-direction: column !important;
@@ -4309,7 +4229,6 @@ html body dialog#rescheduleSuccessModal.ff-modal[open][open] {
             font-size: 26px !important;
         }
 
-    /* Kaparehong font sizes ng Booking Cancelled modal */
     html body dialog#rescheduleSuccessModal.ff-modal[open][open] .ff-modal__title {
         font-size: 24px !important;
         line-height: 1.2 !important;
@@ -4349,7 +4268,6 @@ html body dialog#rescheduleSuccessModal.ff-modal[open][open] {
         font-size: 14.5px !important;
     }
 
-/* ===== Back at Next: pantay (lahat ng steps) ===== */
 .portal-page .book-inner-match .portal-bar .portal-actions {
     align-items: center;
 }
@@ -4365,7 +4283,6 @@ html body dialog#rescheduleSuccessModal.ff-modal[open][open] {
         line-height: 1 !important;
     }
 
-/* ===== Sidebar: mas maliit ===== */
 @media (min-width: 992px) {
     .portal-page .portal-sidebar {
         width: 216px;
@@ -4380,16 +4297,11 @@ html body dialog#rescheduleSuccessModal.ff-modal[open][open] {
         margin-left: 216px;
     }
 
-    /* para dumikit pa rin ang footer sa sidebar */
     .portal-page .book-inner-match .portal-bar {
         left: 254px;
     }
 }
 
-/* ==========================================================================
-   Login at Create Account: compact na card sa gitna
-   ========================================================================== */
-/* ---------- Card ---------- */
 body.auth-page .auth-shell {
     padding: 16px;
 }
@@ -4416,7 +4328,6 @@ body.auth-page .auth-card .auth-title {
     max-width: 420px;
 }
 
-/* ---------- Logo ---------- */
 body.auth-page .auth-card .auth-form-panel::before {
     content: "";
     flex: none;
@@ -4426,7 +4337,6 @@ body.auth-page .auth-card .auth-form-panel::before {
     background: url("/images/logo.png") center / contain no-repeat;
 }
 
-/* ---------- Titles at text ---------- */
 body.auth-page.auth-page--register .auth-title {
     display: none;
 }
@@ -4446,7 +4356,6 @@ body.auth-page .auth-card a {
     font-size: 13px !important;
 }
 
-/* ---------- Fields ---------- */
 body.auth-page .auth-card .auth-label {
     margin: 4px 0 2px;
     font-size: 14px !important;
@@ -4471,7 +4380,6 @@ body.auth-page .auth-card .auth-alert {
     margin: 8px auto;
 }
 
-/* ---------- Button at link ---------- */
 body.auth-page .auth-card .auth-submit.btn {
     height: 40px;
     min-height: 40px !important;

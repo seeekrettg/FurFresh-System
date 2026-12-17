@@ -2090,3 +2090,52 @@ body.ff-admin {
         grid-template-columns: 1fr;
     }
 }
+
+.ff-admin {
+    font-family: "Poppins", system-ui, sans-serif;
+    font-size: 13px;
+}
+
+    .ff-admin main > header h1 {
+        font-size: 21px;
+        font-weight: 700;
+    }
+
+    .ff-admin main > header #currentDateLabel {
+        font-size: 12px;
+    }
+
+    .ff-admin #navMenu .nav-btn {
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .ff-admin #tabContent h2,
+    .ff-admin #tabContent h3 {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .ff-admin #tabContent .ff-fs-14 {
+        font-size: 13px;
+    }
+
+    .ff-admin #tabContent table th,
+    .ff-admin #tabContent table td {
+        font-size: 12px;
+    }
+
+    .ff-admin #tabContent button,
+    .ff-admin #tabContent select {
+        font-size: 12px;
+    }
+
+    .ff-admin [id$="Modal"] h3 {
+        font-size: 18px;
+    }
+
+    .ff-admin [id$="Modal"] input,
+    .ff-admin [id$="Modal"] select,
+    .ff-admin [id$="Modal"] textarea {
+        font-size: 13px;
+    }

@@ -4391,3 +4391,42 @@ body.auth-page .auth-card .auth-switch {
     left: 0;
     margin-top: 12px;
 }
+
+@media (min-width: 992px) {
+    .portal-page {
+        --portal-scale: .85;
+    }
+
+        .portal-page .portal-sidebar__inner {
+            zoom: .72;
+        }
+
+            .portal-page .portal-sidebar__inner .portal-brand {
+                font-size: 36px;
+            }
+
+        .portal-page .book-inner-match .portal-bar {
+            left: 254px;
+            right: 0;
+            bottom: 0;
+        }
+}
+
+.portal-page .portal-content:not(:has(.book-inner-match)) .portal-title {
+    font-size: 28px;
+}
+
+.portal-page .portal-content:not(:has(.book-inner-match)) .portal-subtitle {
+    font-size: 15px;
+}
+
+.portal-page .portal-content:not(:has(.book-inner-match)) .portal-card__title,
+.portal-page .portal-content:not(:has(.book-inner-match)) .portal-section-title {
+    font-size: 18px;
+}
+
+.portal-page .portal-content:not(:has(.book-inner-match)) .portal-muted,
+.portal-page .portal-content:not(:has(.book-inner-match)) .portal-fields,
+.portal-page .portal-content:not(:has(.book-inner-match)) .portal-row {
+    font-size: 16px;
+}

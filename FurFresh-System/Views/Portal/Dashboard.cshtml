@@ -5,8 +5,8 @@
     var displayName = ViewBag.CustomerName as string;
 
     var greeting = string.IsNullOrWhiteSpace(displayName)
-        ? "Welcome back!"
-        : $"Welcome back, {displayName}!";
+        ? "Welcome!"
+        : $"Welcome, {displayName}!";
 
     // Replace with actual booking status during backend integration.
     var bannerState = "none";
@@ -49,7 +49,6 @@
 </header>
 
 <!-- BOOKING STATUS BANNER -->
-
 <div class="portal-banner-slot">
     @switch (bannerState)
     {
@@ -80,13 +79,11 @@
 </div>
 
 <!-- DASHBOARD CONTENT -->
-
 <div class="portal-grid">
 
     <div class="portal-column">
 
         <!-- NEXT APPOINTMENT -->
-
         <section class="portal-card portal-next">
 
             @if (upcomingAppointments.Length > 0)
@@ -128,7 +125,6 @@
                        asp-action="Bookings">
                         Cancel
                     </a>
-
                 </div>
             }
             else
@@ -159,7 +155,6 @@
         </section>
 
         <!-- RECENT BOOKINGS -->
-
         <section class="portal-card portal-recent">
 
             <div class="portal-card__head">
@@ -177,6 +172,7 @@
             </div>
 
             <ul class="portal-rows">
+
                 @foreach (var booking in recentBookings)
                 {
                     <li class="portal-row">
@@ -201,6 +197,7 @@
 
                     </li>
                 }
+
             </ul>
 
         </section>
@@ -208,7 +205,6 @@
     </div>
 
     <!-- MY PETS -->
-
     <section class="portal-card portal-pets">
 
         <div class="portal-card__head">

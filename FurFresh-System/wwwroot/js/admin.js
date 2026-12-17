@@ -1,5 +1,4 @@
-﻿// --- Initial Realistic Operational Data ---
-function toLocalDateKey(date) {
+﻿function toLocalDateKey(date) {
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
@@ -29,238 +28,14 @@ const state = {
     selectedPackageId: null,
     bookingCalendarDate: getTodayDateKey(),
     calendarGroomer: 'All Groomers',
-    selectedCustomerId: 'CUST-01',
+    selectedCustomerId: null,
     servicesCategory: 'All',
     activeReceiptBookingId: null,
     activeRemarksBookingId: null,
     activeGroomerRemovalIndex: null,
-    groomers: ['Ate Mia', 'Kuya Jun', 'Groomer Bea'],
-
-    bookings: [
-        {
-            id: 'FF-1041',
-            date: '2026-12-09',
-            time: '09:00 AM',
-            ownerId: 'CUST-01',
-            ownerName: 'Camille Reyes',
-            phone: '0917-823-4410',
-            petName: 'Mochi',
-            breed: 'Pomeranian',
-            size: 'Small',
-            service: 'Dog Complete Care',
-            groomer: 'Ate Mia',
-            depositStatus: 'Verified',
-            depositAmount: 150,
-            receiptRef: '9028 4419 8821',
-            status: 'Completed',
-            remarks: 'Bath, teddy cut, and nail buff completed. Ready for pickup!'
-        },
-        {
-            id: 'FF-1042',
-            date: '2026-12-09',
-            time: '10:30 AM',
-            ownerId: 'CUST-02',
-            ownerName: 'Rafael Mendoza',
-            phone: '0918-402-9912',
-            petName: 'Bruno',
-            breed: 'French Bulldog',
-            size: 'Medium',
-            service: 'Dog Essential Care',
-            groomer: 'Kuya Jun',
-            depositStatus: 'Unverified',
-            depositAmount: 150,
-            receiptRef: '7741 9032 1154',
-            status: 'Pending',
-            remarks: 'GCash receipt uploaded — awaiting admin deposit verification.'
-        },
-        {
-            id: 'FF-1043',
-            date: '2026-12-09',
-            time: '01:00 PM',
-            ownerId: 'CUST-03',
-            ownerName: 'Sofia Lim',
-            phone: '0927-611-3089',
-            petName: 'Biscuit',
-            breed: 'Golden Retriever',
-            size: 'Large',
-            service: 'Dog Complete Care',
-            groomer: 'Ate Mia',
-            depositStatus: 'Verified',
-            depositAmount: 150,
-            receiptRef: '5519 2834 0091',
-            status: 'Confirmed',
-            remarks: 'Deposit verified. Allotted 2-hour station slot for double coat.'
-        },
-        {
-            id: 'FF-1044',
-            date: '2026-12-09',
-            time: '02:30 PM',
-            ownerId: 'CUST-04',
-            ownerName: 'Miguel Torres',
-            phone: '0995-310-7745',
-            petName: 'Luna',
-            breed: 'Shih Tzu',
-            size: 'Small',
-            service: 'Cat Essential Care',
-            groomer: 'Groomer Bea',
-            depositStatus: 'Unverified',
-            depositAmount: 150,
-            receiptRef: '8812 0043 6721',
-            status: 'Pending',
-            remarks: 'First-time client; verify anti-rabies card upon check-in.'
-        },
-        {
-            id: 'FF-1045',
-            date: '2026-12-09',
-            time: '04:00 PM',
-            ownerId: 'CUST-05',
-            ownerName: 'Andrea Navarro',
-            phone: '0917-990-1248',
-            petName: 'Oreo',
-            breed: 'Miniature Schnauzer',
-            size: 'Small',
-            service: 'Dog Complete Care',
-            groomer: 'Kuya Jun',
-            depositStatus: 'Verified',
-            depositAmount: 150,
-            receiptRef: '6621 7789 3310',
-            status: 'Confirmed',
-            remarks: 'Confirmed! Owner requested classic schnauzer beard trim.'
-        },
-        {
-            id: 'FF-1046',
-            date: '2026-12-10',
-            time: '10:30 AM',
-            ownerId: 'CUST-01',
-            ownerName: 'Camille Reyes',
-            phone: '0917-823-4410',
-            petName: 'Koko',
-            breed: 'Maltipoo',
-            size: 'Small',
-            service: 'Dog Complete Care',
-            groomer: 'Groomer Bea',
-            depositStatus: 'No Deposit',
-            depositAmount: 0,
-            depositPaid: 0,
-            receiptRef: '—',
-            status: 'Cancelled',
-            remarks: 'Cancelled per owner request — rescheduled to next week.'
-        }
-    ],
-
-    customers: [
-        {
-            id: 'CUST-01',
-            name: 'Camille Reyes',
-            email: 'camille.reyes@email.com',
-            phone: '0917-823-4410',
-            totalBookings: 9,
-            lastVisit: 'Dec 13, 2026',
-            pets: [
-                {
-                    name: 'Mochi',
-                    species: 'Dog',
-                    breed: 'Pomeranian',
-                    weight: '4.2 kg (Small)',
-                    age: '3 yrs',
-                    temperament: 'Friendly, slightly nervous around high-velocity dryers.',
-                    allergies: 'None known; use oatmeal hypoallergenic shampoo.',
-                    vaccines: 'Up to date (Valid thru Aug 2027)'
-                },
-                {
-                    name: 'Koko',
-                    species: 'Dog',
-                    breed: 'Maltipoo',
-                    weight: '5.1 kg (Small)',
-                    age: '1.5 yrs',
-                    temperament: 'Playful and calm on grooming table.',
-                    allergies: 'Sensitive skin around paws.',
-                    vaccines: 'Up to date (Valid thru Oct 2027)'
-                }
-            ]
-        },
-        {
-            id: 'CUST-02',
-            name: 'Rafael Mendoza',
-            email: 'rafael.mendoza@email.com',
-            phone: '0918-402-9912',
-            totalBookings: 4,
-            lastVisit: 'Dec 13, 2026',
-            pets: [
-                {
-                    name: 'Bruno',
-                    species: 'Dog',
-                    breed: 'French Bulldog',
-                    weight: '13.5 kg (Medium)',
-                    age: '2 yrs',
-                    temperament: 'Very affectionate; loves facial fold cleaning.',
-                    allergies: 'Chicken-based treats prohibited.',
-                    vaccines: 'Up to date (Valid thru May 2027)'
-                }
-            ]
-        },
-        {
-            id: 'CUST-03',
-            name: 'Sofia Lim',
-            email: 'sofia.lim88@email.com',
-            phone: '0927-611-3089',
-            totalBookings: 12,
-            lastVisit: 'Dec 13, 2026',
-            pets: [
-                {
-                    name: 'Biscuit',
-                    species: 'Dog',
-                    breed: 'Golden Retriever',
-                    weight: '29.0 kg (Large)',
-                    age: '4 yrs',
-                    temperament: 'Gentle giant; sits patiently during deshedding.',
-                    allergies: 'None.',
-                    vaccines: 'Up to date (Valid thru Nov 2027)'
-                }
-            ]
-        },
-        {
-            id: 'CUST-04',
-            name: 'Miguel Torres',
-            email: 'mtorres.ph@email.com',
-            phone: '0995-310-7745',
-            totalBookings: 1,
-            lastVisit: 'Dec 13, 2026',
-            pets: [
-                {
-                    name: 'Luna',
-                    species: 'Dog',
-                    breed: 'Shih Tzu',
-                    weight: '3.4 kg (Small)',
-                    age: '6 mos',
-                    temperament: 'Puppy energy; take frequent gentle breaks.',
-                    allergies: 'No scented cologne.',
-                    vaccines: 'Complete puppy series verified'
-                }
-            ]
-        },
-        {
-            id: 'CUST-05',
-            name: 'Andrea Navarro',
-            email: 'andrea.navarro@email.com',
-            phone: '0917-990-1248',
-            totalBookings: 6,
-            lastVisit: 'Dec 13, 2026',
-            pets: [
-                {
-                    name: 'Oreo',
-                    species: 'Dog',
-                    breed: 'Miniature Schnauzer',
-                    weight: '7.8 kg (Small)',
-                    age: '5 yrs',
-                    temperament: 'Calm and cooperative; dislikes nail grinder.',
-                    allergies: 'None.',
-                    vaccines: 'Up to date (Valid thru Jul 2027)'
-                }
-            ]
-        }
-    ],
-
+    groomers: [],
+    bookings: [],
+    customers: [],
     services: [
         {
             id: 'SRV-01',
@@ -269,9 +44,9 @@ const state = {
             description: 'Full bath, blow dry, coat brushing, nail clipping, and ear cleaning.',
             duration: 90,
             prices: { Small: 425, Medium: 550, Large: 720, 'X-Large': 935, 'XX-Large': 1105 },
-            depositRule: '₱150 to reserve the slot',
+            depositRule: '50% deposit to reserve the slot',
             active: true,
-            bookingsCount: 48
+            bookingsCount: 0
         },
         {
             id: 'SRV-02',
@@ -280,9 +55,9 @@ const state = {
             description: 'Essential care plus paw pad trim, cologne, and basic trim.',
             duration: 120,
             prices: { Small: 550, Medium: 680, Large: 890, 'X-Large': 1150, 'XX-Large': 1360 },
-            depositRule: '₱150 to reserve the slot',
+            depositRule: '50% deposit to reserve the slot',
             active: true,
-            bookingsCount: 31
+            bookingsCount: 0
         },
         {
             id: 'SRV-03',
@@ -291,9 +66,9 @@ const state = {
             description: 'Complete care plus special cut, nail filing, teeth brushing, tear stain wipe, and priority handling.',
             duration: 150,
             prices: { Small: 720, Medium: 890, Large: 1150, 'X-Large': 1400, 'XX-Large': 1615 },
-            depositRule: '₱150 to reserve the slot',
+            depositRule: '50% deposit to reserve the slot',
             active: true,
-            bookingsCount: 27
+            bookingsCount: 0
         },
         {
             id: 'SRV-04',
@@ -302,9 +77,9 @@ const state = {
             description: 'Full bath, blow dry, coat brushing, nail clipping, and ear cleaning.',
             duration: 75,
             prices: { Small: 425, Medium: 550, Large: 640 },
-            depositRule: '₱150 to reserve the slot',
+            depositRule: '50% deposit to reserve the slot',
             active: true,
-            bookingsCount: 19
+            bookingsCount: 0
         },
         {
             id: 'SRV-05',
@@ -313,9 +88,9 @@ const state = {
             description: 'Essential care plus paw pad trim, cologne, and basic trim.',
             duration: 90,
             prices: { Small: 550, Medium: 680, Large: 810 },
-            depositRule: '₱150 to reserve the slot',
+            depositRule: '50% deposit to reserve the slot',
             active: true,
-            bookingsCount: 22
+            bookingsCount: 0
         },
         {
             id: 'SRV-06',
@@ -324,9 +99,9 @@ const state = {
             description: 'Complete care plus special cut, nail filing, teeth brushing, tear stain wipe, and priority handling.',
             duration: 120,
             prices: { Small: 720, Medium: 890, Large: 1020 },
-            depositRule: '₱150 to reserve the slot',
+            depositRule: '50% deposit to reserve the slot',
             active: true,
-            bookingsCount: 11
+            bookingsCount: 0
         },
         {
             id: 'SRV-07',
@@ -335,9 +110,9 @@ const state = {
             description: 'Mat removal treatment based on pet size.',
             duration: 30,
             prices: { Small: 200, Medium: 300, Large: 400, 'X-Large': 550, 'XX-Large': 750 },
-            depositRule: '₱150 to reserve the slot',
+            depositRule: '50% deposit to reserve the slot',
             active: true,
-            bookingsCount: 8
+            bookingsCount: 0
         },
         {
             id: 'SRV-08',
@@ -346,9 +121,9 @@ const state = {
             description: 'Undercoat reduction treatment based on pet size.',
             duration: 30,
             prices: { Small: 150, Medium: 200, Large: 300, 'X-Large': 450, 'XX-Large': 650 },
-            depositRule: '₱150 to reserve the slot',
+            depositRule: '50% deposit to reserve the slot',
             active: true,
-            bookingsCount: 10
+            bookingsCount: 0
         },
         {
             id: 'SRV-09',
@@ -357,9 +132,9 @@ const state = {
             description: 'Dental brushing service.',
             duration: 15,
             prices: { Small: 150, Medium: 150, Large: 150, 'X-Large': 150, 'XX-Large': 150 },
-            depositRule: '₱150 to reserve the slot',
+            depositRule: '50% deposit to reserve the slot',
             active: true,
-            bookingsCount: 6
+            bookingsCount: 0
         },
         {
             id: 'SRV-10',
@@ -368,9 +143,9 @@ const state = {
             description: 'Smooth and shape pet nails.',
             duration: 15,
             prices: { Small: 150, Medium: 150, Large: 150, 'X-Large': 150, 'XX-Large': 150 },
-            depositRule: '₱150 to reserve the slot',
+            depositRule: '50% deposit to reserve the slot',
             active: true,
-            bookingsCount: 5
+            bookingsCount: 0
         },
         {
             id: 'SRV-11',
@@ -379,9 +154,9 @@ const state = {
             description: 'Special medicated bath treatment.',
             duration: 30,
             prices: { Small: 250, Medium: 250, Large: 250, 'X-Large': 250, 'XX-Large': 250 },
-            depositRule: '₱150 to reserve the slot',
+            depositRule: '50% deposit to reserve the slot',
             active: true,
-            bookingsCount: 4
+            bookingsCount: 0
         },
         {
             id: 'SRV-12',
@@ -390,9 +165,9 @@ const state = {
             description: 'Gentle tear stain cleaning.',
             duration: 10,
             prices: { Small: 100, Medium: 100, Large: 100, 'X-Large': 100, 'XX-Large': 100 },
-            depositRule: '₱150 to reserve the slot',
+            depositRule: '50% deposit to reserve the slot',
             active: true,
-            bookingsCount: 7
+            bookingsCount: 0
         },
         {
             id: 'SRV-13',
@@ -401,9 +176,9 @@ const state = {
             description: 'Coat brightening shampoo treatment.',
             duration: 20,
             prices: { Small: 150, Medium: 150, Large: 150, 'X-Large': 150, 'XX-Large': 150 },
-            depositRule: '₱150 to reserve the slot',
+            depositRule: '50% deposit to reserve the slot',
             active: true,
-            bookingsCount: 3
+            bookingsCount: 0
         },
         {
             id: 'SRV-15',
@@ -412,21 +187,15 @@ const state = {
             description: 'Anal gland service.',
             duration: 15,
             prices: { Small: 200, Medium: 200, Large: 200, 'X-Large': 200, 'XX-Large': 200 },
-            depositRule: '₱150 to reserve the slot',
+            depositRule: '50% deposit to reserve the slot',
             active: true,
-            bookingsCount: 2
+            bookingsCount: 0
         }
     ],
-
-    activityLog: [
-        { time: '10:18 AM', text: 'Rafael Mendoza uploaded GCash receipt for Bruno (#FF-1042).', type: 'deposit' },
-        { time: '10:05 AM', text: 'Admin marked Mochi (#FF-1041) as Completed & notified Camille Reyes.', type: 'status' },
-        { time: '09:42 AM', text: 'Verified ₱150 deposit for Biscuit (#FF-1043) — Status set to Confirmed.', type: 'verified' },
-        { time: '09:15 AM', text: 'New booking request #FF-1044 submitted by Miguel Torres for Luna.', type: 'new' }
-    ]
+    activityLog: []
 };
 
-const STORAGE_KEY = 'furfresh-admin-data-v1';
+const STORAGE_KEY = 'furfresh-admin-data-clean-preview-v1';
 let persistenceLoadFailed = false;
 let persistenceWarningShown = false;
 
@@ -457,20 +226,24 @@ function loadPersistedState() {
             }
             state.bookings = saved.bookings;
             state.customers = saved.customers;
-            state.services = saved.services.filter(service =>
-                service.name !== 'Vitamin Added'
-            );
+            state.services = saved.services
+                .filter(service => service.name !== 'Vitamin Added')
+                .map(service => ({
+                    ...service,
+                    bookingsCount: Number.isFinite(service.bookingsCount) ? service.bookingsCount : 0
+                }));
             state.activityLog = saved.activityLog;
             if (Array.isArray(saved.groomers)) {
-                const groomers = [...new Set(saved.groomers
+                state.groomers = [...new Set(saved.groomers
                     .filter(groomer => typeof groomer === 'string')
                     .map(groomer => groomer.trim())
                     .filter(Boolean))];
-                state.groomers = groomers.length ? groomers : ['Ate Mia', 'Kuya Jun', 'Groomer Bea'];
+            } else {
+                state.groomers = [];
             }
-            if (typeof saved.selectedCustomerId === 'string') {
-                state.selectedCustomerId = saved.selectedCustomerId;
-            }
+            state.selectedCustomerId = typeof saved.selectedCustomerId === 'string' && saved.selectedCustomerId
+                ? saved.selectedCustomerId
+                : null;
         }
     } catch (error) {
         persistenceLoadFailed = true;
@@ -504,7 +277,6 @@ function persistState() {
 
 loadPersistedState();
 
-// --- Helper Styling Functions ---
 function getStatusBadgeClasses(status) {
     switch (status) {
         case 'Pending':
@@ -534,10 +306,10 @@ function getFilteredBookings() {
     const q = state.searchQuery.trim().toLowerCase();
     return state.bookings.filter(b => {
         const matchesSearch = !q ||
-            b.ownerName.toLowerCase().includes(q) ||
-            b.petName.toLowerCase().includes(q) ||
-            b.id.toLowerCase().includes(q) ||
-            b.service.toLowerCase().includes(q);
+            String(b.ownerName || '').toLowerCase().includes(q) ||
+            String(b.petName || '').toLowerCase().includes(q) ||
+            String(b.id || '').toLowerCase().includes(q) ||
+            String(b.service || '').toLowerCase().includes(q);
         return matchesSearch;
     });
 }
@@ -551,7 +323,6 @@ function updateSidebarBadges() {
     }
 }
 
-// --- Tab Rendering Engine ---
 function renderActiveTab() {
     persistState();
     updateSidebarBadges();
@@ -563,7 +334,6 @@ function renderActiveTab() {
     });
     const container = document.getElementById('tabContent');
 
-    // Update active nav styling
     document.querySelectorAll('.nav-btn').forEach(btn => {
         const isTarget = btn.dataset.tab === state.activeTab;
         if (isTarget) {
@@ -586,9 +356,6 @@ function renderActiveTab() {
     }
 }
 
-// =========================================================================
-// 1. DASHBOARD TAB (Exact 5-Card Wireframe Layout)
-// =========================================================================
 function getMonthlyPopularServices() {
     const currentMonth = getTodayDateKey().slice(0, 7);
     const services = state.services
@@ -639,9 +406,7 @@ function renderDashboardView() {
 
     return `
         <div class="ff-space-y-20 fade-in">
-          <!-- TOP ROW: 2 Cards matching wireframe -->
           <div class="d-grid ff-grid-cols-1 ff-lg-grid-cols-2 ff-gap-20">
-            <!-- Top-Left Card: Today's Schedule Snapshot -->
             <div class="ff-bg-white ff-radius-16 ff-border ff-border-line ff-p-20 ff-sm-p-24 ff-shadow-xs d-flex flex-column justify-content-between">
               <div class="d-flex align-items-start justify-content-between ff-gap-8">
                 <div>
@@ -680,12 +445,11 @@ function renderDashboardView() {
               </div>
 
               <div class="d-flex align-items-center justify-content-between ff-fs-12 ff-text-muted ff-pt-10 ff-border-top ff-border-line">
-                <span>Active Groomers: <strong class="ff-text-ink ff-weight-semibold">${state.groomers.map(escapeHTML).join(', ')}</strong></span>
-                <span class="d-flex align-items-center ff-gap-8 ff-text-green ff-weight-semibold"><span class="ff-w-8px ff-h-8px ff-radius-999 ff-bg-green-dot"></span>All stations operational</span>
+                <span>Active Groomers: <strong class="ff-text-ink ff-weight-semibold">${state.groomers.length ? state.groomers.map(escapeHTML).join(', ') : 'No groomers added yet.'}</strong></span>
+                <span class="d-flex align-items-center ff-gap-8 ff-text-green ff-weight-semibold"><span class="ff-w-8px ff-h-8px ff-radius-999 ff-bg-green-dot"></span>Stored locally in browser</span>
               </div>
             </div>
 
-            <!-- Top-Right Card: Pending Deposit Verifications -->
             <div class="ff-bg-white ff-radius-16 ff-border ff-border-line ff-p-20 ff-sm-p-24 ff-shadow-xs d-flex flex-column justify-content-between">
               <div class="d-flex align-items-start justify-content-between ff-gap-8">
                 <div>
@@ -698,13 +462,13 @@ function renderDashboardView() {
               <div class="ff-space-y-10 ff-my-12">
                 ${unverifiedBookings.length === 0 ? `
                   <div class="ff-bg-mint-a70 ff-radius-12 ff-p-16 text-center ff-fs-14 ff-text-green ff-weight-medium">
-                    ✓ All uploaded deposit receipts have been verified!
+                    No pending deposit verifications.
                   </div>
                 ` : unverifiedBookings.slice(0, 2).map(b => `
                   <div class="d-flex align-items-center justify-content-between ff-gap-12 ff-bg-amber-50-a70 ff-border ff-border-amber-200-a80 ff-radius-12 ff-px-14 ff-py-10">
                     <div class="ff-min-w-0px">
-                      <p class="ff-fs-14 ff-weight-semibold ff-text-ink text-truncate">${b.petName} <span class="ff-weight-normal ff-text-muted">(${b.ownerName})</span></p>
-                      <p class="ff-fs-12 ff-text-muted ff-tabular-nums">${b.time} • ₱${b.depositAmount} GCash Ref #${b.receiptRef.slice(0, 4)}...</p>
+                      <p class="ff-fs-14 ff-weight-semibold ff-text-ink text-truncate">${escapeHTML(b.petName)} <span class="ff-weight-normal ff-text-muted">(${escapeHTML(b.ownerName)})</span></p>
+                      <p class="ff-fs-12 ff-text-muted ff-tabular-nums">${escapeHTML(b.time)} • ₱${b.depositAmount} Ref #${escapeHTML(String(b.receiptRef || '').slice(0, 4))}...</p>
                     </div>
                     <button onclick="openReceiptModal('${b.id}')" class="flex-shrink-0 ff-bg-white ff-hover-bg-amber-100 ff-text-amber-900 ff-border ff-border-amber-300 ff-weight-semibold ff-fs-12 ff-px-14 ff-py-6 ff-radius-999 ff-shadow-xs ff-transition-colors">
                       Verify Receipt
@@ -714,18 +478,17 @@ function renderDashboardView() {
               </div>
 
               <div class="d-flex align-items-center justify-content-between ff-fs-12 ff-text-muted ff-pt-10 ff-border-top ff-border-line">
-                <span>Deposit policy keeps no-shows under 3%</span>
-                <span class="ff-weight-semibold ff-text-ink">Auto-notifies pet owners</span>
+                <span>50% deposit policy for slot reservations</span>
+                <span class="ff-weight-semibold ff-text-ink">Local preview mode</span>
               </div>
             </div>
           </div>
 
-          <!-- MIDDLE ROW: 1 Full-Width Card for Live Appointment Queue -->
           <div class="ff-bg-white ff-radius-16 ff-border ff-border-line ff-p-20 ff-sm-p-24 ff-shadow-xs">
             <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between ff-gap-8 ff-pb-16 ff-border-bottom ff-border-line">
               <div>
                 <h2 class="ff-fs-16 ff-leading-24px ff-weight-semibold ff-text-ink">Live Appointment Queue</h2>
-                <p class="ff-fs-13 ff-text-muted">Update booking statuses inline or add remarks to immediately update the pet owner's dashboard.</p>
+                <p class="ff-fs-13 ff-text-muted">Update booking statuses inline or record remarks locally in this browser session.</p>
               </div>
               <button onclick="switchTab('bookings')" class="align-self-start align-self-sm-auto ff-px-16 ff-py-6 ff-radius-999 ff-bg-slate-100 ff-hover-bg-slate-200 ff-text-ink ff-fs-12 ff-weight-semibold">
                 Full Bookings Table
@@ -745,18 +508,22 @@ function renderDashboardView() {
                   </tr>
                 </thead>
                 <tbody class="ff-divide-y ff-divide-line ff-fs-14 ff-leading-20px">
-                  ${todayBookings.map(b => `
+                  ${todayBookings.length === 0 ? `
+                    <tr>
+                      <td colspan="6" class="ff-py-32 text-center ff-text-muted ff-fs-14">No appointments today.</td>
+                    </tr>
+                  ` : todayBookings.map(b => `
                     <tr class="ff-hover-bg-slate-50-a80 ff-transition-colors">
                       <td class="ff-py-14 ff-px-12 text-nowrap ff-tabular-nums">
-                        <span class="ff-weight-semibold ff-text-ink d-block">${b.time}</span>
-                        <span class="ff-fs-12 ff-text-muted">${b.id}</span>
+                        <span class="ff-weight-semibold ff-text-ink d-block">${escapeHTML(b.time)}</span>
+                        <span class="ff-fs-12 ff-text-muted">${escapeHTML(b.id)}</span>
                       </td>
                       <td class="ff-py-14 ff-px-12">
-                        <p class="ff-weight-semibold ff-text-ink">${b.petName} <span class="ff-fs-12 ff-weight-normal ff-text-muted">• ${b.breed}</span></p>
-                        <p class="ff-fs-13 ff-text-muted">${b.ownerName}</p>
+                        <p class="ff-weight-semibold ff-text-ink">${escapeHTML(b.petName)} <span class="ff-fs-12 ff-weight-normal ff-text-muted">• ${escapeHTML(b.breed)}</span></p>
+                        <p class="ff-fs-13 ff-text-muted">${escapeHTML(b.ownerName)}</p>
                       </td>
                       <td class="ff-py-14 ff-px-12">
-                        <span class="ff-weight-medium ff-text-ink d-block">${b.service}</span>
+                        <span class="ff-weight-medium ff-text-ink d-block">${escapeHTML(b.service)}</span>
                         <span class="ff-fs-12 ff-text-muted">${escapeHTML(b.groomer)}</span>
                       </td>
                       <td class="ff-py-14 ff-px-12 text-nowrap">
@@ -787,9 +554,7 @@ function renderDashboardView() {
             </div>
           </div>
 
-          <!-- BOTTOM ROW: 2 Cards (65% / 35% split) -->
           <div class="d-grid ff-grid-cols-1 ff-lg-grid-cols-12 ff-gap-20">
-            <!-- Bottom-Left Card (8 cols ~65%): Popular Services Breakdown -->
             <div class="ff-lg-col-span-8 ff-bg-white ff-radius-16 ff-border ff-border-line ff-p-20 ff-sm-p-24 ff-shadow-xs">
               <div class="d-flex align-items-center justify-content-between ff-mb-16">
                 <div>
@@ -805,7 +570,7 @@ function renderDashboardView() {
         return `
                     <div>
                       <div class="d-flex align-items-center justify-content-between ff-fs-13 ff-mb-6">
-                        <span class="ff-weight-semibold ff-text-ink">${srv.name}</span>
+                        <span class="ff-weight-semibold ff-text-ink">${escapeHTML(srv.name)}</span>
                         <span class="ff-text-muted ff-weight-medium ff-tabular-nums">${bookingCount} ${bookingCount === 1 ? 'booking' : 'bookings'} (${pct}%) • from ₱${srv.prices.Small.toLocaleString()}</span>
                       </div>
                       <div class="w-100 ff-h-10px ff-bg-slate-100 ff-radius-999 overflow-hidden">
@@ -817,25 +582,26 @@ function renderDashboardView() {
               </div>
             </div>
 
-            <!-- Bottom-Right Card (4 cols ~35%): Recent Pet Owner Updates -->
             <div class="ff-lg-col-span-4 ff-bg-white ff-radius-16 ff-border ff-border-line ff-p-20 ff-sm-p-24 ff-shadow-xs">
               <div class="d-flex align-items-center justify-content-between ff-mb-16">
                 <div>
-                  <h3 class="ff-fs-16 ff-leading-24px ff-weight-semibold ff-text-ink">Recent Owner Updates</h3>
-                  <p class="ff-fs-13 ff-text-muted">Live status & deposit feed</p>
+                  <h3 class="ff-fs-16 ff-leading-24px ff-weight-semibold ff-text-ink">Recent Activity</h3>
+                  <p class="ff-fs-13 ff-text-muted">Local status & deposit log</p>
                 </div>
                 <span class="ff-w-10px ff-h-10px ff-radius-999 ff-bg-green"></span>
               </div>
 
               <div class="ff-space-y-14">
-                ${state.activityLog.slice(0, 4).map(item => `
+                ${state.activityLog.length === 0 ? `
+                  <p class="ff-fs-13 ff-text-muted">No recent activity.</p>
+                ` : state.activityLog.slice(0, 4).map(item => `
                   <div class="d-flex align-items-start ff-gap-10 ff-fs-13">
                     <span class="ff-mt-6 ff-w-8px ff-h-8px ff-radius-999 flex-shrink-0 ${item.type === 'verified' ? 'ff-bg-success-green' :
             item.type === 'deposit' ? 'ff-bg-amber-500' : 'ff-bg-deep-blue'
         }"></span>
                     <div class="ff-flex-fill">
-                      <p class="ff-text-ink ff-leading-snug">${item.text}</p>
-                      <span class="ff-fs-11 ff-text-muted ff-tabular-nums">${item.time}</span>
+                      <p class="ff-text-ink ff-leading-snug">${escapeHTML(item.text)}</p>
+                      <span class="ff-fs-11 ff-text-muted ff-tabular-nums">${escapeHTML(item.time)}</span>
                     </div>
                   </div>
                 `).join('')}
@@ -846,9 +612,6 @@ function renderDashboardView() {
       `;
 }
 
-// =========================================================================
-// 2. BOOKINGS TAB
-// =========================================================================
 function renderBookingsView() {
     const statuses = ['All', 'Pending', 'Confirmed', 'Completed', 'Cancelled'];
     const baseList = getFilteredBookings();
@@ -868,9 +631,12 @@ function renderBookingsView() {
         return matchStatus && matchDate;
     });
 
+    const emptyMessage = state.bookings.length === 0
+        ? 'No bookings yet.'
+        : 'No bookings match the current filter or search query.';
+
     return `
         <div class="ff-space-y-20 fade-in">
-          <!-- Filter Pills & Date Bar -->
           <div class="ff-bg-white ff-radius-16 ff-border ff-border-line ff-p-16 ff-sm-p-20 ff-shadow-xs d-flex flex-column flex-md-row align-items-md-center justify-content-between ff-gap-16">
             <div class="d-flex flex-wrap align-items-center ff-gap-8">
               ${statuses.map(st => {
@@ -904,12 +670,11 @@ function renderBookingsView() {
             </div>
           </div>
 
-          <!-- Bookings Management Table Card -->
           <div class="ff-bg-white ff-radius-16 ff-border ff-border-line ff-p-20 ff-sm-p-24 ff-shadow-xs">
             <div class="d-flex align-items-center justify-content-between ff-pb-16 ff-border-bottom ff-border-line">
               <div>
                 <h2 class="ff-fs-16 ff-leading-24px ff-weight-semibold ff-text-ink">Appointment & Deposit Verification Manager</h2>
-                <p class="ff-fs-13 ff-text-muted">Verify uploaded deposit receipts, change appointment statuses, and send remarks to pet owners.</p>
+                <p class="ff-fs-13 ff-text-muted">Verify uploaded deposit receipts, change appointment statuses, and record remarks locally.</p>
               </div>
               <span class="ff-fs-12 ff-weight-semibold ff-text-muted ff-tabular-nums">Showing ${filtered.length} bookings</span>
             </div>
@@ -930,21 +695,21 @@ function renderBookingsView() {
                 <tbody class="ff-divide-y ff-divide-line ff-fs-14 ff-leading-20px">
                   ${filtered.length === 0 ? `
                     <tr>
-                      <td colspan="7" class="ff-py-40 text-center ff-text-muted ff-fs-14">No bookings match the current filter or search query.</td>
+                      <td colspan="7" class="ff-py-40 text-center ff-text-muted ff-fs-14">${emptyMessage}</td>
                     </tr>
                   ` : filtered.map(b => `
                     <tr class="ff-hover-bg-slate-50-a80 ff-transition-colors">
                       <td class="ff-py-14 ff-px-12 text-nowrap ff-tabular-nums">
-                        <span class="ff-fs-12 ff-weight-bold ff-text-primary d-block">${b.id}</span>
-                        <span class="ff-weight-semibold ff-text-ink ff-fs-12">${b.date}</span>
-                        <span class="ff-fs-12 ff-text-muted d-block">${b.time}</span>
+                        <span class="ff-fs-12 ff-weight-bold ff-text-primary d-block">${escapeHTML(b.id)}</span>
+                        <span class="ff-weight-semibold ff-text-ink ff-fs-12">${escapeHTML(b.date)}</span>
+                        <span class="ff-fs-12 ff-text-muted d-block">${escapeHTML(b.time)}</span>
                       </td>
                       <td class="ff-py-14 ff-px-12">
-                        <p class="ff-weight-semibold ff-text-ink">${b.petName} <span class="ff-fs-12 ff-weight-normal ff-text-muted">(${b.breed} • ${b.size})</span></p>
-                        <p class="ff-fs-12 ff-text-muted ff-tabular-nums">${b.ownerName} • <span>${b.phone}</span></p>
+                        <p class="ff-weight-semibold ff-text-ink">${escapeHTML(b.petName)} <span class="ff-fs-12 ff-weight-normal ff-text-muted">(${escapeHTML(b.breed)} • ${escapeHTML(b.size)})</span></p>
+                        <p class="ff-fs-12 ff-text-muted ff-tabular-nums">${escapeHTML(b.ownerName)} • <span>${escapeHTML(b.phone)}</span></p>
                       </td>
                       <td class="ff-py-14 ff-px-12">
-                        <p class="ff-weight-semibold ff-text-ink ff-fs-13">${b.service}</p>
+                        <p class="ff-weight-semibold ff-text-ink ff-fs-13">${escapeHTML(b.service)}</p>
                         <p class="ff-fs-12 ff-text-muted">${escapeHTML(b.groomer)}</p>
                       </td>
                       <td class="ff-py-14 ff-px-12 text-nowrap ff-tabular-nums">
@@ -969,7 +734,7 @@ function renderBookingsView() {
                         </select>
                       </td>
                       <td class="ff-py-14 ff-px-12 ff-max-w-220px">
-                        <p class="ff-fs-13 ff-text-muted ff-line-clamp-2" title="${b.remarks}">${b.remarks || '—'}</p>
+                        <p class="ff-fs-13 ff-text-muted ff-line-clamp-2" title="${escapeHTML(b.remarks || '')}">${escapeHTML(b.remarks || '—')}</p>
                       </td>
                       <td class="ff-py-14 ff-px-12 text-end text-nowrap">
                         <button onclick="openRemarksModal('${b.id}')" class="ff-px-14 ff-py-6 ff-radius-999 ff-bg-mint ff-hover-bg-mint-soft ff-text-green ff-fs-12 ff-weight-semibold ff-transition-colors d-inline-flex align-items-center ff-gap-6">
@@ -987,9 +752,6 @@ function renderBookingsView() {
       `;
 }
 
-// =========================================================================
-// 3. CALENDAR TAB
-// =========================================================================
 function renderCalendarView() {
     const timeSlots = ['09:00 AM', '10:30 AM', '01:00 PM', '02:30 PM', '04:00 PM', '05:00 PM'];
     const groomers = [...new Set([
@@ -1025,7 +787,6 @@ function renderCalendarView() {
 
     return `
         <div class="ff-space-y-20 fade-in">
-          <!-- Calendar Top Controls -->
           <div class="ff-bg-white ff-radius-16 ff-border ff-border-line ff-p-16 ff-sm-p-20 ff-shadow-xs d-flex flex-column flex-sm-row align-items-sm-center justify-content-between ff-gap-16">
             <div class="d-flex flex-wrap align-items-center ff-gap-12">
               <div class="d-inline-flex ff-radius-999 ff-bg-slate-100 ff-p-4">
@@ -1042,7 +803,6 @@ function renderCalendarView() {
             </div>
 
             <div class="d-flex flex-wrap align-items-center ff-gap-12">
-              <!-- Legend -->
               <div class="d-none d-xl-flex align-items-center ff-gap-12 ff-fs-12 ff-weight-medium ff-text-muted ff-mr-8">
                 <span class="d-flex align-items-center ff-gap-6"><i class="ff-w-10px ff-h-10px ff-radius-999 ff-bg-amber-400 d-inline-block"></i> Pending</span>
                 <span class="d-flex align-items-center ff-gap-6"><i class="ff-w-10px ff-h-10px ff-radius-999 ff-bg-deep-blue d-inline-block"></i> Confirmed</span>
@@ -1056,7 +816,6 @@ function renderCalendarView() {
             </div>
           </div>
 
-          <!-- Interactive Schedule Grid -->
           ${state.calendarView === 'Month' ? `
             <div class="ff-bg-white ff-radius-16 ff-border ff-border-line ff-shadow-xs ff-overflow-x-auto">
               <div class="ff-min-w-840px">
@@ -1089,12 +848,12 @@ function renderCalendarView() {
                           ${dayBookings.slice(0, 3).map(appt => `
                             <button onclick="openCalendarEventModal('${appt.id}')"
                               class="w-100 text-start text-truncate ff-px-8 ff-py-4 ff-radius-6 ff-fs-10 ff-weight-semibold ${appt.status === 'Completed' ? 'ff-bg-mint-strong ff-text-success-green' : appt.status === 'Confirmed' ? 'ff-bg-blue-50 ff-text-deep-blue' : appt.status === 'Pending' ? 'ff-bg-amber-50 ff-text-amber-800' : 'ff-bg-rose-50 ff-text-rose-700'}"
-                              title="${appt.time} - ${appt.petName} - ${appt.service}">
-                              ${appt.time.replace(' ', '')} ${appt.petName}
+                              title="${escapeHTML(appt.time)} - ${escapeHTML(appt.petName)} - ${escapeHTML(appt.service)}">
+                              ${escapeHTML(appt.time.replace(' ', ''))} ${escapeHTML(appt.petName)}
                             </button>
                           `).join('')}
                           ${dayBookings.length > 3 ? `<button onclick="selectCalendarDate('${dayKey}')" class="ff-fs-10 ff-weight-semibold ff-text-primary ff-px-4">+${dayBookings.length - 3} more</button>` : ''}
-                          <button onclick="openNewBookingModal('09:00 AM', state.groomers[0], '${dayKey}')" class="w-100 text-start ff-fs-10 ff-text-slate-400 ff-hover-text-primary ff-px-4 ff-py-2">+ Add</button>
+                          <button onclick="openNewBookingModal('09:00 AM', state.groomers[0] || '', '${dayKey}')" class="w-100 text-start ff-fs-10 ff-text-slate-400 ff-hover-text-primary ff-px-4 ff-py-2">+ Add</button>
                         </div>
                       </div>
                     `;
@@ -1105,14 +864,18 @@ function renderCalendarView() {
             </div>
           ` : state.calendarView === 'Day' ? `
             <div class="ff-bg-white ff-radius-16 ff-border ff-border-line ff-p-20 ff-sm-p-24 ff-shadow-xs ff-overflow-x-auto">
+              ${activeGroomers.length === 0 ? `
+                <div class="ff-py-32 text-center ff-space-y-8">
+                  <p class="ff-fs-14 ff-text-muted">No groomers added yet.</p>
+                  <p class="ff-fs-12 ff-text-muted">Add a groomer in the Services tab before scheduling appointments.</p>
+                </div>
+              ` : `
               <div class="ff-min-w-720px">
-                <!-- Station Columns Header -->
                 <div class="d-grid ff-gap-12 ff-pb-12 ff-border-bottom ff-border-line ff-fs-11 ff-weight-semibold ff-text-muted text-uppercase ff-tracking-0p05em" style="grid-template-columns: 110px repeat(${activeGroomers.length}, minmax(0, 1fr));">
                   <div>Time Slot</div>
                   ${activeGroomers.map(g => `<div class="ff-px-8">${escapeHTML(g)}</div>`).join('')}
                 </div>
 
-                <!-- Time Rows -->
                 <div class="ff-divide-y ff-divide-line">
                   ${timeSlots.map(slot => `
                     <div class="d-grid ff-gap-12 ff-py-12 align-items-stretch" style="grid-template-columns: 110px repeat(${activeGroomers.length}, minmax(0, 1fr));">
@@ -1121,7 +884,8 @@ function renderCalendarView() {
                 const appointmentsAtSlot = visibleBookings.filter(b => b.time === slot && b.groomer === g);
                 const appt = appointmentsAtSlot.find(b => b.status !== 'Cancelled') || appointmentsAtSlot[0];
                 const coveringAppointment = appt && appt.status !== 'Cancelled' ? null : getBookingCoveringTime(targetDate, slot, g);
-                const canAssign = state.groomers.includes(g);
+                const groomerIdx = state.groomers.indexOf(g);
+                const canAssign = groomerIdx !== -1;
                 if (appt && appt.status !== 'Cancelled') {
                     const cardStyle =
                         appt.status === 'Completed' ? 'ff-bg-mint-strong ff-border-emerald-300 ff-border-start-4 ff-border-l-success-green ff-text-success-green' :
@@ -1132,11 +896,11 @@ function renderCalendarView() {
                             <div>
                               <button onclick="openCalendarEventModal('${appt.id}')" class="w-100 text-start ff-p-12 ff-radius-12 ff-border ${cardStyle} ff-hover-shadow-sm ff-transition-all ff-cursor-pointer">
                                 <div class="d-flex align-items-center justify-content-between ff-gap-4">
-                                  <span class="ff-weight-semibold ff-fs-12 text-truncate">${appt.petName} (${appt.breed})</span>
+                                  <span class="ff-weight-semibold ff-fs-12 text-truncate">${escapeHTML(appt.petName)} (${escapeHTML(appt.breed)})</span>
                                   <span class="ff-fs-10 ff-weight-semibold ff-px-8 ff-py-2 ff-radius-999 ff-bg-white-a80">${appt.status}</span>
                                 </div>
-                                <p class="ff-fs-12 ff-opacity-90 text-truncate ff-mt-2">${appt.service}</p>
-                                <p class="ff-fs-11 ff-opacity-75 ff-mt-4">Owner: ${appt.ownerName}</p>
+                                <p class="ff-fs-12 ff-opacity-90 text-truncate ff-mt-2">${escapeHTML(appt.service)}</p>
+                                <p class="ff-fs-11 ff-opacity-75 ff-mt-4">Owner: ${escapeHTML(appt.ownerName)}</p>
                               </button>
                             </div>
                           `;
@@ -1156,13 +920,13 @@ function renderCalendarView() {
                             <div>
                               <button onclick="openCalendarEventModal('${appt.id}')" class="w-100 text-start ff-p-12 ff-radius-12 ff-border ff-bg-rose-50 ff-border-rose-200 ff-border-start-4 ff-border-l-rose-500 ff-text-rose-800 ff-opacity-75 ff-hover-shadow-sm ff-transition-all ff-cursor-pointer">
                                 <div class="d-flex align-items-center justify-content-between ff-gap-4">
-                                  <span class="ff-weight-semibold ff-fs-12 text-truncate">${appt.petName} (${appt.breed})</span>
+                                  <span class="ff-weight-semibold ff-fs-12 text-truncate">${escapeHTML(appt.petName)} (${escapeHTML(appt.breed)})</span>
                                   <span class="ff-fs-10 ff-weight-semibold ff-px-8 ff-py-2 ff-radius-999 ff-bg-white-a80">${appt.status}</span>
                                 </div>
-                                <p class="ff-fs-12 ff-opacity-90 text-truncate ff-mt-2">${appt.service}</p>
-                                <p class="ff-fs-11 ff-opacity-75 ff-mt-4">Owner: ${appt.ownerName}</p>
+                                <p class="ff-fs-12 ff-opacity-90 text-truncate ff-mt-2">${escapeHTML(appt.service)}</p>
+                                <p class="ff-fs-11 ff-opacity-75 ff-mt-4">Owner: ${escapeHTML(appt.ownerName)}</p>
                               </button>
-                              ${canAssign ? `<button onclick="openNewBookingModal('${slot}', state.groomers[${state.groomers.indexOf(g)}], '${targetDate}')" class="w-100 ff-mt-8 ff-min-h-38px ff-radius-12 ff-border ff-border-dashed ff-border-slate-300 ff-hover-border-primary ff-hover-bg-surface-mint-a60 ff-text-muted ff-hover-text-primary ff-fs-12 ff-weight-medium d-flex align-items-center justify-content-center ff-transition-all ff-cursor-pointer">+ Open Slot</button>` : ''}
+                              ${canAssign ? `<button onclick="openNewBookingModal('${slot}', state.groomers[${groomerIdx}], '${targetDate}')" class="w-100 ff-mt-8 ff-min-h-38px ff-radius-12 ff-border ff-border-dashed ff-border-slate-300 ff-hover-border-primary ff-hover-bg-surface-mint-a60 ff-text-muted ff-hover-text-primary ff-fs-12 ff-weight-medium d-flex align-items-center justify-content-center ff-transition-all ff-cursor-pointer">+ Open Slot</button>` : ''}
                             </div>
                           `;
                 }
@@ -1171,7 +935,7 @@ function renderCalendarView() {
                 }
                 return `
                           <div>
-                            <button onclick="openNewBookingModal('${slot}', state.groomers[${state.groomers.indexOf(g)}], '${targetDate}')" class="w-100 h-100 ff-min-h-70px ff-radius-12 ff-border ff-border-dashed ff-border-slate-300 ff-hover-border-primary ff-hover-bg-surface-mint-a60 ff-text-muted ff-hover-text-primary ff-fs-12 ff-weight-medium d-flex align-items-center justify-content-center ff-transition-all ff-cursor-pointer">
+                            <button onclick="openNewBookingModal('${slot}', state.groomers[${groomerIdx}], '${targetDate}')" class="w-100 h-100 ff-min-h-70px ff-radius-12 ff-border ff-border-dashed ff-border-slate-300 ff-hover-border-primary ff-hover-bg-surface-mint-a60 ff-text-muted ff-hover-text-primary ff-fs-12 ff-weight-medium d-flex align-items-center justify-content-center ff-transition-all ff-cursor-pointer">
                               + Open Slot
                             </button>
                           </div>
@@ -1181,9 +945,9 @@ function renderCalendarView() {
                   `).join('')}
                 </div>
               </div>
+              `}
             </div>
           ` : `
-            <!-- Week Overview Cards -->
             <div class="d-grid ff-grid-cols-1 ff-md-grid-cols-2 ff-lg-grid-cols-3 ff-gap-16">
               ${Array.from({ length: 7 }, (_, idx) => {
                 const day = new Date(weekStart);
@@ -1204,16 +968,16 @@ function renderCalendarView() {
                         ` : dayItems.map(item => `
                           <div onclick="openCalendarEventModal('${item.id}')" class="ff-p-12 ff-radius-12 ff-border ff-border-line ff-hover-border-primary ff-bg-slate-50-a60 ff-cursor-pointer ff-transition-all">
                             <div class="d-flex justify-content-between align-items-center ff-fs-12 ff-tabular-nums">
-                              <span class="ff-weight-semibold ff-text-primary">${item.time}</span>
+                              <span class="ff-weight-semibold ff-text-primary">${escapeHTML(item.time)}</span>
                               <span class="ff-px-10 ff-py-2 ff-radius-999 ff-fs-11 ff-weight-medium ff-border ${getStatusBadgeClasses(item.status)}">${item.status}</span>
                             </div>
-                            <p class="ff-weight-semibold ff-fs-14 ff-text-ink ff-mt-4">${item.petName} <span class="ff-weight-normal ff-fs-12 ff-text-muted">• ${item.ownerName}</span></p>
-                            <p class="ff-fs-12 ff-text-muted">${item.service} (${escapeHTML(item.groomer)})</p>
+                            <p class="ff-weight-semibold ff-fs-14 ff-text-ink ff-mt-4">${escapeHTML(item.petName)} <span class="ff-weight-normal ff-fs-12 ff-text-muted">• ${escapeHTML(item.ownerName)}</span></p>
+                            <p class="ff-fs-12 ff-text-muted">${escapeHTML(item.service)} (${escapeHTML(item.groomer)})</p>
                           </div>
                         `).join('')}
                       </div>
                     </div>
-                    <button onclick="openNewBookingModal('10:30 AM', state.groomers[0], '${d}')" class="ff-mt-16 w-100 ff-py-8 ff-radius-999 ff-border ff-border-dashed ff-border-slate-300 ff-hover-border-primary ff-fs-12 ff-weight-semibold ff-text-muted ff-hover-text-primary">
+                    <button onclick="openNewBookingModal('10:30 AM', state.groomers[0] || '', '${d}')" class="ff-mt-16 w-100 ff-py-8 ff-radius-999 ff-border ff-border-dashed ff-border-slate-300 ff-hover-border-primary ff-fs-12 ff-weight-semibold ff-text-muted ff-hover-text-primary">
                       + Book on ${day.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                     </button>
                   </div>
@@ -1225,28 +989,28 @@ function renderCalendarView() {
       `;
 }
 
-// =========================================================================
-// 4. CUSTOMERS AND PETS TAB (60% / 40% Split)
-// =========================================================================
 function renderCustomersView() {
     const q = state.searchQuery.trim().toLowerCase();
     const filteredCustomers = state.customers.filter(c =>
         !q ||
-        c.name.toLowerCase().includes(q) ||
-        c.phone.includes(q) ||
-        c.pets.some(p => p.name.toLowerCase().includes(q) || p.breed.toLowerCase().includes(q))
+        String(c.name || '').toLowerCase().includes(q) ||
+        String(c.phone || '').toLowerCase().includes(q) ||
+        (Array.isArray(c.pets) && c.pets.some(p => String(p.name || '').toLowerCase().includes(q) || String(p.breed || '').toLowerCase().includes(q)))
     );
 
-    const selected = filteredCustomers.find(c => c.id === state.selectedCustomerId) || filteredCustomers[0];
+    const selected = filteredCustomers.find(c => c.id === state.selectedCustomerId) || filteredCustomers[0] || null;
     const ownerHistory = selected
         ? state.bookings
             .filter(b => b.ownerId === selected.id || b.ownerName === selected.name)
             .sort((a, b) => getBookingDateTime(b).localeCompare(getBookingDateTime(a)))
         : [];
+    const primaryPet = selected && Array.isArray(selected.pets) && selected.pets.length > 0 ? selected.pets[0] : null;
+    const customerEmptyMessage = state.customers.length === 0
+        ? 'No customers yet.'
+        : 'No matching pet owners found.';
 
     return `
         <div class="d-grid ff-grid-cols-1 ff-lg-grid-cols-12 ff-gap-20 fade-in">
-          <!-- Left Directory Table Card (7 cols ~60%) -->
           <div class="ff-lg-col-span-7 ff-bg-white ff-radius-16 ff-border ff-border-line ff-p-20 ff-sm-p-24 ff-shadow-xs">
             <div class="d-flex align-items-center justify-content-between ff-pb-16 ff-border-bottom ff-border-line">
               <div>
@@ -1268,23 +1032,24 @@ function renderCustomersView() {
                 </thead>
                 <tbody class="ff-divide-y ff-divide-line ff-fs-14 ff-leading-20px">
                   ${filteredCustomers.length === 0 ? `
-                    <tr><td colspan="4" class="ff-py-32 text-center ff-fs-12 ff-text-muted">No matching pet owners found.</td></tr>
+                    <tr><td colspan="4" class="ff-py-32 text-center ff-fs-13 ff-text-muted">${customerEmptyMessage}</td></tr>
                   ` : filteredCustomers.map(c => {
         const isSelected = selected && selected.id === c.id;
+        const pets = Array.isArray(c.pets) ? c.pets : [];
         return `
                       <tr
                         onclick="selectCustomer('${c.id}')"
                         class="ff-cursor-pointer ff-transition-colors ${isSelected ? 'ff-bg-mint-a60' : 'ff-hover-bg-slate-50'}"
                       >
                         <td class="ff-py-14 ff-px-12">
-                          <span class="ff-weight-semibold ff-text-ink d-block">${c.name}</span>
-                          <span class="ff-fs-12 ff-text-muted ff-tabular-nums">${c.phone}</span>
+                          <span class="ff-weight-semibold ff-text-ink d-block">${escapeHTML(c.name)}</span>
+                          <span class="ff-fs-12 ff-text-muted ff-tabular-nums">${escapeHTML(c.phone || '—')}</span>
                         </td>
                         <td class="ff-py-14 ff-px-12">
                           <div class="d-flex flex-wrap ff-gap-4">
-                            ${c.pets.map(p => `
+                            ${pets.length === 0 ? '<span class="ff-fs-12 ff-text-muted">No pets</span>' : pets.map(p => `
                               <span class="ff-fs-11 ff-weight-medium ff-px-10 ff-py-2 ff-radius-999 ff-bg-primary-a10 ff-text-primary">
-                                ${p.name}
+                                ${escapeHTML(p.name)}
                               </span>
                             `).join('')}
                           </div>
@@ -1299,58 +1064,55 @@ function renderCustomersView() {
             </div>
           </div>
 
-          <!-- Right Detailed Pet Profile Card (5 cols ~40%) -->
           <div class="ff-lg-col-span-5 ff-space-y-20">
             ${!selected ? `
               <div class="ff-bg-white ff-radius-16 ff-border ff-border-line ff-p-40 text-center ff-text-muted ff-fs-14">
-                Select a customer from the left directory to view pet profiles.
+                No customer profiles yet.
               </div>
             ` : `
-              <!-- Owner & Pet Profile Detail Card -->
               <div class="ff-bg-white ff-radius-16 ff-border ff-border-line ff-p-20 ff-sm-p-24 ff-shadow-xs">
                 <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between ff-gap-12 ff-pb-16 ff-border-bottom ff-border-line">
                   <div>
-                    <span class="ff-fs-11 ff-weight-semibold text-uppercase ff-tracking-0p05em ff-text-primary">Owner Profile • ${selected.id}</span>
-                    <h3 class="ff-fs-18 ff-weight-bold ff-text-ink">${selected.name}</h3>
-                    <p class="ff-fs-12 ff-text-muted ff-mt-2 ff-tabular-nums">${selected.phone}${selected.email ? ` • ${selected.email}` : ''}</p>
+                    <span class="ff-fs-11 ff-weight-semibold text-uppercase ff-tracking-0p05em ff-text-primary">Owner Profile • ${escapeHTML(selected.id)}</span>
+                    <h3 class="ff-fs-18 ff-weight-bold ff-text-ink">${escapeHTML(selected.name)}</h3>
+                    <p class="ff-fs-12 ff-text-muted ff-mt-2 ff-tabular-nums">${escapeHTML(selected.phone || '—')}${selected.email ? ` • ${escapeHTML(selected.email)}` : ''}</p>
                   </div>
-                  <button onclick="openNewBookingModal('01:00 PM', state.groomers[0], '${getTodayDateKey()}', '${selected.name}', '${selected.phone}', '${selected.pets[0].name}', '${selected.pets[0].breed}')" class="align-self-start align-self-sm-auto ff-px-16 ff-py-8 ff-radius-999 ff-bg-primary ff-hover-bg-blue-hover ff-text-white ff-fs-12 ff-weight-semibold">
+                  <button onclick="openNewBookingModal('01:00 PM', state.groomers[0] || '', '${getTodayDateKey()}', '${escapeHTML(selected.name)}', '${escapeHTML(selected.phone || '')}', '${primaryPet ? escapeHTML(primaryPet.name) : ''}', '${primaryPet ? escapeHTML(primaryPet.breed) : ''}')" class="align-self-start align-self-sm-auto ff-px-16 ff-py-8 ff-radius-999 ff-bg-primary ff-hover-bg-blue-hover ff-text-white ff-fs-12 ff-weight-semibold">
                     + Book
                   </button>
                 </div>
 
-                <!-- Pet Profile Cards -->
-                <h4 class="ff-fs-11 ff-weight-semibold text-uppercase ff-tracking-0p05em ff-text-muted ff-mt-16 ff-mb-12">Registered Pets (${selected.pets.length})</h4>
+                <h4 class="ff-fs-11 ff-weight-semibold text-uppercase ff-tracking-0p05em ff-text-muted ff-mt-16 ff-mb-12">Registered Pets (${(selected.pets || []).length})</h4>
                 <div class="ff-space-y-12">
-                  ${selected.pets.map(pet => `
+                  ${!(selected.pets && selected.pets.length) ? `
+                    <p class="ff-fs-13 ff-text-muted">No pet profiles registered yet.</p>
+                  ` : selected.pets.map(pet => `
                     <div class="ff-radius-16 ff-bg-surface-mint-a55 ff-border ff-border-line ff-p-16 ff-space-y-10">
                       <div class="d-flex align-items-center justify-content-between ff-gap-8">
                         <div class="d-flex align-items-center ff-gap-10">
                           <span class="ff-w-36px ff-h-36px ff-radius-999 ff-bg-mint ff-text-green d-flex align-items-center justify-content-center ff-weight-bold ff-fs-16">🐾</span>
                           <div>
-                            <h5 class="ff-weight-semibold ff-text-ink ff-fs-14">${pet.name}</h5>
-                            <p class="ff-fs-12 ff-text-muted">${pet.breed} • ${pet.age}</p>
+                            <h5 class="ff-weight-semibold ff-text-ink ff-fs-14">${escapeHTML(pet.name)}</h5>
+                            <p class="ff-fs-12 ff-text-muted">${escapeHTML(pet.breed)} • ${escapeHTML(pet.age)}</p>
                           </div>
                         </div>
-                        <span class="ff-fs-11 ff-weight-semibold ff-px-10 ff-py-4 ff-radius-999 ff-bg-white ff-border ff-border-line ff-text-ink ff-tabular-nums">${pet.weight}</span>
+                        <span class="ff-fs-11 ff-weight-semibold ff-px-10 ff-py-4 ff-radius-999 ff-bg-white ff-border ff-border-line ff-text-ink ff-tabular-nums">${escapeHTML(pet.weight)}</span>
                       </div>
 
-                      <!-- Temperament & Allergy Alert Callout -->
                       <div class="ff-bg-amber-50-a90 ff-border ff-border-amber-200-a80 ff-radius-12 ff-p-10 ff-fs-12 ff-space-y-4">
-                        <p class="ff-text-amber-950"><strong>Temperament:</strong> ${pet.temperament}</p>
-                        <p class="ff-text-amber-900"><strong>Allergies / Care:</strong> ${pet.allergies}</p>
+                        <p class="ff-text-amber-950"><strong>Temperament:</strong> ${escapeHTML(pet.temperament)}</p>
+                        <p class="ff-text-amber-900"><strong>Allergies / Care:</strong> ${escapeHTML(pet.allergies)}</p>
                       </div>
 
                       <div class="d-flex align-items-center justify-content-between ff-fs-12 ff-pt-4">
                         <span class="ff-text-muted ff-weight-medium">Vaccination Status:</span>
-                        <span class="ff-px-10 ff-py-2 ff-radius-999 ff-bg-mint ff-text-green ff-weight-semibold ff-fs-11">✓ ${pet.vaccines}</span>
+                        <span class="ff-px-10 ff-py-2 ff-radius-999 ff-bg-mint ff-text-green ff-weight-semibold ff-fs-11">✓ ${escapeHTML(pet.vaccines)}</span>
                       </div>
                     </div>
                   `).join('')}
                 </div>
               </div>
 
-              <!-- Appointment & Remarks History -->
               <div class="ff-bg-white ff-radius-16 ff-border ff-border-line ff-p-20 ff-sm-p-24 ff-shadow-xs">
                 <h4 class="ff-fs-16 ff-weight-semibold ff-text-ink ff-mb-12">Appointment History (${ownerHistory.length})</h4>
                 <div class="ff-space-y-10">
@@ -1359,14 +1121,14 @@ function renderCustomersView() {
                   ` : ownerHistory.map(h => `
                     <div class="ff-p-14 ff-radius-12 ff-bg-slate-50 ff-border ff-border-line ff-space-y-6">
                       <div class="d-flex align-items-center justify-content-between ff-gap-8">
-                        <span class="ff-weight-semibold ff-fs-12 ff-text-primary ff-tabular-nums">${h.id} • ${new Date(`${h.date}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} at ${h.time}</span>
+                        <span class="ff-weight-semibold ff-fs-12 ff-text-primary ff-tabular-nums">${escapeHTML(h.id)} • ${new Date(`${h.date}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} at ${escapeHTML(h.time)}</span>
                         <span class="ff-px-10 ff-py-2 ff-radius-999 ff-fs-11 ff-weight-medium ff-border ${getStatusBadgeClasses(h.status)}">${h.status}</span>
                       </div>
-                      <p class="ff-weight-semibold ff-fs-13 ff-text-ink">${h.petName} — ${h.service}</p>
+                      <p class="ff-weight-semibold ff-fs-13 ff-text-ink">${escapeHTML(h.petName)} — ${escapeHTML(h.service)}</p>
                       <p class="ff-fs-12 ff-text-muted">Groomer: ${escapeHTML(h.groomer)} • Total: ₱${getBookingTotalAmount(h).toLocaleString()}</p>
                       <p class="ff-fs-12 ff-text-muted">Paid: ₱${getTotalPaidAmount(h).toLocaleString()} • Balance due: ₱${getBookingBalanceDue(h).toLocaleString()}</p>
                       <p class="ff-fs-12 ff-text-muted ff-bg-white ff-px-12 ff-py-8 ff-radius-8 ff-border ff-border-line">
-                        <strong class="ff-text-ink">Remark:</strong> ${h.remarks}
+                        <strong class="ff-text-ink">Remark:</strong> ${escapeHTML(h.remarks)}
                       </p>
                     </div>
                   `).join('')}
@@ -1378,9 +1140,6 @@ function renderCustomersView() {
       `;
 }
 
-// =========================================================================
-// 5. SERVICES TAB
-// =========================================================================
 function renderServicesView() {
     const categories = ['All', 'Dog Grooming', 'Cat Grooming', 'Other Services'];
     const q = state.searchQuery.trim().toLowerCase();
@@ -1411,7 +1170,7 @@ function renderServicesView() {
                 ${services.map((s, index) => `
                   <tr class="${index % 2 === 0 ? 'ff-bg-slate-50-a60' : 'ff-bg-white'}">
                     <td class="text-start ff-px-12 ff-py-12 ff-border-bottom ff-border-line">
-                      <div class="ff-weight-bold ff-fs-13 ff-text-ink">${s.name}</div>
+                      <div class="ff-weight-bold ff-fs-13 ff-text-ink">${escapeHTML(s.name)}</div>
                     </td>
                     ${sizeLabels.map(size => `
                       <td class="ff-px-12 ff-py-12 ff-border-bottom ff-border-line ff-weight-bold ff-fs-13 ff-tabular-nums">₱${(s.prices[size.key] || 0).toLocaleString()}</td>
@@ -1441,7 +1200,6 @@ function renderServicesView() {
 
     return `
         <div class="ff-space-y-20 fade-in">
-          <!-- Services Header Controls -->
           <div class="ff-bg-white ff-radius-16 ff-border ff-border-line ff-p-16 ff-sm-p-20 ff-shadow-xs d-flex flex-column flex-sm-row align-items-sm-center justify-content-between ff-gap-16">
             <div class="d-flex flex-wrap align-items-center ff-gap-8">
               ${categories.map(cat => `
@@ -1472,7 +1230,9 @@ function renderServicesView() {
               </div>
             </div>
             <div class="ff-space-y-10">
-              ${state.groomers.map((groomer, index) => `
+              ${state.groomers.length === 0 ? `
+                <p class="ff-fs-13 ff-text-muted">No groomers added yet.</p>
+              ` : state.groomers.map((groomer, index) => `
                 <div class="d-flex flex-column flex-sm-row ff-gap-8">
                   <input id="groomerName-${index}" value="${escapeHTML(groomer)}" maxlength="60" aria-label="Groomer ${index + 1} name"
                     class="ff-flex-fill ff-radius-12 ff-border ff-border-slate-300 ff-px-12 ff-py-8 ff-fs-14 ff-text-ink">
@@ -1566,12 +1326,8 @@ function renderServicesView() {
       `;
 }
 
-// =========================================================================
-// INTERACTIVE ACTIONS & MODAL HANDLERS
-// =========================================================================
 function switchTab(tabName) {
     state.activeTab = tabName;
-    // Close mobile sidebar if open
     document.getElementById('sidebar').classList.add('ff-sidebar-offscreen');
     document.getElementById('sidebarBackdrop').classList.add('d-none');
     renderActiveTab();
@@ -1746,11 +1502,10 @@ function changeBookingStatus(bookingId, newStatus) {
         text: `Status for ${booking.petName} (${booking.id}) updated to ${newStatus}.`,
         type: 'status'
     });
-    showToast(`Booking ${booking.id} updated to ${newStatus}. Pet owner notified!`, 'success');
+    showToast(`Booking ${booking.id} updated to ${newStatus} locally.`, 'success');
     renderActiveTab();
 }
 
-// --- Modal Controls ---
 function openModal(id) {
     const el = document.getElementById(id);
     el.classList.remove('d-none');
@@ -1805,7 +1560,7 @@ function recordBalancePayment() {
         type: 'payment'
     });
     closeModal('receiptModal');
-    showToast('Remaining balance recorded as paid.', 'success');
+    showToast('Remaining balance recorded as paid locally.', 'success');
     renderActiveTab();
 }
 
@@ -1831,7 +1586,7 @@ function approveCurrentDeposit() {
         type: 'verified'
     });
     closeModal('receiptModal');
-    showToast(`Deposit approved for ${b.petName}! Status set to Confirmed.`, 'success');
+    showToast(`Deposit approved for ${b.petName} locally! Status set to Confirmed.`, 'success');
     renderActiveTab();
 }
 
@@ -1861,23 +1616,32 @@ document.getElementById('remarksForm').addEventListener('submit', function (e) {
     b.remarks = newRemarks || b.remarks;
     state.activityLog.unshift({
         time: 'Just now',
-        text: `Updated ${b.petName} (${b.id}) to ${newStatus} with owner remarks.`,
+        text: `Updated ${b.petName} (${b.id}) to ${newStatus} with remarks.`,
         type: 'status'
     });
     closeModal('remarksModal');
-    showToast(`Saved remarks & pushed ${newStatus} update to ${b.ownerName}.`, 'success');
+    showToast(`Saved remarks & ${newStatus} status locally.`, 'success');
     renderActiveTab();
 });
 
 function renderBookingGroomerOptions(selectedGroomer) {
     const select = document.getElementById('nbGroomer');
+    if (!state.groomers.length) {
+        select.innerHTML = '<option value="">No groomers added yet</option>';
+        select.value = '';
+        return;
+    }
     select.innerHTML = state.groomers.map(groomer =>
         `<option value="${escapeHTML(groomer)}">${escapeHTML(groomer)}</option>`
     ).join('');
     select.value = state.groomers.includes(selectedGroomer) ? selectedGroomer : state.groomers[0];
 }
 
-function openNewBookingModal(prefillTime = '09:00 AM', prefillGroomer = state.groomers[0], prefillDate = null, prefillOwner = '', prefillPhone = '', prefillPet = '', prefillBreed = '') {
+function openNewBookingModal(prefillTime = '09:00 AM', prefillGroomer = state.groomers[0] || '', prefillDate = null, prefillOwner = '', prefillPhone = '', prefillPet = '', prefillBreed = '') {
+    if (!state.groomers.length) {
+        showToast('No groomers added yet. Please add a groomer in the Services tab before creating a booking.', 'info');
+        return;
+    }
     const today = getTodayDateKey();
     if (!prefillDate) prefillDate = state.calendarDate >= today ? state.calendarDate : today;
     if (prefillDate < today) {
@@ -1893,7 +1657,6 @@ function openNewBookingModal(prefillTime = '09:00 AM', prefillGroomer = state.gr
     document.getElementById('nbPet').value = prefillPet;
     document.getElementById('nbBreed').value = prefillBreed;
     document.getElementById('nbRemarks').value = '';
-    document.getElementById('nbDate').value = prefillDate;
     state.bookingStep = 1;
     state.bookingSpecies = 'Dog';
     state.selectedPackageId = null;
@@ -1918,7 +1681,7 @@ function renderBookingCatalog() {
         <button type="button" onclick="selectBookingPackage('${pkg.id}')"
           class="w-100 text-start ff-radius-12 ff-border ff-px-16 ff-py-12 ff-transition-all ${state.selectedPackageId === pkg.id ? 'ff-border-primary ff-ring-2 ff-ring-primary-a15 ff-bg-blue-50' : 'ff-border-slate-200 ff-hover-border-primary'}">
           <div class="d-flex justify-content-between align-items-start ff-gap-12">
-            <div><span class="ff-weight-bold ff-fs-14 ff-text-slate-900">${pkg.name.replace(state.bookingSpecies + ' ', '')}</span><p class="ff-fs-11 ff-text-slate-500 ff-mt-2">${pkg.description}</p></div>
+            <div><span class="ff-weight-bold ff-fs-14 ff-text-slate-900">${escapeHTML(pkg.name.replace(state.bookingSpecies + ' ', ''))}</span><p class="ff-fs-11 ff-text-slate-500 ff-mt-2">${escapeHTML(pkg.description)}</p></div>
             <span class="ff-weight-bold ff-fs-14 ff-text-slate-900">₱${(pkg.prices[size] || 0).toLocaleString()}</span>
           </div>
         </button>
@@ -1926,7 +1689,7 @@ function renderBookingCatalog() {
 
     document.getElementById('bookingAddonCatalog').innerHTML = state.services.filter(s => s.category === 'Other Services').slice(0, 9).map(addon => `
         <label class="d-flex align-items-center justify-content-between ff-gap-8 ff-radius-12 ff-border ff-border-slate-200 ff-px-12 ff-py-8 ff-fs-12 ff-cursor-pointer">
-          <span><input type="checkbox" class="booking-addon ff-mr-4" value="${addon.id}" ${selectedAddonIds.includes(addon.id) ? 'checked' : ''} onchange="updateBookingSummary()"> ${addon.name}</span>
+          <span><input type="checkbox" class="booking-addon ff-mr-4" value="${addon.id}" ${selectedAddonIds.includes(addon.id) ? 'checked' : ''} onchange="updateBookingSummary()"> ${escapeHTML(addon.name)}</span>
           <strong>₱${(addon.prices[size] || 0).toLocaleString()}</strong>
         </label>
       `).join('');
@@ -2060,20 +1823,20 @@ function updateBookingSummary() {
     const total = getBookingTotal();
 
     document.getElementById('bookingSummaryPreview').innerHTML = `
-        <div class="d-flex justify-content-between"><span>Pet</span><strong>${petName} (${breed} • ${size})</strong></div>
-        <div class="d-flex justify-content-between"><span>Package</span><strong>${packageName}</strong></div>
-        <div class="d-flex justify-content-between"><span>Add-ons</span><strong>${addonNames}</strong></div>
-        <div class="d-flex justify-content-between"><span>Schedule</span><strong>${dateText}, ${time}</strong></div>
-        <div class="d-flex justify-content-between"><span>Groomer</span><strong>${escapeHTML(groomer)}</strong></div>
+        <div class="d-flex justify-content-between"><span>Pet</span><strong>${escapeHTML(petName)} (${escapeHTML(breed)} • ${escapeHTML(size)})</strong></div>
+        <div class="d-flex justify-content-between"><span>Package</span><strong>${escapeHTML(packageName)}</strong></div>
+        <div class="d-flex justify-content-between"><span>Add-ons</span><strong>${escapeHTML(addonNames)}</strong></div>
+        <div class="d-flex justify-content-between"><span>Schedule</span><strong>${escapeHTML(dateText)}, ${escapeHTML(time)}</strong></div>
+        <div class="d-flex justify-content-between"><span>Groomer</span><strong>${escapeHTML(groomer || '—')}</strong></div>
         <div class="d-flex justify-content-between ff-border-top ff-border-slate-200 ff-pt-8 ff-mt-8"><span>Total</span><strong>₱${total.toLocaleString()}</strong></div>
       `;
     document.getElementById('bookingFinalSummary').innerHTML = `
-        <div><p class="ff-text-slate-500">Pet</p><strong>${petName} (${breed})</strong></div>
-        <div><p class="ff-text-slate-500">Size</p><strong>${size}</strong></div>
-        <div><p class="ff-text-slate-500">Package</p><strong>${packageName}</strong></div>
-        <div><p class="ff-text-slate-500">Add-ons</p><strong>${addonNames}</strong></div>
-        <div><p class="ff-text-slate-500">Schedule</p><strong>${dateText}, ${time}</strong></div>
-        <div><p class="ff-text-slate-500">Groomer</p><strong>${escapeHTML(groomer)}</strong></div>
+        <div><p class="ff-text-slate-500">Pet</p><strong>${escapeHTML(petName)} (${escapeHTML(breed)})</strong></div>
+        <div><p class="ff-text-slate-500">Size</p><strong>${escapeHTML(size)}</strong></div>
+        <div><p class="ff-text-slate-500">Package</p><strong>${escapeHTML(packageName)}</strong></div>
+        <div><p class="ff-text-slate-500">Add-ons</p><strong>${escapeHTML(addonNames)}</strong></div>
+        <div><p class="ff-text-slate-500">Schedule</p><strong>${escapeHTML(dateText)}, ${escapeHTML(time)}</strong></div>
+        <div><p class="ff-text-slate-500">Groomer</p><strong>${escapeHTML(groomer || '—')}</strong></div>
         <div class="ff-md-col-span-2 ff-border-top ff-border-slate-200 ff-pt-12 d-flex justify-content-between"><span class="ff-weight-bold">Total Amount</span><strong class="ff-fs-18">₱${total.toLocaleString()}</strong></div>
       `;
 }
@@ -2119,6 +1882,10 @@ function changeBookingStep(direction) {
         const date = document.getElementById('nbDate').value;
         const time = document.getElementById('nbTime').value;
         const groomer = document.getElementById('nbGroomer').value;
+        if (!groomer) {
+            showToast('No groomers added yet. Please add a groomer before booking.', 'info');
+            return;
+        }
         if (!time || isBookingTimeUnavailable(date, time, groomer)) {
             showToast('Please select an available time slot.', 'info');
             return;
@@ -2194,7 +1961,7 @@ function navigateBookingCalendar(direction) {
 
 function isBookingTimeUnavailable(date, time, groomer) {
     const start = getTimeMinutes(time);
-    if (!date || start === null || date < getTodayDateKey()) return true;
+    if (!date || !groomer || start === null || date < getTodayDateKey()) return true;
     if (date === getTodayDateKey()) {
         const now = new Date();
         if (start <= now.getHours() * 60 + now.getMinutes()) return true;
@@ -2223,10 +1990,10 @@ function refreshBookingTimeSlots() {
         button.disabled = unavailable;
         button.title = unavailable ? 'This time is in the past or conflicts with another appointment for this groomer.' : '';
         button.className = `booking-time-btn ff-radius-999 ff-border ff-px-8 ff-py-8 ff-fs-11 ff-weight-semibold ${unavailable
-                ? 'ff-bg-slate-100 ff-text-slate-400 ff-border-slate-200 ff-cursor-disabled'
-                : active
-                    ? 'ff-bg-primary ff-text-white ff-border-primary'
-                    : 'ff-bg-white ff-text-slate-700 ff-border-slate-300'
+            ? 'ff-bg-slate-100 ff-text-slate-400 ff-border-slate-200 ff-cursor-disabled'
+            : active
+                ? 'ff-bg-primary ff-text-white ff-border-primary'
+                : 'ff-bg-white ff-text-slate-700 ff-border-slate-300'
             }`;
     });
     updateBookingSummary();
@@ -2246,6 +2013,10 @@ function selectBookingTime(time) {
 
 document.getElementById('newBookingForm').addEventListener('submit', function (e) {
     e.preventDefault();
+    if (!state.groomers.length) {
+        showToast('No groomers added yet. Please add a groomer before creating a booking.', 'info');
+        return;
+    }
     const ownerName = document.getElementById('nbOwner').value.trim();
     const phone = document.getElementById('nbPhone').value.trim();
     const petName = document.getElementById('nbPet').value.trim();
@@ -2261,7 +2032,7 @@ document.getElementById('newBookingForm').addEventListener('submit', function (e
     const groomer = document.getElementById('nbGroomer').value;
     const date = document.getElementById('nbDate').value;
     const time = document.getElementById('nbTime').value;
-    if (!time || isBookingTimeUnavailable(date, time, groomer)) {
+    if (!groomer || !time || isBookingTimeUnavailable(date, time, groomer)) {
         refreshBookingTimeSlots();
         showToast('Please select an available time slot.', 'info');
         return;
@@ -2338,7 +2109,7 @@ document.getElementById('newBookingForm').addEventListener('submit', function (e
     });
 
     closeModal('newBookingModal');
-    showToast(`Booking ${newId} created for ${petName}!`, 'success');
+    showToast(`Booking ${newId} created for ${petName} locally!`, 'success');
     state.calendarDate = date;
     state.calendarView = 'Month';
     switchTab('calendar');
@@ -2361,13 +2132,13 @@ document.getElementById('newServiceForm').addEventListener('submit', function (e
             'X-Large': parseInt(document.getElementById('nsPriceXL').value, 10) || 1200,
             'XX-Large': parseInt(document.getElementById('nsPriceXXL').value, 10) || 1400
         },
-        depositRule: document.getElementById('nsDepositRule').value.trim(),
+        depositRule: document.getElementById('nsDepositRule').value.trim() || '50% deposit to reserve the slot',
         active: true,
-        bookingsCount: 1
+        bookingsCount: 0
     };
     state.services.unshift(newSrv);
     closeModal('newServiceModal');
-    showToast(`Added "${newSrv.name}" to grooming services.`, 'success');
+    showToast(`Added "${newSrv.name}" to grooming services locally.`, 'success');
     renderActiveTab();
 });
 
@@ -2399,13 +2170,12 @@ function openCalendarEventModal(bookingId) {
     openModal('calendarEventModal');
 }
 
-// --- Toast Helper ---
 function showToast(message, type = 'success') {
     const container = document.getElementById('toastContainer');
     const toast = document.createElement('div');
     const bg = type === 'success' ? 'ff-bg-deep-green ff-text-white' : 'ff-bg-slate-900 ff-text-white';
     toast.className = `${bg} ff-px-16 ff-py-12 ff-radius-16 ff-shadow-lg ff-fs-12 ff-weight-semibold d-flex align-items-center ff-gap-8 fade-in ff-pointer-auto`;
-    toast.innerHTML = `<span>${type === 'success' ? '✓' : 'ⓘ'}</span><span>${message}</span>`;
+    toast.innerHTML = `<span>${type === 'success' ? '✓' : 'ⓘ'}</span><span>${escapeHTML(message)}</span>`;
     container.appendChild(toast);
     setTimeout(() => {
         toast.style.opacity = '0';
@@ -2414,7 +2184,6 @@ function showToast(message, type = 'success') {
     }, 3200);
 }
 
-// --- Event Listeners Setup ---
 document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
 });
@@ -2433,7 +2202,6 @@ clearSearchBtn.addEventListener('click', () => {
     renderActiveTab();
 });
 
-// Mobile Sidebar Toggle
 document.getElementById('mobileMenuBtn').addEventListener('click', () => {
     document.getElementById('sidebar').classList.remove('ff-sidebar-offscreen');
     document.getElementById('sidebarBackdrop').classList.remove('d-none');
@@ -2443,5 +2211,4 @@ document.getElementById('sidebarBackdrop').addEventListener('click', () => {
     document.getElementById('sidebarBackdrop').classList.add('d-none');
 });
 
-// Initial Render
 renderActiveTab();

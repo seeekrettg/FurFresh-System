@@ -38,7 +38,7 @@
     };
 
     // Palitan ng totoong pangalan ng groomers.
-    var groomers = new[] { "Any available", "Groomer 1", "Groomer 2" };
+    var groomers = new[] { "Any available" };
     var groomer = Get("groomer", groomers[0]);
     if (!groomers.Contains(groomer)) { groomer = groomers[0]; }
 
@@ -444,9 +444,10 @@
                 <section class="portal-card portal-panel">
                     <h2 class="portal-card__title portal-card__title--dark">Payment Details</h2>
                     <p class="portal-muted">Send your 50% deposit payment to the details below:</p>
-                    <div class="portal-pay"><strong>GCash: 0917-XXX-XXXX</strong><span>FURFRESH</span></div>
-                    <div class="portal-pay portal-pay--due"><strong>50% Deposit Due: @FmtPeso(deposit)</strong></div>
-                    <div class="portal-field">
+                    <div class="portal-pay">
+                        <strong>GCash</strong>
+                        <span>Payment details to be announced</span>
+                    </div>                    <div class="portal-field">
                         <label class="portal-label" for="reference">Reference Number</label>
                         <input class="form-control portal-input" id="reference" name="reference" inputmode="numeric" placeholder="Enter your reference number" required />
                     </div>

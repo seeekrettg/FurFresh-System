@@ -15,7 +15,7 @@
         <section class="portal-card portal-panel">
             <div class="portal-card__head portal-divider">
                 <h2 class="portal-card__title portal-card__title--dark">Account Information</h2>
-                <button type="button" class="btn portal-btn-small" data-bs-toggle="collapse" data-bs-target="#editProfilePanel" aria-expanded="false" aria-controls="editProfilePanel">Edit</button>
+                <button type="button" class="btn portal-btn-small" data-open-modal="editProfileModal">Edit</button>
             </div>
             <dl class="portal-fields">
                 <div><dt>Full Name</dt><dd>Theresa Gilliam Mayo</dd></div>
@@ -29,28 +29,11 @@
             <h2 class="portal-card__title portal-card__title--dark portal-divider">Security</h2>
             <p class="portal-muted">Keep your account protected by updating your password periodically.</p>
             <div class="portal-actions justify-content-start">
-                <button type="button" class="btn portal-btn-outline">Change Password</button>
+                <button type="button" class="btn portal-btn-outline" data-open-modal="forgotPasswordModal">Change Password</button>
             </div>
         </section>
     </div>
 
-    <div class="collapse mt-4" id="editProfilePanel">
-        <section class="portal-card portal-panel">
-            <h2 class="portal-card__title portal-card__title--dark">Update Profile</h2>
-            <div class="portal-fields">
-                <div class="portal-field">
-                    <label class="portal-label" for="profileName">Full Name</label>
-                    <input class="form-control portal-input" id="profileName" type="text" value="Theresa Gilliam Mayo" />
-                </div>
-                <div class="portal-field">
-                    <label class="portal-label" for="profilePhone">Phone Number</label>
-                    <input class="form-control portal-input" id="profilePhone" type="tel" value="0917-123-4567" />
-                </div>
-            </div>
-            <div class="portal-actions">
-                <button type="button" class="btn portal-btn-outline" data-bs-toggle="collapse" data-bs-target="#editProfilePanel">Cancel</button>
-                <button type="button" class="btn portal-btn">Save Changes</button>
-            </div>
-        </section>
-    </div>
+    <partial name="~/Views/Modals/_EditProfileModal.cshtml" />
+    <partial name="~/Views/Modals/_ForgotPasswordModal.cshtml" />
 </div>

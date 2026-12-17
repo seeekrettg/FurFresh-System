@@ -5,8 +5,8 @@
     var hasData = true; // Preview toggle.
     var pets = new[]
     {
-        (Name: "Milo", Species: "Dog", Breed: "Shih Tzu", Size: "Small"),
-        (Name: "Pepper", Species: "Cat", Breed: "Persian", Size: "Small")
+        (Id: 1, Name: "Milo", Species: "Dog", Breed: "Shih Tzu", Size: "Small"),
+        (Id: 2, Name: "Pepper", Species: "Cat", Breed: "Persian", Size: "Small")
     };
 }
 
@@ -63,7 +63,7 @@
         <h1 class="portal-title">My Pets</h1>
         <p class="portal-subtitle">Manage the pet profiles you use when booking grooming appointments.</p>
     </div>
-    <button type="button" class="btn portal-btn" data-bs-toggle="modal" data-bs-target="#addPetModal">+ Add Pet</button>
+    <button type="button" class="btn portal-btn" data-pet-modal>+ Add Pet</button>
 </header>
 
 <div class="portal-body">
@@ -83,13 +83,13 @@
                             <span class="portal-species portal-species--@pet.Species.ToLower()">@pet.Species</span>
                         </div>
                         <button type="button"
-                                class="btn portal-btn-outline js-edit-pet"
-                                data-bs-toggle="modal"
-                                data-bs-target="#editPetModal"
-                                data-pet-name="@pet.Name"
-                                data-pet-species="@pet.Species"
-                                data-pet-breed="@pet.Breed"
-                                data-pet-size="@pet.Size">
+                                class="btn portal-btn-outline"
+                                data-pet-modal
+                                data-id="@pet.Id"
+                                data-name="@pet.Name"
+                                data-species="@pet.Species"
+                                data-breed="@pet.Breed"
+                                data-size="@pet.Size">
                             Edit Details
                         </button>
                     </div>
@@ -106,166 +106,9 @@
         <section class="portal-card portal-blank">
             <h2 class="portal-empty__title">No pets added yet</h2>
             <p class="portal-muted">Add your first pet</p>
-            <button type="button" class="btn portal-btn" data-bs-toggle="modal" data-bs-target="#addPetModal">+ Add pet</button>
+            <button type="button" class="btn portal-btn" data-pet-modal>+ Add pet</button>
         </section>
     }
+
+    <partial name="~/Views/Modals/_PetFormModal.cshtml" />
 </div>
-
-<!-- ADD PET MODAL -->
-<div class="modal fade" id="addPetModal" tabindex="-1" aria-labelledby="addPetTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content portal-modal">
-            <div class="portal-card__head">
-                <h2 class="portal-card__title portal-card__title--dark" id="addPetTitle">Add Pet</h2>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="portal-field">
-                <label class="portal-label" for="petName">Name</label>
-                <input class="form-control portal-input" id="petName" type="text" placeholder="Enter your pet's name" />
-            </div>
-            <div class="portal-field">
-                <span class="portal-label">Type</span>
-                <div class="portal-chips">
-                    <label class="portal-chip"><input type="radio" name="newPetType" value="Dog" checked /><span>Dog</span></label>
-                    <label class="portal-chip"><input type="radio" name="newPetType" value="Cat" /><span>Cat</span></label>
-                </div>
-            </div>
-            <div class="portal-field">
-                <label class="portal-label" for="petBreed">Breed</label>
-                <input class="form-control portal-input" id="petBreed" type="text" placeholder="Enter pet's breed (e.g., Shih Tzu, Aspin)" />
-            </div>
-            <div class="portal-field">
-                <span class="portal-label">Size</span>
-                <div class="portal-chips" id="addPetSizeChips">
-                    @foreach (var size in new[] { "Small", "Medium", "Large", "XL", "XXL" })
-                    {
-                        var isExtraLarge = size == "XL" || size == "XXL";
-                        <label class="portal-chip @(isExtraLarge ? "js-dog-only-size" : "")">
-                            <input type="radio" name="newPetSize" value="@size" checked="@(size == "Small")" />
-                            <span>@size</span>
-                        </label>
-                    }
-                </div>
-            </div>
-            <div class="portal-field">
-                <label style="display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.82rem; line-height: 1.35; color: #5d6d76; cursor: pointer;">
-                    <input type="checkbox" id="newPetPawlicyCheck" style="margin-top: 0.18rem;" />
-                    <span>Pet is at least 3 months old, healthy, free of ticks &amp; fleas, and has updated vaccinations (I will bring the pet book or vaccination record on visit).</span>
-                </label>
-            </div>
-            <button type="button" class="btn portal-btn">+ Add Pet</button>
-        </div>
-    </div>
-</div>
-
-<!-- EDIT PET MODAL -->
-<div class="modal fade" id="editPetModal" tabindex="-1" aria-labelledby="editPetTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content portal-modal">
-            <div class="portal-card__head">
-                <h2 class="portal-card__title portal-card__title--dark" id="editPetTitle">Edit Pet Details</h2>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="portal-field">
-                <label class="portal-label" for="editPetName">Name</label>
-                <input class="form-control portal-input" id="editPetName" type="text" placeholder="Enter your pet's name" />
-            </div>
-            <div class="portal-field">
-                <span class="portal-label">Type</span>
-                <div class="portal-chips">
-                    <label class="portal-chip"><input type="radio" name="editPetType" value="Dog" /><span>Dog</span></label>
-                    <label class="portal-chip"><input type="radio" name="editPetType" value="Cat" /><span>Cat</span></label>
-                </div>
-            </div>
-            <div class="portal-field">
-                <label class="portal-label" for="editPetBreed">Breed</label>
-                <input class="form-control portal-input" id="editPetBreed" type="text" placeholder="Enter pet's breed (e.g., Shih Tzu, Aspin)" />
-            </div>
-            <div class="portal-field">
-                <span class="portal-label">Size</span>
-                <div class="portal-chips" id="editPetSizeChips">
-                    @foreach (var size in new[] { "Small", "Medium", "Large", "XL", "XXL" })
-                    {
-                        var isExtraLarge = size == "XL" || size == "XXL";
-                        <label class="portal-chip @(isExtraLarge ? "js-dog-only-size" : "")">
-                            <input type="radio" name="editPetSize" value="@size" />
-                            <span>@size</span>
-                        </label>
-                    }
-                </div>
-            </div>
-            <div class="portal-field">
-                <label style="display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.82rem; line-height: 1.35; color: #5d6d76; cursor: pointer;">
-                    <input type="checkbox" id="editPetPawlicyCheck" checked style="margin-top: 0.18rem;" />
-                    <span>Pet is at least 3 months old, healthy, free of ticks &amp; fleas, and has updated vaccinations (I will bring the pet book or vaccination record on visit).</span>
-                </label>
-            </div>
-            <button type="button" class="btn portal-btn">Save Changes</button>
-        </div>
-    </div>
-</div>
-
-<script>
-    (function () {
-        ["addPetModal", "editPetModal"].forEach(id => {
-            const modalEl = document.getElementById(id);
-            if (modalEl && modalEl.parentElement !== document.body) {
-                document.body.appendChild(modalEl);
-            }
-        });
-
-        function bindSizeFilter(typeName, containerId, sizeName) {
-            const typeRadios = document.querySelectorAll(`input[name="${typeName}"]`);
-            const container = document.getElementById(containerId);
-
-            function updateSizes(petType) {
-                if (!container) return;
-                const isCat = petType === "Cat";
-
-                container.querySelectorAll(".js-dog-only-size").forEach(chip => {
-                    const radio = chip.querySelector('input[type="radio"]');
-                    chip.style.display = isCat ? "none" : "";
-                    if (isCat && radio && radio.checked) {
-                        const smallRadio = container.querySelector(`input[name="${sizeName}"][value="Small"]`);
-                        if (smallRadio) smallRadio.checked = true;
-                    }
-                });
-            }
-
-            typeRadios.forEach(radio => {
-                radio.addEventListener("change", e => updateSizes(e.target.value));
-            });
-
-            const checked = document.querySelector(`input[name="${typeName}"]:checked`);
-            if (checked) updateSizes(checked.value);
-
-            return updateSizes;
-        }
-
-        const updateAddSizes = bindSizeFilter("newPetType", "addPetSizeChips", "newPetSize");
-        const updateEditSizes = bindSizeFilter("editPetType", "editPetSizeChips", "editPetSize");
-
-        document.querySelectorAll(".js-edit-pet").forEach(btn => {
-            btn.addEventListener("click", () => {
-                const name = btn.dataset.petName || "";
-                const species = btn.dataset.petSpecies || "Dog";
-                const breed = btn.dataset.petBreed || "";
-                const size = btn.dataset.petSize || "Small";
-
-                document.getElementById("editPetName").value = name;
-                document.getElementById("editPetBreed").value = breed;
-
-                const typeRadio = document.querySelector(`input[name="editPetType"][value="${species}"]`);
-                if (typeRadio) typeRadio.checked = true;
-
-                updateEditSizes(species);
-
-                const sizeRadio = document.querySelector(`input[name="editPetSize"][value="${size}"]`);
-                if (sizeRadio) sizeRadio.checked = true;
-            });
-        });
-
-        const addTypeChecked = document.querySelector('input[name="newPetType"]:checked');
-        if (addTypeChecked) updateAddSizes(addTypeChecked.value);
-    })();
-</script>

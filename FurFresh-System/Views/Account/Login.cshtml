@@ -65,7 +65,7 @@
                             <input class="form-check-input" asp-for="RememberMe" />
                             <label class="form-check-label" asp-for="RememberMe">Remember me</label>
                         </div>
-                        <a class="auth-forgot" asp-controller="Account" asp-action="ForgotPassword">Forgot password?</a>
+                        <button type="button" class="auth-forgot" style="background:none; border:0; padding:0;" data-open-modal="forgotPasswordModal">Forgot password?</button>
                     </div>
 
                     <button type="submit" class="btn auth-submit">Log in</button>
@@ -82,9 +82,12 @@
         </div>
     </main>
 
+    <partial name="~/Views/Modals/_ForgotPasswordModal.cshtml" />
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
     <script>
-        document.querySelectorAll('[data-auth-toggle]').forEach(function(button) {
-            button.addEventListener('click', function() {
+        document.querySelectorAll('[data-auth-toggle]').forEach(function (button) {
+            button.addEventListener('click', function () {
                 var input = document.getElementById(button.dataset.authToggle);
                 var show = input.type === 'password';
                 input.type = show ? 'text' : 'password';

@@ -2,6 +2,10 @@
     Layout = "~/Views/Shared/_PortalLayout.cshtml";
     ViewData["Title"] = "My Pets";
 
+    // Backend sets ONE of these after the actual save attempt.
+    var petSuccess = TempData["PetSuccess"] as string;
+    var petError = TempData["PetError"] as string;
+
     // Frontend: replace this empty collection with actual user pets during backend integration.
     var pets = Array.Empty<(
         int Id,
@@ -211,6 +215,83 @@
     .pet-empty-card p {
         margin: 0;
     }
+
+
+    /* Pet-only feedback; keeps the other portal pages unchanged. */
+    .pet-notice {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+        padding: 0.65rem 0.85rem;
+        border: 1px solid;
+        border-radius: 10px;
+        font-size: 0.86rem;
+        line-height: 1.4;
+    }
+
+        .pet-notice[hidden] {
+            display: none !important;
+        }
+
+    .pet-notice--success {
+        background: #e9f6ef;
+        color: #266e52;
+        border-color: #bbddcb;
+    }
+
+    .pet-notice--error {
+        background: #fff1f1;
+        color: #9f2929;
+        border-color: #efc6c6;
+    }
+
+    .pet-notice--info {
+        background: #eef5fb;
+        color: #305b83;
+        border-color: #ccddeb;
+    }
+
+    .pet-page-notice {
+        margin-bottom: 1rem;
+    }
+
+    .pet-notice__text {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .pet-notice__close {
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font-size: 1.2rem;
+        line-height: 1;
+        padding: 0.1rem 0.25rem;
+        flex-shrink: 0;
+        cursor: pointer;
+    }
+
+    .pet-form-grid .portal-input[aria-invalid="true"] {
+        border-color: #c24141 !important;
+    }
+
+    .pet-form-grid .pet-field-error {
+        color: #a92929;
+        font-size: 0.76rem;
+        margin-top: 0.2rem;
+        display: block;
+    }
+
+    .pet-form-grid .pet-invalid-group .portal-chip span {
+        border-color: #c24141;
+    }
+
+    .pet-form-grid input[type="checkbox"][aria-invalid="true"] {
+        outline: 1px solid #c24141;
+        outline-offset: 2px;
+    }
+
 </style>
 
 <header class="portal-header">
@@ -222,6 +303,23 @@
 </header>
 
 <div class="portal-body">
+    @if (!string.IsNullOrWhiteSpace(petError))
+    {
+        <div class="pet-notice pet-notice--error pet-page-notice" role="alert">
+            <span aria-hidden="true">!</span>
+            <span class="pet-notice__text">@petError</span>
+            <button type="button" class="pet-notice__close" data-dismiss-pet-notice aria-label="Dismiss notification">&times;</button>
+        </div>
+    }
+    else if (!string.IsNullOrWhiteSpace(petSuccess))
+    {
+        <div class="pet-notice pet-notice--success pet-page-notice" role="status">
+            <span aria-hidden="true">&#10003;</span>
+            <span class="pet-notice__text">@petSuccess</span>
+            <button type="button" class="pet-notice__close" data-dismiss-pet-notice aria-label="Dismiss notification">&times;</button>
+        </div>
+    }
+
     <div class="portal-section-head">
         <h2 class="portal-section-title">Saved pets</h2>
         <span class="portal-status">@pets.Length pets</span>
@@ -288,20 +386,25 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
 
+            <div class="pet-notice pet-notice--error" data-pet-validation role="alert" hidden>
+                <span aria-hidden="true">!</span>
+                <span class="pet-notice__text" data-pet-validation-text></span>
+            </div>
+
             <div class="pet-form-grid">
                 <div class="portal-field">
                     <label class="portal-label" for="petName">Name</label>
-                    <input class="form-control portal-input" id="petName" type="text" placeholder="Enter your pet's name" />
+                    <input class="form-control portal-input" id="petName" type="text" placeholder="Enter your pet's name" required />
                 </div>
 
                 <div class="portal-field">
                     <label class="portal-label" for="petBreed">Breed</label>
-                    <input class="form-control portal-input" id="petBreed" type="text" placeholder="e.g., Shih Tzu, Aspin" />
+                    <input class="form-control portal-input" id="petBreed" type="text" placeholder="e.g., Shih Tzu, Aspin" required />
                 </div>
 
                 <div class="portal-field">
                     <label class="portal-label" for="newPetBirthdate">Birthdate</label>
-                    <input class="form-control portal-input" id="newPetBirthdate" type="date" />
+                    <input class="form-control portal-input" id="newPetBirthdate" type="date" required />
                     <div class="pet-age-ok" id="newPetAgeOk"></div>
                     <div class="pet-age-warning" id="newPetAgeWarn">Must be at least 3 months old for grooming.</div>
                 </div>
@@ -324,7 +427,7 @@
 
                 <div class="portal-field">
                     <label class="portal-label" for="newPetTemperament">Temperament</label>
-                    <select class="form-select portal-input" id="newPetTemperament">
+                    <select class="form-select portal-input" id="newPetTemperament" required>
                         <option value="Calm">Calm</option>
                         <option value="Anxious">Anxious / Nervous</option>
                         <option value="Playful">Playful / Energetic</option>
@@ -368,7 +471,7 @@
 
                 <div class="portal-field pet-field-wide">
                     <label style="display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.78rem; line-height: 1.35; color: #5d6d76; cursor: pointer;">
-                        <input type="checkbox" id="newPetPawlicyCheck" style="margin-top: 0.15rem;" />
+                        <input type="checkbox" id="newPetPawlicyCheck" style="margin-top: 0.15rem;" required />
                         <span>Pet is at least 3 months old, healthy, not pregnant or in heat, free of ticks &amp; fleas, and has updated vaccinations (bring pet book or vaccination record on visit).</span>
                     </label>
                 </div>
@@ -388,20 +491,25 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
 
+            <div class="pet-notice pet-notice--error" data-pet-validation role="alert" hidden>
+                <span aria-hidden="true">!</span>
+                <span class="pet-notice__text" data-pet-validation-text></span>
+            </div>
+
             <div class="pet-form-grid">
                 <div class="portal-field">
                     <label class="portal-label" for="editPetName">Name</label>
-                    <input class="form-control portal-input" id="editPetName" type="text" />
+                    <input class="form-control portal-input" id="editPetName" type="text" required />
                 </div>
 
                 <div class="portal-field">
                     <label class="portal-label" for="editPetBreed">Breed</label>
-                    <input class="form-control portal-input" id="editPetBreed" type="text" />
+                    <input class="form-control portal-input" id="editPetBreed" type="text" required />
                 </div>
 
                 <div class="portal-field">
                     <label class="portal-label" for="editPetBirthdate">Birthdate</label>
-                    <input class="form-control portal-input" id="editPetBirthdate" type="date" />
+                    <input class="form-control portal-input" id="editPetBirthdate" type="date" required />
                     <div class="pet-age-ok" id="editPetAgeOk"></div>
                     <div class="pet-age-warning" id="editPetAgeWarn">Must be at least 3 months old for grooming.</div>
                 </div>
@@ -424,7 +532,7 @@
 
                 <div class="portal-field">
                     <label class="portal-label" for="editPetTemperament">Temperament</label>
-                    <select class="form-select portal-input" id="editPetTemperament">
+                    <select class="form-select portal-input" id="editPetTemperament" required>
                         <option value="Calm">Calm</option>
                         <option value="Anxious">Anxious / Nervous</option>
                         <option value="Playful">Playful / Energetic</option>
@@ -468,7 +576,7 @@
 
                 <div class="portal-field pet-field-wide">
                     <label style="display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.78rem; line-height: 1.35; color: #5d6d76; cursor: pointer;">
-                        <input type="checkbox" id="editPetPawlicyCheck" style="margin-top: 0.15rem;" />
+                        <input type="checkbox" id="editPetPawlicyCheck" style="margin-top: 0.15rem;" required />
                         <span>Pet is at least 3 months old, healthy, not pregnant or in heat, free of ticks &amp; fleas, and has updated vaccinations (bring pet book or vaccination record on visit).</span>
                     </label>
                 </div>
@@ -543,6 +651,12 @@
                 const months = (today.getFullYear() - dob.getFullYear()) * 12 + (today.getMonth() - dob.getMonth())
                     - (today.getDate() < dob.getDate() ? 1 : 0);
 
+                if (dob > today || Number.isNaN(dob.getTime())) {
+                    okEl.style.display = "none";
+                    warnEl.style.display = "none";
+                    return;
+                }
+
                 if (months < 3) {
                     warnEl.style.display = "block";
                     okEl.style.display = "none";
@@ -581,6 +695,7 @@
                 document.getElementById("editPetTemperament").value = btn.dataset.temperament || "Calm";
                 document.getElementById("editPetBehavior").value = btn.dataset.behavior || "";
                 document.getElementById("editPetMedical").value = btn.dataset.medical || "";
+                document.getElementById("editPetPawlicyCheck").checked = false;
 
                 const setRadio = (name, val) => {
                     const r = document.querySelector(`input[name="${name}"][value="${val}"]`);
@@ -597,6 +712,173 @@
                 if (checkEditAge) checkEditAge();
             });
         });
+    })();
+
+    // Pet-only validation and feedback. The actual SavePet action is not connected here.
+    (function () {
+        document.querySelectorAll("[data-dismiss-pet-notice]").forEach(button => {
+            button.addEventListener("click", () => {
+                button.closest(".pet-notice").hidden = true;
+            });
+        });
+
+        function bindPetFeedback(modalId, isEdit) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+
+            const prefix = isEdit ? "editPet" : "newPet";
+            const name = modal.querySelector(isEdit ? "#editPetName" : "#petName");
+            const breed = modal.querySelector(isEdit ? "#editPetBreed" : "#petBreed");
+            const birthdate = modal.querySelector("#" + prefix + "Birthdate");
+            const temperament = modal.querySelector("#" + prefix + "Temperament");
+            const policy = modal.querySelector("#" + prefix + "PawlicyCheck");
+            const submit = modal.querySelector(".pet-modal-submit");
+            const notice = modal.querySelector("[data-pet-validation]");
+            const noticeText = notice.querySelector("[data-pet-validation-text]");
+            let attempted = false;
+
+            function radio(suffix) {
+                return modal.querySelector('input[name="' + prefix + suffix + '"]:checked');
+            }
+
+            function firstRadio(suffix) {
+                return modal.querySelector('input[name="' + prefix + suffix + '"]');
+            }
+
+            function clearErrors() {
+                modal.querySelectorAll(".pet-field-error").forEach(error => error.remove());
+                modal.querySelectorAll(".pet-invalid-group").forEach(field => field.classList.remove("pet-invalid-group"));
+                modal.querySelectorAll("[data-pet-invalid]").forEach(input => {
+                    input.removeAttribute("aria-invalid");
+                    const previous = input.getAttribute("data-pet-original-desc");
+                    if (previous) input.setAttribute("aria-describedby", previous);
+                    else input.removeAttribute("aria-describedby");
+                    input.removeAttribute("data-pet-invalid");
+                    input.removeAttribute("data-pet-original-desc");
+                });
+            }
+
+            function displayNotice(kind, message) {
+                notice.classList.toggle("pet-notice--error", kind === "error");
+                notice.classList.toggle("pet-notice--info", kind === "info");
+                notice.setAttribute("role", kind === "error" ? "alert" : "status");
+                notice.firstElementChild.textContent = kind === "error" ? "!" : "i";
+                noticeText.textContent = message;
+                notice.hidden = false;
+            }
+
+            function validate(showFocus) {
+                clearErrors();
+                let errors = [];
+
+                function invalid(input, message, existingWarning) {
+                    if (!input) return;
+                    const field = input.closest(".portal-field");
+                    if (!field) return;
+                    const id = modalId + "-error-" + errors.length;
+                    let error = existingWarning;
+                    if (!error) {
+                        error = document.createElement("small");
+                        error.className = "pet-field-error";
+                        error.id = id;
+                        error.textContent = message;
+                        field.appendChild(error);
+                    }
+                    const controls = input.type === "radio"
+                        ? Array.from(field.querySelectorAll('input[name="' + input.name + '"]'))
+                        : [input];
+                    controls.forEach(control => {
+                        const prev = control.getAttribute("aria-describedby") || "";
+                        control.setAttribute("data-pet-original-desc", prev);
+                        control.setAttribute("data-pet-invalid", "true");
+                        control.setAttribute("aria-invalid", "true");
+                        control.setAttribute("aria-describedby", [prev, error.id].filter(Boolean).join(" "));
+                    });
+                    if (input.type === "radio") field.classList.add("pet-invalid-group");
+                    errors.push(input);
+                }
+
+                if (!name.value.trim()) invalid(name, "Enter your pet's name.");
+                if (!breed.value.trim()) invalid(breed, "Enter your pet's breed.");
+
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                if (!birthdate.value) {
+                    invalid(birthdate, "Select your pet's birthdate.");
+                } else {
+                    const dob = new Date(birthdate.value + "T00:00:00");
+                    if (Number.isNaN(dob.getTime()) || dob > today) {
+                        invalid(birthdate, "Enter a valid birthdate that is not in the future.");
+                    } else {
+                        const months = (today.getFullYear() - dob.getFullYear()) * 12
+                            + today.getMonth() - dob.getMonth()
+                            - (today.getDate() < dob.getDate() ? 1 : 0);
+                        if (months < 3) {
+                            const ageWarning = modal.querySelector("#" + prefix + "AgeWarn");
+                            if (ageWarning) ageWarning.style.display = "block";
+                            invalid(birthdate, "Must be at least 3 months old for grooming.", ageWarning);
+                        }
+                    }
+                }
+
+                if (!radio("Type")) invalid(firstRadio("Type"), "Select your pet's type.");
+                if (!radio("Sex")) invalid(firstRadio("Sex"), "Select your pet's sex.");
+                if (!radio("Size")) invalid(firstRadio("Size"), "Select your pet's size.");
+                if (!temperament.value) invalid(temperament, "Select your pet's temperament.");
+
+                if (radio("Sex")?.value === "Female") {
+                    const pregnancy = radio("Pregnant");
+                    if (!pregnancy) {
+                        invalid(firstRadio("Pregnant"), "Select whether your pet is pregnant or in heat.");
+                    } else if (pregnancy.value === "Yes") {
+                        // The existing grooming policy requires no pregnancy or heat.
+                        invalid(pregnancy, "This does not meet the current grooming pawlicy.");
+                    }
+                }
+
+                if (!policy.checked) invalid(policy, "Please acknowledge the grooming pawlicy.");
+
+                if (errors.length) {
+                    displayNotice("error", "Please review the highlighted fields.");
+                    if (showFocus) errors[0].focus();
+                    return false;
+                }
+
+                notice.hidden = true;
+                return true;
+            }
+
+            submit.addEventListener("click", () => {
+                attempted = true;
+                if (!validate(true)) return;
+
+                // Backend integration point: submit a validated form here, then set
+                // TempData["PetSuccess"] or TempData["PetError"] based on the real result.
+                // No pet is saved and no success notification is displayed in this preview.
+                displayNotice("info", "Pet details are valid. Saving is not connected yet.");
+            });
+
+            function recheck() {
+                if (attempted) validate(false);
+            }
+
+            modal.addEventListener("input", recheck);
+            modal.addEventListener("change", recheck);
+            modal.addEventListener("shown.bs.modal", () => {
+                attempted = false;
+                clearErrors();
+                notice.hidden = true;
+            });
+            modal.addEventListener("hidden.bs.modal", () => {
+                attempted = false;
+                clearErrors();
+                notice.hidden = true;
+            });
+        }
+
+        bindPetFeedback("addPetModal", false);
+        bindPetFeedback("editPetModal", true);
     })();
 
     // Open the existing Add Pet modal when arriving from Book Appointment.

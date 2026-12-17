@@ -2,119 +2,257 @@
     Layout = "~/Views/Shared/_PortalLayout.cshtml";
     ViewData["Title"] = "Dashboard";
 
-    var displayName = ViewBag.CustomerName as string ?? "Theresa Gilliam";
+    var displayName = ViewBag.CustomerName as string;
 
-    // Preview toggles: replace with ViewModel properties later.
-    var hasData = true;
-    var bannerState = "none"; // "none", "confirmed", "pending", "cancelled"
+    var greeting = string.IsNullOrWhiteSpace(displayName)
+        ? "Welcome back!"
+        : $"Welcome back, {displayName}!";
 
-    // Sample data.
-    var recentBookings = new[]
-    {
-        (Date: "Dec 5, 2026", Service: "Milo · Essential Care"),
-        (Date: "Nov 28, 2026", Service: "Pepper · Deluxe Care"),
-        (Date: "Nov 22, 2026", Service: "Milo · Complete Care")
-    };
-    var pets = new[]
-    {
-        (Name: "Milo", Species: "Dog", Details: "Shih Tzu • Small"),
-        (Name: "Pepper", Species: "Cat", Details: "Persian • Small")
-    };
+    // Replace with actual booking status during backend integration.
+    var bannerState = "none";
+
+    // Empty collections for frontend.
+    // Replace with actual user data during backend integration.
+    var recentBookings = Array.Empty<(
+        string Date,
+        string Service,
+        string Status
+    )>();
+
+    var pets = Array.Empty<(
+        string Name,
+        string Species,
+        string Details
+    )>();
+
+    var upcomingAppointments = Array.Empty<(
+        string Species,
+        string Service,
+        string Date,
+        string Status
+    )>();
 }
 
 <header class="portal-header">
     <div>
-        <h1 class="portal-title">Welcome back, @displayName!</h1>
-        <p class="portal-subtitle">Fresh, gentle grooming for your furry friends.</p>
+        <h1 class="portal-title">@greeting</h1>
+        <p class="portal-subtitle">
+            Fresh, gentle grooming for your furry friends.
+        </p>
     </div>
-    <a class="btn portal-btn" asp-controller="Portal" asp-action="BookAppointment">Book Appointment</a>
+
+    <a class="btn portal-btn"
+       asp-controller="Portal"
+       asp-action="BookAppointment">
+        Book Appointment
+    </a>
 </header>
+
+<!-- BOOKING STATUS BANNER -->
 
 <div class="portal-banner-slot">
     @switch (bannerState)
     {
         case "confirmed":
-            <div class="portal-banner portal-banner--confirmed" role="status"><strong>Booking confirmed. See you on Dec 15, 2026 at 10:00 AM.</strong></div>
+            <div class="portal-banner portal-banner--confirmed"
+                 role="status">
+                <strong>Booking confirmed.</strong>
+            </div>
             break;
+
         case "pending":
-            <div class="portal-banner portal-banner--pending" role="status"><span><strong>Deposit pending.</strong> Upload your proof of payment to confirm your slot.</span></div>
+            <div class="portal-banner portal-banner--pending"
+                 role="status">
+                <span>
+                    <strong>Deposit pending.</strong>
+                    Upload your proof of payment to confirm your slot.
+                </span>
+            </div>
             break;
+
         case "cancelled":
-            <div class="portal-banner portal-banner--cancelled" role="status"><strong>Booking cancelled. Reason: Schedule conflict.</strong></div>
+            <div class="portal-banner portal-banner--cancelled"
+                 role="status">
+                <strong>Booking cancelled.</strong>
+            </div>
             break;
     }
 </div>
 
-@if (hasData)
-{
-    <div class="portal-grid">
-        <div class="portal-column">
-            <section class="portal-card portal-next">
-                <div>
-                    <p class="portal-eyebrow">Next appointment</p>
-                    <span class="portal-species portal-species--cat">Cat</span>
-                    <h2 class="portal-next__title">Pepper · Complete Care</h2>
-                    <p class="portal-next__date">December 10, 2026 at 11:00 AM</p>
-                    <span class="portal-status">Confirmed</span>
-                </div>
-                <div class="portal-next__actions">
-                    <a class="btn portal-btn-outline" asp-controller="Portal" asp-action="Bookings">Reschedule</a>
-                    <a class="portal-link" asp-controller="Portal" asp-action="Bookings">Cancel</a>
-                </div>
-            </section>
+<!-- DASHBOARD CONTENT -->
 
-            <section class="portal-card portal-recent">
-                <div class="portal-card__head">
-                    <h2 class="portal-card__title">Recent bookings</h2>
-                    <a class="portal-link" asp-controller="Portal" asp-action="Bookings">View all</a>
-                </div>
-                <ul class="portal-rows">
-                    @foreach (var booking in recentBookings)
-                    {
-                        <li class="portal-row">
-                            <span class="portal-row__date">@booking.Date</span>
-                            <span class="portal-row__service">@booking.Service</span>
-                            <span class="portal-status">Completed</span>
-                            <a class="portal-link" asp-controller="Portal" asp-action="BookAppointment">Book again</a>
-                        </li>
-                    }
-                </ul>
-            </section>
-        </div>
+<div class="portal-grid">
 
-        <section class="portal-card portal-pets">
-            <div class="portal-card__head">
-                <h2 class="portal-card__title">My Pets</h2>
-                <a class="portal-link" asp-controller="Portal" asp-action="Pets">Manage</a>
-            </div>
-            @foreach (var pet in pets)
+    <div class="portal-column">
+
+        <!-- NEXT APPOINTMENT -->
+
+        <section class="portal-card portal-next">
+
+            @if (upcomingAppointments.Length > 0)
             {
-                <div class="portal-pet">
-                    <div class="portal-pet__name">
-                        <strong>@pet.Name</strong>
-                        <span class="portal-species portal-species--@pet.Species.ToLower()">@pet.Species</span>
-                    </div>
-                    <div class="portal-pet__details">@pet.Details</div>
+                var appointment = upcomingAppointments[0];
+
+                <div>
+                    <p class="portal-eyebrow">
+                        Next appointment
+                    </p>
+
+                    <span class="portal-species portal-species--@appointment.Species.ToLower()">
+                        @appointment.Species
+                    </span>
+
+                    <h2 class="portal-next__title">
+                        @appointment.Service
+                    </h2>
+
+                    <p class="portal-next__date">
+                        @appointment.Date
+                    </p>
+
+                    <span class="portal-status">
+                        @appointment.Status
+                    </span>
+                </div>
+
+                <div class="portal-next__actions">
+
+                    <a class="btn portal-btn-outline"
+                       asp-controller="Portal"
+                       asp-action="Bookings">
+                        Reschedule
+                    </a>
+
+                    <a class="portal-link"
+                       asp-controller="Portal"
+                       asp-action="Bookings">
+                        Cancel
+                    </a>
+
                 </div>
             }
-        </section>
-    </div>
-}
-else
-{
-    <div class="portal-empty">
-        <section class="portal-card portal-empty__appointment">
-            <span class="portal-empty__icon" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2z" /><path fill="none" stroke="#fff" stroke-width="2" d="M5 9h14M8 15l3 3 5-6" /></svg>
-            </span>
-            <h2 class="portal-empty__title">No upcoming appointments</h2>
-            <p class="portal-muted">Book your pet's first grooming.</p>
-            <a class="btn portal-btn portal-btn--small" asp-controller="Portal" asp-action="BookAppointment">Book Appointment</a>
+            else
+            {
+                <div>
+                    <p class="portal-eyebrow">
+                        Next appointment
+                    </p>
+
+                    <h2 class="portal-next__title">
+                        No upcoming appointments
+                    </h2>
+
+                    <p class="portal-muted">
+                        Book your pet's first grooming.
+                    </p>
+                </div>
+
+                <div class="portal-next__actions">
+                    <a class="btn portal-btn-outline"
+                       asp-controller="Portal"
+                       asp-action="BookAppointment">
+                        Book Appointment
+                    </a>
+                </div>
+            }
+
         </section>
 
-        <section class="portal-card portal-empty__pets">
-            <h2 class="portal-card__title">My Pets</h2>
-            <p class="portal-muted">Your pets will show up here after your first booking.</p>
+        <!-- RECENT BOOKINGS -->
+
+        <section class="portal-card portal-recent">
+
+            <div class="portal-card__head">
+
+                <h2 class="portal-card__title">
+                    Recent bookings
+                </h2>
+
+                <a class="portal-link"
+                   asp-controller="Portal"
+                   asp-action="Bookings">
+                    View all
+                </a>
+
+            </div>
+
+            <ul class="portal-rows">
+                @foreach (var booking in recentBookings)
+                {
+                    <li class="portal-row">
+
+                        <span class="portal-row__date">
+                            @booking.Date
+                        </span>
+
+                        <span class="portal-row__service">
+                            @booking.Service
+                        </span>
+
+                        <span class="portal-status">
+                            @booking.Status
+                        </span>
+
+                        <a class="portal-link"
+                           asp-controller="Portal"
+                           asp-action="BookAppointment">
+                            Book again
+                        </a>
+
+                    </li>
+                }
+            </ul>
+
         </section>
+
     </div>
-}
+
+    <!-- MY PETS -->
+
+    <section class="portal-card portal-pets">
+
+        <div class="portal-card__head">
+
+            <h2 class="portal-card__title">
+                My Pets
+            </h2>
+
+            <a class="portal-link"
+               asp-controller="Portal"
+               asp-action="Pets">
+                Manage
+            </a>
+
+        </div>
+
+        @if (pets.Length == 0)
+        {
+            <p class="portal-muted">
+                No pets added yet.
+            </p>
+        }
+
+        @foreach (var pet in pets)
+        {
+            <div class="portal-pet">
+
+                <div class="portal-pet__name">
+
+                    <strong>@pet.Name</strong>
+
+                    <span class="portal-species portal-species--@pet.Species.ToLower()">
+                        @pet.Species
+                    </span>
+
+                </div>
+
+                <div class="portal-pet__details">
+                    @pet.Details
+                </div>
+
+            </div>
+        }
+
+    </section>
+
+</div>

@@ -2,59 +2,214 @@
     Layout = "~/Views/Shared/_PortalLayout.cshtml";
     ViewData["Title"] = "My Pets";
 
-    var hasData = true; // Preview toggle.
-    var pets = new[]
-    {
-        (Id: 1, Name: "Milo", Species: "Dog", Breed: "Shih Tzu", Size: "Small"),
-        (Id: 2, Name: "Pepper", Species: "Cat", Breed: "Persian", Size: "Small")
-    };
+    // Frontend: replace this empty collection with actual user pets during backend integration.
+    var pets = Array.Empty<(
+        int Id,
+        string Name,
+        string Species,
+        string Breed,
+        string Size,
+        string Birthdate,
+        string Sex,
+        string IsPregnantOrInHeat,
+        string Temperament,
+        string BehaviorNotes,
+        string MedicalNotes
+    )>();
 }
 
 <style>
-    #addPetModal .modal-dialog,
-    #editPetModal .modal-dialog {
-        max-width: 420px;
+    #addPetModal,
+    #editPetModal {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
     }
 
-    #addPetModal .portal-modal,
-    #editPetModal .portal-modal {
-        padding: 1.35rem 1.45rem;
-        gap: 0.85rem;
-        border-radius: 18px;
+        #addPetModal .modal-dialog,
+        #editPetModal .modal-dialog {
+            box-sizing: border-box;
+            width: calc(100% - 2.5rem) !important;
+            max-width: 860px !important;
+            margin: 1.25rem auto !important;
+            min-height: calc(100% - 2.5rem);
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        #addPetModal .modal-content.portal-modal,
+        #editPetModal .modal-content.portal-modal {
+            /* Override the shared narrow .portal-modal width, not just the dialog. */
+            box-sizing: border-box;
+            width: 100% !important;
+            max-width: none !important;
+            min-width: 0 !important;
+            margin: 0 auto !important;
+            height: auto !important;
+            min-height: 0 !important;
+            display: flex;
+            flex-direction: column;
+            padding: 1.2rem 1.5rem;
+            gap: 0.65rem;
+            border-radius: 18px;
+            max-height: none !important;
+            overflow: visible !important;
+        }
+
+        #addPetModal .portal-field,
+        #editPetModal .portal-field {
+            margin-bottom: 0;
+        }
+
+        #addPetModal .portal-label,
+        #editPetModal .portal-label {
+            font-size: 0.86rem;
+            margin-bottom: 0.25rem;
+        }
+
+        #addPetModal .portal-input,
+        #editPetModal .portal-input {
+            padding: 0.42rem 0.72rem;
+            font-size: 0.88rem;
+        }
+
+        #addPetModal .portal-chips,
+        #editPetModal .portal-chips {
+            gap: 0.4rem;
+        }
+
+        #addPetModal .portal-chip span,
+        #editPetModal .portal-chip span {
+            padding: 0.3rem 0.78rem;
+            font-size: 0.84rem;
+        }
+
+        #addPetModal .portal-btn,
+        #editPetModal .portal-btn {
+            padding: 0.55rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        #addPetModal .pet-form-grid,
+        #editPetModal .pet-form-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            column-gap: 1rem;
+            row-gap: 0.6rem;
+            align-items: start;
+        }
+
+    .pet-form-grid .portal-field {
+        grid-column: span 2;
+        min-width: 0;
     }
 
-    #addPetModal .portal-field,
-    #editPetModal .portal-field {
-        margin-bottom: 0;
+    .pet-form-grid .pet-field-half {
+        grid-column: span 3;
     }
 
-    #addPetModal .portal-label,
-    #editPetModal .portal-label {
-        font-size: 0.88rem;
-        margin-bottom: 0.3rem;
+    .pet-form-grid .pet-field-wide {
+        grid-column: 1 / -1;
     }
 
-    #addPetModal .portal-input,
-    #editPetModal .portal-input {
-        padding: 0.45rem 0.75rem;
-        font-size: 0.9rem;
+    /* Size uses the whole row unless the female-specific field is visible. */
+    .pet-form-grid .pet-size-field {
+        grid-column: 1 / -1;
     }
 
-    #addPetModal .portal-chips,
-    #editPetModal .portal-chips {
-        gap: 0.45rem;
+    .pet-form-grid:has(.pet-conditional-box:not([style*="display: none"])) .pet-size-field {
+        grid-column: span 3;
     }
 
-    #addPetModal .portal-chip span,
-    #editPetModal .portal-chip span {
-        padding: 0.32rem 0.82rem;
-        font-size: 0.85rem;
+    .pet-form-grid .portal-input {
+        width: 100%;
+        min-width: 0;
     }
 
-    #addPetModal .portal-btn,
-    #editPetModal .portal-btn {
-        padding: 0.55rem 1rem;
-        font-size: 0.92rem;
+    .pet-form-grid .portal-chips {
+        flex-wrap: wrap;
+    }
+
+    .pet-form-grid textarea.portal-input {
+        min-height: 56px;
+        resize: vertical;
+    }
+
+    #addPetModal .pet-modal-submit,
+    #editPetModal .pet-modal-submit {
+        align-self: flex-end;
+        min-width: 170px;
+    }
+
+    /* Short/narrow screens can still scroll rather than clipping the actions. */
+    @@media (max-width: 640px) {
+        #addPetModal .modal-dialog,
+        #editPetModal .modal-dialog {
+            width: calc(100% - 1rem) !important;
+            margin: 0.5rem auto !important;
+            min-height: calc(100% - 1rem);
+        }
+
+        #addPetModal .modal-content.portal-modal,
+        #editPetModal .modal-content.portal-modal {
+            padding: 1rem;
+        }
+
+        #addPetModal .pet-form-grid,
+        #editPetModal .pet-form-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+            #addPetModal .pet-form-grid .portal-field,
+            #editPetModal .pet-form-grid .portal-field {
+                grid-column: 1 / -1;
+            }
+
+        #addPetModal .pet-modal-submit,
+        #editPetModal .pet-modal-submit {
+            align-self: stretch;
+        }
+    }
+
+    .pet-conditional-box {
+        background: #f7f9fb;
+        border: 1px solid #d8e2ec;
+        border-radius: 12px;
+        padding: 0.65rem 0.8rem;
+    }
+
+    .pet-age-warning {
+        color: #b91c1c;
+        font-size: 0.76rem;
+        margin-top: 0.2rem;
+        display: none;
+    }
+
+    .pet-age-ok {
+        color: #266e52;
+        font-size: 0.76rem;
+        margin-top: 0.2rem;
+        display: none;
+    }
+
+    .portal-two .pet-empty-card {
+        box-sizing: border-box;
+        width: 100% !important;
+        max-width: 520px !important;
+        min-height: 180px;
+        justify-self: start;
+        align-self: start;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 8px;
+    }
+
+    .pet-empty-card h3,
+    .pet-empty-card p {
+        margin: 0;
     }
 </style>
 
@@ -63,52 +218,394 @@
         <h1 class="portal-title">My Pets</h1>
         <p class="portal-subtitle">Manage the pet profiles you use when booking grooming appointments.</p>
     </div>
-    <button type="button" class="btn portal-btn" data-pet-modal>+ Add Pet</button>
+    <button type="button" class="btn portal-btn" data-bs-toggle="modal" data-bs-target="#addPetModal">+ Add Pet</button>
 </header>
 
 <div class="portal-body">
-    @if (hasData)
-    {
-        <div class="portal-section-head">
-            <h2 class="portal-section-title">Saved pets</h2>
-            <span class="portal-status">@pets.Length pets</span>
-        </div>
-        <div class="portal-two">
-            @foreach (var pet in pets)
-            {
-                <section class="portal-card portal-panel">
-                    <div class="portal-card__head portal-divider">
-                        <div class="portal-pet__name">
-                            <h3 class="portal-card__title portal-card__title--dark">@pet.Name</h3>
-                            <span class="portal-species portal-species--@pet.Species.ToLower()">@pet.Species</span>
-                        </div>
-                        <button type="button"
-                                class="btn portal-btn-outline"
-                                data-pet-modal
-                                data-id="@pet.Id"
-                                data-name="@pet.Name"
-                                data-species="@pet.Species"
-                                data-breed="@pet.Breed"
-                                data-size="@pet.Size">
-                            Edit Details
-                        </button>
-                    </div>
-                    <dl class="portal-fields">
-                        <div><dt>Breed</dt><dd>@pet.Breed</dd></div>
-                        <div><dt>Size</dt><dd>@pet.Size</dd></div>
-                    </dl>
-                </section>
-            }
-        </div>
-    }
-    else
-    {
-        <section class="portal-card portal-blank">
-            <h2 class="portal-empty__title">No pets added yet</h2>
-            <p class="portal-muted">Add your first pet</p>
-            <button type="button" class="btn portal-btn" data-pet-modal>+ Add pet</button>
-        </section>
-    }
+    <div class="portal-section-head">
+        <h2 class="portal-section-title">Saved pets</h2>
+        <span class="portal-status">@pets.Length pets</span>
+    </div>
+    <div class="portal-two">
+        @if (pets.Length == 0)
+        {
+            <section class="portal-card portal-panel pet-empty-card">
+                <h3 class="portal-card__title portal-card__title--dark">
+                    No pets added yet
+                </h3>
 
-    <partial name="~/Views/Modals/_PetFormModal.cshtml" />
+                <p class="portal-muted">
+                    Add your first pet.
+                </p>
+            </section>
+        }
+
+        @foreach (var pet in pets)
+        {
+            <section class="portal-card portal-panel">
+                <div class="portal-card__head portal-divider">
+                    <div class="portal-pet__name">
+                        <h3 class="portal-card__title portal-card__title--dark">@pet.Name</h3>
+                        <span class="portal-species portal-species--@pet.Species.ToLower()">@pet.Species</span>
+                    </div>
+                    <button type="button"
+                            class="btn portal-btn-outline js-edit-pet"
+                            data-bs-toggle="modal"
+                            data-bs-target="#editPetModal"
+                            data-id="@pet.Id"
+                            data-name="@pet.Name"
+                            data-species="@pet.Species"
+                            data-breed="@pet.Breed"
+                            data-size="@pet.Size"
+                            data-birthdate="@pet.Birthdate"
+                            data-sex="@pet.Sex"
+                            data-pregnant="@pet.IsPregnantOrInHeat"
+                            data-temperament="@pet.Temperament"
+                            data-behavior="@pet.BehaviorNotes"
+                            data-medical="@pet.MedicalNotes">
+                        Edit Details
+                    </button>
+                </div>
+                <dl class="portal-fields">
+                    <div><dt>Breed</dt><dd>@pet.Breed</dd></div>
+                    <div><dt>Size</dt><dd>@pet.Size</dd></div>
+                    <div><dt>Sex</dt><dd>@pet.Sex</dd></div>
+                    <div><dt>Birthdate</dt><dd>@DateTime.Parse(pet.Birthdate).ToString("MMM d, yyyy")</dd></div>
+                    <div><dt>Temperament</dt><dd>@pet.Temperament</dd></div>
+                    <div><dt>Medical / Allergies</dt><dd>@pet.MedicalNotes</dd></div>
+                </dl>
+            </section>
+        }
+    </div>
 </div>
+
+<!-- ADD PET MODAL -->
+<div class="modal fade" id="addPetModal" tabindex="-1" aria-labelledby="addPetTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content portal-modal">
+            <div class="portal-card__head">
+                <h2 class="portal-card__title portal-card__title--dark" id="addPetTitle" style="font-size: 1.2rem;">Add Pet</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="pet-form-grid">
+                <div class="portal-field">
+                    <label class="portal-label" for="petName">Name</label>
+                    <input class="form-control portal-input" id="petName" type="text" placeholder="Enter your pet's name" />
+                </div>
+
+                <div class="portal-field">
+                    <label class="portal-label" for="petBreed">Breed</label>
+                    <input class="form-control portal-input" id="petBreed" type="text" placeholder="e.g., Shih Tzu, Aspin" />
+                </div>
+
+                <div class="portal-field">
+                    <label class="portal-label" for="newPetBirthdate">Birthdate</label>
+                    <input class="form-control portal-input" id="newPetBirthdate" type="date" />
+                    <div class="pet-age-ok" id="newPetAgeOk"></div>
+                    <div class="pet-age-warning" id="newPetAgeWarn">Must be at least 3 months old for grooming.</div>
+                </div>
+
+                <div class="portal-field">
+                    <span class="portal-label">Type</span>
+                    <div class="portal-chips">
+                        <label class="portal-chip"><input type="radio" name="newPetType" value="Dog" checked /><span>Dog</span></label>
+                        <label class="portal-chip"><input type="radio" name="newPetType" value="Cat" /><span>Cat</span></label>
+                    </div>
+                </div>
+
+                <div class="portal-field">
+                    <span class="portal-label">Sex</span>
+                    <div class="portal-chips">
+                        <label class="portal-chip"><input type="radio" name="newPetSex" value="Male" checked /><span>Male</span></label>
+                        <label class="portal-chip"><input type="radio" name="newPetSex" value="Female" /><span>Female</span></label>
+                    </div>
+                </div>
+
+                <div class="portal-field">
+                    <label class="portal-label" for="newPetTemperament">Temperament</label>
+                    <select class="form-select portal-input" id="newPetTemperament">
+                        <option value="Calm">Calm</option>
+                        <option value="Anxious">Anxious / Nervous</option>
+                        <option value="Playful">Playful / Energetic</option>
+                        <option value="Aggressive / Bites">Aggressive / Bites</option>
+                    </select>
+                </div>
+
+                <div class="portal-field pet-size-field">
+                    <span class="portal-label">Size</span>
+                    <div class="portal-chips" id="addPetSizeChips">
+                        @foreach (var size in new[] { "Small", "Medium", "Large", "XL", "XXL" })
+                        {
+                            var isExtraLarge = size == "XL" || size == "XXL";
+                            <label class="portal-chip @(isExtraLarge ? "js-dog-only-size" : "")">
+                                <input type="radio" name="newPetSize" value="@size" checked="@(size == "Small")" />
+                                <span>@size</span>
+                            </label>
+                        }
+                    </div>
+                </div>
+
+                <!-- Lalabas lang kapag Female -->
+
+                <div class="portal-field pet-field-half pet-conditional-box" id="newPetFemaleWrap" style="display: none;">
+                    <span class="portal-label">Is she currently pregnant or in heat?</span>
+                    <div class="portal-chips">
+                        <label class="portal-chip"><input type="radio" name="newPetPregnant" value="No" checked /><span>No</span></label>
+                        <label class="portal-chip"><input type="radio" name="newPetPregnant" value="Yes" /><span>Yes</span></label>
+                    </div>
+                </div>
+
+                <div class="portal-field pet-field-half">
+                    <label class="portal-label" for="newPetBehavior">Behavior Notes <small class="portal-muted">(Optional)</small></label>
+                    <input class="form-control portal-input" id="newPetBehavior" type="text" placeholder="e.g., Scared of blow-dry, sensitive paws" />
+                </div>
+
+                <div class="portal-field pet-field-half">
+                    <label class="portal-label" for="newPetMedical">Medical Notes &amp; Allergies <small class="portal-muted">(Optional)</small></label>
+                    <textarea class="form-control portal-input" id="newPetMedical" rows="2" placeholder="Skin issues, allergies, tick/flea notes, or current medications"></textarea>
+                </div>
+
+                <div class="portal-field pet-field-wide">
+                    <label style="display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.78rem; line-height: 1.35; color: #5d6d76; cursor: pointer;">
+                        <input type="checkbox" id="newPetPawlicyCheck" style="margin-top: 0.15rem;" />
+                        <span>Pet is at least 3 months old, healthy, not pregnant or in heat, free of ticks &amp; fleas, and has updated vaccinations (bring pet book or vaccination record on visit).</span>
+                    </label>
+                </div>
+            </div>
+
+            <button type="button" class="btn portal-btn pet-modal-submit">+ Add Pet</button>
+        </div>
+    </div>
+</div>
+
+<!-- EDIT PET MODAL -->
+<div class="modal fade" id="editPetModal" tabindex="-1" aria-labelledby="editPetTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content portal-modal">
+            <div class="portal-card__head">
+                <h2 class="portal-card__title portal-card__title--dark" id="editPetTitle" style="font-size: 1.2rem;">Edit Pet Details</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="pet-form-grid">
+                <div class="portal-field">
+                    <label class="portal-label" for="editPetName">Name</label>
+                    <input class="form-control portal-input" id="editPetName" type="text" />
+                </div>
+
+                <div class="portal-field">
+                    <label class="portal-label" for="editPetBreed">Breed</label>
+                    <input class="form-control portal-input" id="editPetBreed" type="text" />
+                </div>
+
+                <div class="portal-field">
+                    <label class="portal-label" for="editPetBirthdate">Birthdate</label>
+                    <input class="form-control portal-input" id="editPetBirthdate" type="date" />
+                    <div class="pet-age-ok" id="editPetAgeOk"></div>
+                    <div class="pet-age-warning" id="editPetAgeWarn">Must be at least 3 months old for grooming.</div>
+                </div>
+
+                <div class="portal-field">
+                    <span class="portal-label">Type</span>
+                    <div class="portal-chips">
+                        <label class="portal-chip"><input type="radio" name="editPetType" value="Dog" /><span>Dog</span></label>
+                        <label class="portal-chip"><input type="radio" name="editPetType" value="Cat" /><span>Cat</span></label>
+                    </div>
+                </div>
+
+                <div class="portal-field">
+                    <span class="portal-label">Sex</span>
+                    <div class="portal-chips">
+                        <label class="portal-chip"><input type="radio" name="editPetSex" value="Male" /><span>Male</span></label>
+                        <label class="portal-chip"><input type="radio" name="editPetSex" value="Female" /><span>Female</span></label>
+                    </div>
+                </div>
+
+                <div class="portal-field">
+                    <label class="portal-label" for="editPetTemperament">Temperament</label>
+                    <select class="form-select portal-input" id="editPetTemperament">
+                        <option value="Calm">Calm</option>
+                        <option value="Anxious">Anxious / Nervous</option>
+                        <option value="Playful">Playful / Energetic</option>
+                        <option value="Aggressive / Bites">Aggressive / Bites</option>
+                    </select>
+                </div>
+
+                <div class="portal-field pet-size-field">
+                    <span class="portal-label">Size</span>
+                    <div class="portal-chips" id="editPetSizeChips">
+                        @foreach (var size in new[] { "Small", "Medium", "Large", "XL", "XXL" })
+                        {
+                            var isExtraLarge = size == "XL" || size == "XXL";
+                            <label class="portal-chip @(isExtraLarge ? "js-dog-only-size" : "")">
+                                <input type="radio" name="editPetSize" value="@size" />
+                                <span>@size</span>
+                            </label>
+                        }
+                    </div>
+                </div>
+
+                <!-- Lalabas lang kapag Female -->
+
+                <div class="portal-field pet-field-half pet-conditional-box" id="editPetFemaleWrap" style="display: none;">
+                    <span class="portal-label">Is she currently pregnant or in heat?</span>
+                    <div class="portal-chips">
+                        <label class="portal-chip"><input type="radio" name="editPetPregnant" value="No" /><span>No</span></label>
+                        <label class="portal-chip"><input type="radio" name="editPetPregnant" value="Yes" /><span>Yes</span></label>
+                    </div>
+                </div>
+
+                <div class="portal-field pet-field-half">
+                    <label class="portal-label" for="editPetBehavior">Behavior Notes <small class="portal-muted">(Optional)</small></label>
+                    <input class="form-control portal-input" id="editPetBehavior" type="text" />
+                </div>
+
+                <div class="portal-field pet-field-half">
+                    <label class="portal-label" for="editPetMedical">Medical Notes &amp; Allergies <small class="portal-muted">(Optional)</small></label>
+                    <textarea class="form-control portal-input" id="editPetMedical" rows="2" placeholder="Skin issues, allergies, tick/flea notes, or current medications"></textarea>
+                </div>
+
+                <div class="portal-field pet-field-wide">
+                    <label style="display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.78rem; line-height: 1.35; color: #5d6d76; cursor: pointer;">
+                        <input type="checkbox" id="editPetPawlicyCheck" style="margin-top: 0.15rem;" />
+                        <span>Pet is at least 3 months old, healthy, not pregnant or in heat, free of ticks &amp; fleas, and has updated vaccinations (bring pet book or vaccination record on visit).</span>
+                    </label>
+                </div>
+            </div>
+
+            <button type="button" class="btn portal-btn pet-modal-submit">Save Changes</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        ["addPetModal", "editPetModal"].forEach(id => {
+            const modalEl = document.getElementById(id);
+            if (modalEl && modalEl.parentElement !== document.body) {
+                document.body.appendChild(modalEl);
+            }
+        });
+
+        function bindSizeFilter(typeName, containerId, sizeName) {
+            const typeRadios = document.querySelectorAll(`input[name="${typeName}"]`);
+            const container = document.getElementById(containerId);
+            if (!typeRadios.length || !container) return null;
+
+            function updateSizes(petType) {
+                const isCat = petType === "Cat";
+                container.querySelectorAll(".js-dog-only-size").forEach(chip => {
+                    const radio = chip.querySelector('input[type="radio"]');
+                    chip.style.display = isCat ? "none" : "";
+                    if (isCat && radio && radio.checked) {
+                        const smallRadio = container.querySelector(`input[name="${sizeName}"][value="Small"]`);
+                        if (smallRadio) smallRadio.checked = true;
+                    }
+                });
+            }
+
+            typeRadios.forEach(radio => radio.addEventListener("change", e => updateSizes(e.target.value)));
+            const checked = document.querySelector(`input[name="${typeName}"]:checked`);
+            if (checked) updateSizes(checked.value);
+            return updateSizes;
+        }
+
+        function bindFemaleToggle(sexName, wrapId) {
+            const radios = document.querySelectorAll(`input[name="${sexName}"]`);
+            const wrap = document.getElementById(wrapId);
+            if (!radios.length || !wrap) return null;
+
+            function update(val) {
+                wrap.style.display = val === "Female" ? "" : "none";
+            }
+
+            radios.forEach(r => r.addEventListener("change", e => update(e.target.value)));
+            const checked = document.querySelector(`input[name="${sexName}"]:checked`);
+            if (checked) update(checked.value);
+            return update;
+        }
+
+        function bindAgeCheck(inputId, okId, warnId) {
+            const input = document.getElementById(inputId);
+            const okEl = document.getElementById(okId);
+            const warnEl = document.getElementById(warnId);
+            if (!input || !okEl || !warnEl) return null;
+
+            function check() {
+                if (!input.value) {
+                    okEl.style.display = "none";
+                    warnEl.style.display = "none";
+                    return;
+                }
+                const dob = new Date(input.value + "T00:00:00");
+                const today = new Date();
+                const months = (today.getFullYear() - dob.getFullYear()) * 12 + (today.getMonth() - dob.getMonth())
+                    - (today.getDate() < dob.getDate() ? 1 : 0);
+
+                if (months < 3) {
+                    warnEl.style.display = "block";
+                    okEl.style.display = "none";
+                } else {
+                    const years = Math.floor(months / 12);
+                    const remMonths = months % 12;
+                    okEl.textContent = years > 0
+                        ? `Age: ${years} yr${years > 1 ? "s" : ""}${remMonths > 0 ? ` ${remMonths} mo` : ""}`
+                        : `Age: ${months} month${months > 1 ? "s" : ""}`;
+                    okEl.style.display = "block";
+                    warnEl.style.display = "none";
+                }
+            }
+
+            input.addEventListener("change", check);
+            return check;
+        }
+
+        const updateAddSizes = bindSizeFilter("newPetType", "addPetSizeChips", "newPetSize");
+        const updateEditSizes = bindSizeFilter("editPetType", "editPetSizeChips", "editPetSize");
+        bindFemaleToggle("newPetSex", "newPetFemaleWrap");
+        const updateEditFemale = bindFemaleToggle("editPetSex", "editPetFemaleWrap");
+        bindAgeCheck("newPetBirthdate", "newPetAgeOk", "newPetAgeWarn");
+        const checkEditAge = bindAgeCheck("editPetBirthdate", "editPetAgeOk", "editPetAgeWarn");
+
+        document.querySelectorAll(".js-edit-pet").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const species = btn.dataset.species || "Dog";
+                const sex = btn.dataset.sex || "Male";
+                const pregnant = btn.dataset.pregnant || "No";
+                const size = btn.dataset.size || "Small";
+
+                document.getElementById("editPetName").value = btn.dataset.name || "";
+                document.getElementById("editPetBreed").value = btn.dataset.breed || "";
+                document.getElementById("editPetBirthdate").value = btn.dataset.birthdate || "";
+                document.getElementById("editPetTemperament").value = btn.dataset.temperament || "Calm";
+                document.getElementById("editPetBehavior").value = btn.dataset.behavior || "";
+                document.getElementById("editPetMedical").value = btn.dataset.medical || "";
+
+                const setRadio = (name, val) => {
+                    const r = document.querySelector(`input[name="${name}"][value="${val}"]`);
+                    if (r) r.checked = true;
+                };
+
+                setRadio("editPetType", species);
+                setRadio("editPetSex", sex);
+                setRadio("editPetPregnant", pregnant);
+
+                if (updateEditSizes) updateEditSizes(species);
+                setRadio("editPetSize", size);
+                if (updateEditFemale) updateEditFemale(sex);
+                if (checkEditAge) checkEditAge();
+            });
+        });
+    })();
+
+    // Open the existing Add Pet modal when arriving from Book Appointment.
+    document.addEventListener("DOMContentLoaded", () => {
+        if (new URLSearchParams(window.location.search).get("addPet") !== "true") return;
+
+        const modal = document.getElementById("addPetModal");
+        if (modal && window.bootstrap?.Modal) {
+            window.bootstrap.Modal.getOrCreateInstance(modal).show();
+        }
+    });
+</script>

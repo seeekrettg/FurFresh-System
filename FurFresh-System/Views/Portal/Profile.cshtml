@@ -1,6 +1,15 @@
 ﻿@{
     Layout = "~/Views/Shared/_PortalLayout.cshtml";
     ViewData["Title"] = "Profile";
+
+    // Frontend binding points: backend must provide the signed-in user's actual details.
+    var customerName = ViewBag.CustomerName as string ?? "";
+    var customerEmail = ViewBag.CustomerEmail as string ?? "";
+    var customerPhone = ViewBag.CustomerPhone as string ?? "";
+    var preferredBranch = ViewBag.PreferredBranch as string ?? "";
+
+    string Display(string value) =>
+        string.IsNullOrWhiteSpace(value) ? "—" : value;
 }
 
 <header class="portal-header">
@@ -17,10 +26,10 @@
             <button type="button" class="btn portal-btn-small" data-bs-toggle="collapse" data-bs-target="#editProfilePanel" aria-expanded="false" aria-controls="editProfilePanel">Edit</button>
         </div>
         <dl class="portal-fields">
-            <div><dt>Full Name</dt><dd>Theresa Gilliam Mayo</dd></div>
-            <div><dt>Email</dt><dd>theresa@example.com</dd></div>
-            <div><dt>Phone Number</dt><dd>0917-123-4567</dd></div>
-            <div><dt>Preferred Branch</dt><dd>FurFresh Main Salon</dd></div>
+            <div><dt>Full Name</dt><dd>@Display(customerName)</dd></div>
+            <div><dt>Email</dt><dd>@Display(customerEmail)</dd></div>
+            <div><dt>Phone Number</dt><dd>@Display(customerPhone)</dd></div>
+            <div><dt>Preferred Branch</dt><dd>@Display(preferredBranch)</dd></div>
         </dl>
     </section>
 
@@ -30,11 +39,11 @@
             <div class="portal-fields">
                 <div class="portal-field">
                     <label class="portal-label" for="profileName">Full Name</label>
-                    <input class="form-control portal-input" id="profileName" type="text" value="Theresa Gilliam Mayo" />
+                    <input class="form-control portal-input" id="profileName" type="text" value="@customerName" />
                 </div>
                 <div class="portal-field">
                     <label class="portal-label" for="profilePhone">Phone Number</label>
-                    <input class="form-control portal-input" id="profilePhone" type="tel" value="0917-123-4567" />
+                    <input class="form-control portal-input" id="profilePhone" type="tel" value="@customerPhone" />
                 </div>
             </div>
             <div class="portal-actions">

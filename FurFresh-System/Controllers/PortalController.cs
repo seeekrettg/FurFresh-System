@@ -38,5 +38,38 @@ namespace FurFresh_System.Controllers
         {
             return View();
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult RescheduleBooking(string bookingId, string newDate, string newTimeSlot, string? note)
+        {
+            if (string.IsNullOrWhiteSpace(bookingId) ||
+                string.IsNullOrWhiteSpace(newTimeSlot) ||
+                !DateTime.TryParse(newDate, out var parsedDate))
+            {
+                return RedirectToAction(nameof(Bookings));
+            }
+
+            TempData["RsId"] = bookingId;
+            TempData["RsDate"] = parsedDate.ToString("dddd, MMM d, yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US"));
+            TempData["RsTime"] = newTimeSlot;
+
+            return RedirectToAction(nameof(Bookings));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult CancelBooking(string bookingId, string? reason, string? details)
+        {
+            if (string.IsNullOrWhiteSpace(bookingId))
+            {
+                return RedirectToAction(nameof(Bookings));
+            }
+
+            TempData["CxId"] = bookingId;
+            TempData["CxReason"] = reason ?? "";
+
+            return RedirectToAction(nameof(Bookings));
+        }
     }
 }

@@ -2,49 +2,19 @@
     Layout = "~/Views/Shared/_PortalLayout.cshtml";
     ViewData["Title"] = "Bookings";
 
-    var hasData = true; // Preview toggle.
-    var bookings = new[]
-    {
-        new
-        {
-            Id = "#FF-2026-12048",
-            Service = "Milo • Essential Care +2",
-            PetSummary = "Milo • Dog / Shih Tzu / Small",
-            Schedule = "Dec 9, 2026 • 9:00 AM",
-            Payment = "₱775 (Bal: ₱387.50)",
-            Status = "Pending Verification",
-            Breakdown = "Essential Care:₱425|Add-on · Dematting:₱200|Add-on · Whitening Shampoo:₱150|sep:Total Amount:₱775|50% Deposit Paid:₱387.50 submitted|Remaining Balance at salon:₱387.50",
-            ReceiptFile = "receipt_deposit_387_50.jpg",
-            GcashRef = "201948520391",
-            RejectionReason = ""
-        },
-        new
-        {
-            Id = "#FF-2026-11890",
-            Service = "Pepper • Essential Care",
-            PetSummary = "Pepper • Cat / Persian / Small",
-            Schedule = "Dec 19, 2026 • 2:00 PM",
-            Payment = "₱425 (Bal: ₱212.50)",
-            Status = "Confirmed",
-            Breakdown = "Essential Care:₱425|sep:Total Amount:₱425|50% Deposit Paid:₱212.50|Remaining Balance at salon:₱212.50",
-            ReceiptFile = "receipt_deposit_212_50.jpg",
-            GcashRef = "201948520412",
-            RejectionReason = ""
-        },
-        new
-        {
-            Id = "#FF-2026-11512",
-            Service = "Milo • Complete Care",
-            PetSummary = "Milo • Dog / Shih Tzu / Small",
-            Schedule = "Nov 22, 2026 • 10:00 AM",
-            Payment = "₱550 (Paid)",
-            Status = "Completed",
-            Breakdown = "Complete Care:₱550|sep:Total Amount:₱550|Deposit Paid:₱550|Remaining Balance at salon:₱0",
-            ReceiptFile = "",
-            GcashRef = "",
-            RejectionReason = ""
-        }
-    };
+    // Frontend: replace this empty collection with actual user bookings during backend integration.
+    var bookings = Array.Empty<(
+        string Id,
+        string Service,
+        string PetSummary,
+        string Schedule,
+        string Payment,
+        string Status,
+        string Breakdown,
+        string ReceiptFile,
+        string GcashRef,
+        string RejectionReason
+    )>();
 }
 
 <style>
@@ -113,6 +83,21 @@
         padding: 0.3rem 0.6rem !important;
         white-space: nowrap !important;
     }
+
+    /* Keep the empty table aligned with the policy banner, not a separate large card. */
+    .bookings-fit .portal-table-card--empty {
+        width: 980px !important;
+        max-width: 100% !important;
+    }
+
+        .bookings-fit .portal-table-card--empty .portal-table {
+            width: 100% !important;
+        }
+
+    .bookings-fit .portal-table td.bookings-empty-row {
+        text-align: center !important;
+        padding: 1.5rem !important;
+    }
 </style>
 
 <div class="bookings-fit">
@@ -129,97 +114,147 @@
             <strong>Grooming Pawlicies:</strong> Arrive on time (<strong>15-minute grace period</strong>) and bring your pet's <strong>updated vaccination record / pet book</strong>. Free rescheduling is up to <strong>24 hours</strong> before your slot; late cancellations and no-shows forfeit the 50% deposit.
         </div>
 
-        @if (hasData)
-        {
-            <section class="portal-card portal-table-card">
-                <div class="table-responsive">
-                    <table class="table portal-table">
-                        <thead>
-                            <tr><th>Booking ID</th><th>Pet &amp; Service</th><th>Schedule</th><th>Payment</th><th>Status</th><th>Action</th></tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var b in bookings)
-                            {
-                                <tr>
-                                    <td class="portal-table__id">@b.Id</td>
-                                    <td>@b.Service</td>
-                                    <td>@b.Schedule</td>
-                                    <td>@b.Payment</td>
-                                    <td><span class="portal-status portal-status--@(b.Status.Split(' ')[0].ToLower())">@b.Status</span></td>
-                                    <td>
-                                        <div class="portal-actions">
-                                            @if (b.Status == "Confirmed")
-                                            {
-                                                <button type="button"
-                                                        class="btn portal-btn-small"
-                                                        data-booking-details
-                                                        data-id="@b.Id"
-                                                        data-status="@b.Status"
-                                                        data-pet="@b.PetSummary"
-                                                        data-meta="@b.Id · @b.Schedule"
-                                                        data-breakdown="@b.Breakdown"
-                                                        data-filename="@b.ReceiptFile"
-                                                        data-ref="@b.GcashRef"
-                                                        data-reason="@b.RejectionReason">
-                                                    View Details
-                                                </button>
-                                                <button type="button"
-                                                        class="btn portal-btn-small"
-                                                        data-reschedule-booking
-                                                        data-id="@b.Id"
-                                                        data-pet="@b.PetSummary"
-                                                        data-current="@b.Service · Current: @b.Schedule">
-                                                    Reschedule
-                                                </button>
-                                                <button type="button"
-                                                        class="btn portal-btn-small"
-                                                        data-cancel-booking
-                                                        data-id="@b.Id"
-                                                        data-pet="@b.PetSummary.Split(' ')[0]"
-                                                        data-schedule="@b.Schedule">
-                                                    Cancel
-                                                </button>
-                                            }
-                                            else if (b.Status == "Completed")
-                                            {
-                                                <a class="btn portal-btn-small" asp-controller="Portal" asp-action="BookAppointment">Book Again</a>
-                                            }
-                                            else
-                                            {
-                                                <button type="button"
-                                                        class="btn portal-btn-small"
-                                                        data-booking-details
-                                                        data-id="@b.Id"
-                                                        data-status="@b.Status"
-                                                        data-pet="@b.PetSummary"
-                                                        data-meta="@b.Id · @b.Schedule"
-                                                        data-breakdown="@b.Breakdown"
-                                                        data-filename="@b.ReceiptFile"
-                                                        data-ref="@b.GcashRef"
-                                                        data-reason="@b.RejectionReason">
-                                                    View Receipt
-                                                </button>
-                                            }
-                                        </div>
-                                    </td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-        }
-        else
-        {
-            <section class="portal-card portal-blank">
-                <h2 class="portal-empty__title">No bookings yet</h2>
-                <p class="portal-muted">Book your pet's first grooming.</p>
-                <a class="btn portal-btn" asp-controller="Portal" asp-action="BookAppointment">Book Appointment</a>
-            </section>
-        }
+        <section class="portal-card portal-table-card @(bookings.Length == 0 ? "portal-table-card--empty" : "")">
+            <div class="table-responsive">
+                <table class="table portal-table">
+                    <thead>
+                        <tr><th>Booking ID</th><th>Pet &amp; Service</th><th>Schedule</th><th>Payment</th><th>Status</th><th>Action</th></tr>
+                    </thead>
+                    <tbody>
+                        @if (bookings.Length == 0)
+                        {
+                            <tr>
+                                <td colspan="6" class="portal-muted bookings-empty-row">
+                                    No bookings yet.
+                                </td>
+                            </tr>
+                        }
+
+                        @foreach (var b in bookings)
+                        {
+                            <tr>
+                                <td class="portal-table__id">@b.Id</td>
+                                <td>@b.Service</td>
+                                <td>@b.Schedule</td>
+                                <td>@b.Payment</td>
+                                <td><span class="portal-status portal-status--@(b.Status.Split(' ')[0].ToLower())">@b.Status</span></td>
+                                <td>
+                                    <div class="portal-actions">
+                                        @if (b.Status == "Confirmed")
+                                        {
+                                            <button type="button"
+                                                    class="btn portal-btn-small"
+                                                    data-booking-details
+                                                    data-id="@b.Id"
+                                                    data-status="@b.Status"
+                                                    data-pet="@b.PetSummary"
+                                                    data-meta="@b.Id · @b.Schedule"
+                                                    data-breakdown="@b.Breakdown"
+                                                    data-filename="@b.ReceiptFile"
+                                                    data-ref="@b.GcashRef"
+                                                    data-reason="@b.RejectionReason">
+                                                View Details
+                                            </button>
+                                            <button type="button"
+                                                    class="btn portal-btn-small"
+                                                    data-reschedule-booking
+                                                    data-id="@b.Id"
+                                                    data-pet="@b.PetSummary"
+                                                    data-current="@b.Service · Current: @b.Schedule">
+                                                Reschedule
+                                            </button>
+                                            <button type="button"
+                                                    class="btn portal-btn-small"
+                                                    data-cancel-booking
+                                                    data-id="@b.Id"
+                                                    data-pet="@b.PetSummary.Split(' ')[0]"
+                                                    data-schedule="@b.Schedule">
+                                                Cancel
+                                            </button>
+                                        }
+                                        else if (b.Status == "Completed")
+                                        {
+                                            <a class="btn portal-btn-small" asp-controller="Portal" asp-action="BookAppointment">Book Again</a>
+                                        }
+                                        else
+                                        {
+                                            <button type="button"
+                                                    class="btn portal-btn-small"
+                                                    data-booking-details
+                                                    data-id="@b.Id"
+                                                    data-status="@b.Status"
+                                                    data-pet="@b.PetSummary"
+                                                    data-meta="@b.Id · @b.Schedule"
+                                                    data-breakdown="@b.Breakdown"
+                                                    data-filename="@b.ReceiptFile"
+                                                    data-ref="@b.GcashRef"
+                                                    data-reason="@b.RejectionReason">
+                                                View Receipt
+                                            </button>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
         <partial name="~/Views/Modals/_BookingDetailsModal.cshtml" />
         <partial name="~/Views/Modals/_CancelBookingModal.cshtml" />
         <partial name="~/Views/Modals/_RescheduleModal.cshtml" />
+
+        @* Success modal pagkatapos ng Confirm Cancellation (galing sa CancelBooking action). *@
+        <dialog id="cancelSuccessModal" class="ff-modal">
+            <div class="ff-modal__head">
+                <button type="button" class="ff-modal__close" data-close-modal aria-label="Close">&times;</button>
+            </div>
+            <div class="ff-reschedule-success">
+                <div class="ff-success-icon"><i class="fas fa-check"></i></div>
+                <h3 class="ff-modal__title">Booking Cancelled</h3>
+                <p class="ff-modal__sub">Your appointment has been cancelled.</p>
+                <div class="ff-success-details">
+                    <div class="ff-success-row"><span>Booking ID</span><strong data-cx-id></strong></div>
+                    <div class="ff-success-row"><span>Status</span><strong>Cancelled</strong></div>
+                </div>
+                <p class="ff-success-note">Your deposit is subject to FurFresh’s cancellation policy.</p>
+                <button type="button" class="btn portal-btn" data-close-modal>Back to Bookings</button>
+            </div>
+        </dialog>
+
+        @if (TempData["CxId"] is string cxId)
+        {
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const m = document.getElementById('cancelSuccessModal');
+                    if (!m) return;
+                    m.querySelector('[data-cx-id]').textContent = @Json.Serialize(cxId);
+                    m.showModal();
+                });
+            </script>
+        }
+
+        @* Success modal pagkatapos ng Confirm Reschedule (galing sa RescheduleBooking action). *@
+        @if (TempData["RsId"] is string rsId)
+        {
+            var rsBooking = bookings.FirstOrDefault(x => x.Id == rsId);
+            var rsPet = rsBooking.PetSummary?.Split(' ')[0] ?? "";
+
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const m = document.getElementById('rescheduleSuccessModal');
+                    if (!m) return;
+
+                    m.querySelector('[data-success-booking-id]').textContent = @Json.Serialize(rsId);
+                    m.querySelector('[data-success-pet]').textContent = @Json.Serialize(rsPet);
+                    m.querySelector('[data-success-date]').textContent = @Json.Serialize(TempData["RsDate"]?.ToString() ?? "");
+                    m.querySelector('[data-success-time]').textContent = @Json.Serialize(TempData["RsTime"]?.ToString() ?? "");
+
+                    m.querySelector('[data-back-to-bookings]')?.addEventListener('click', () => m.close());
+                    m.showModal();
+                });
+            </script>
+        }
     </div>
 </div>

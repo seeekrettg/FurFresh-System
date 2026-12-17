@@ -7,11 +7,9 @@
     string Get(string key, string fallback) => query.ContainsKey(key) ? query[key].ToString() : fallback;
 
     var step = int.TryParse(Get("step", "1"), out var s) ? Math.Clamp(s, 1, 4) : 1;
-    var pets = new[]
-    {
-        (Name: "Milo", Species: "Dog", Details: "Shih Tzu • Small"),
-        (Name: "Pepper", Species: "Cat", Details: "Persian • Small")
-    };
+    // Frontend: replace this empty collection with the current user's registered pets.
+    var pets = Array.Empty<(string Name, string Species, string Details)>();
+    var hasPets = pets.Length > 0;
     var sizes = new[]
     {
         (Key: "small", Label: "Small (<3 kg)"),
@@ -22,20 +20,24 @@
     };
     var packages = new[]
     {
-        (Name: "Essential Care", Text: "Full bath, blow-dry, coat brushing, nail clipping, and ear cleaning.", Price: new[] { 425, 550, 640, 760, 890 }),
-        (Name: "Complete Care", Text: "Essential Care plus paw pad trim, cologne, and a basic trim.", Price: new[] { 550, 680, 810, 960, 1120 }),
-        (Name: "Deluxe Care", Text: "Complete Care plus a special cut, nail filing, teeth brushing, tear stain wipe, and priority handling.", Price: new[] { 720, 890, 1020, 1190, 1380 })
+        (Name: "Essential Care", Text: "Full bath, blow-dry, coat brushing, nail clipping, and ear cleaning.", Price: new[] { 425, 550, 720, 935, 1105 }),
+        (Name: "Complete Care", Text: "Essential Care plus paw pad trim, cologne, and a basic trim.", Price: new[] { 550, 680, 890, 1150, 1360 }),
+        (Name: "Deluxe Care", Text: "Complete Care plus a special cut, nail filing, teeth brushing, tear stain wipe, and priority handling.", Price: new[] { 720, 890, 1150, 1400, 1615 })
     };
+
+    // Fixed-price add-ons use the same amount for every size.
+    int[] Flat(int price) => new[] { price, price, price, price, price };
+
     var addons = new[]
     {
-        (Name: "Dematting", Price: new[] { 200, 300, 400, 500, 600 }),
-        (Name: "Deshedding", Price: new[] { 150, 200, 300, 380, 460 }),
-        (Name: "Tear Stain Wipe", Price: new[] { 100, 100, 120, 150, 180 }),
-        (Name: "Whitening Shampoo", Price: new[] { 150, 150, 180, 220, 260 }),
-        (Name: "Teeth Brushing", Price: new[] { 150, 150, 180, 200, 220 }),
-        (Name: "Anal Sac", Price: new[] { 200, 200, 220, 250, 280 }),
-        (Name: "Nail Filing", Price: new[] { 150, 150, 180, 200, 220 }),
-        (Name: "Medicated Bath", Price: new[] { 250, 250, 280, 320, 360 })
+        (Name: "Dematting", Price: new[] { 200, 300, 400, 550, 750 }),   // Cats only use the first 3 sizes
+        (Name: "Deshedding", Price: new[] { 150, 200, 300, 450, 650 }),  // Cats only use the first 3 sizes
+        (Name: "Tear Stain Wipe", Price: Flat(100)),
+        (Name: "Whitening Shampoo", Price: Flat(150)),
+        (Name: "Teeth Brushing", Price: Flat(150)),
+        (Name: "Anal Sac", Price: Flat(200)),
+        (Name: "Nail Filing", Price: Flat(150)),
+        (Name: "Medicated Bath", Price: Flat(250))
     };
 
     // Palitan ng totoong pangalan ng groomers.
@@ -51,10 +53,12 @@
     var pet = pets.FirstOrDefault(p => p.Name == selectedPetName);
     var hasPet = pet.Name != null;
 
-    var sizeIndex = Math.Max(0, Array.FindIndex(sizes, x => x.Key == Get("size", "small")));
+    // Cats: Small–Large only (3 sizes). Dogs: Small–XXL (5 sizes).
+    var sizeCount = hasPet && pet.Species == "Cat" ? 3 : sizes.Length;
+    var sizeIndex = Math.Min(sizeCount - 1, Math.Max(0, Array.FindIndex(sizes, x => x.Key == Get("size", "small"))));
     var selectedPackageName = Get("package", "");
     var package = packages.FirstOrDefault(p => p.Name == selectedPackageName);
-    var hasPackage = package.Name != null;
+    var hasPackage = hasPet && package.Name != null;
 
     // Step 1 sends repeated "addon" values; later steps carry them as one "addons" value.
     var chosen = query["addon"]
@@ -62,6 +66,7 @@
         .Concat(Get("addons", "").Split('|', StringSplitOptions.RemoveEmptyEntries))
         .Distinct()
         .ToList();
+    if (!hasPet) { chosen.Clear(); }
     var picked = addons.Where(a => chosen.Contains(a.Name)).ToList();
     var hasService = hasPackage || picked.Count > 0;
 
@@ -95,6 +100,7 @@
     var serviceLine = serviceItems.Count > 0 ? string.Join(" • ", serviceItems) : "None";
     var petLine = hasPet ? $"{pet.Name} ({pet.Species} • {pet.Details})" : "None";
     var reference = Get("reference", "");
+    var bookingId = ViewBag.BookingId as string;
 
     var prevDate = new DateTime(year, month, 1).AddMonths(-1);
     var nextDate = new DateTime(year, month, 1).AddMonths(1);
@@ -164,43 +170,58 @@
 
             <div class="portal-book-grid">
                 <div class="portal-stack">
-                    <button type="button" class="btn portal-btn-outline align-self-start" data-bs-toggle="collapse" data-bs-target="#newPet" aria-expanded="false" aria-controls="newPet">+ Add a new pet</button>
-                    <div class="collapse" id="newPet">
-                        <section class="portal-card portal-panel">
-                            <h2 class="portal-card__title portal-card__title--dark">Add Pet</h2>
-                            <div class="portal-field">
-                                <label class="portal-label" for="petName">Name</label>
-                                <input class="form-control portal-input" id="petName" type="text" placeholder="Enter your pet's name" />
-                            </div>
-                            <div class="portal-field">
-                                <span class="portal-label">Type</span>
-                                <div class="portal-chips">
-                                    <label class="portal-chip"><input type="radio" name="newPetType" value="Dog" checked /><span>Dog</span></label>
-                                    <label class="portal-chip"><input type="radio" name="newPetType" value="Cat" /><span>Cat</span></label>
+                    @if (!hasPets)
+                    {
+                        <a class="btn portal-btn-outline align-self-start"
+                           asp-controller="Portal" asp-action="Pets" asp-route-addPet="true">+ Add a new pet</a>
+                    }
+                    else
+                    {
+                        <button type="button" class="btn portal-btn-outline align-self-start" data-bs-toggle="collapse" data-bs-target="#newPet" aria-expanded="false" aria-controls="newPet">+ Add a new pet</button>
+                        <div class="collapse" id="newPet">
+                            <section class="portal-card portal-panel">
+                                <h2 class="portal-card__title portal-card__title--dark">Add Pet</h2>
+                                <div class="portal-field">
+                                    <label class="portal-label" for="petName">Name</label>
+                                    <input class="form-control portal-input" id="petName" type="text" placeholder="Enter your pet's name" />
                                 </div>
-                            </div>
-                            <div class="portal-field">
-                                <label class="portal-label" for="petBreed">Breed</label>
-                                <input class="form-control portal-input" id="petBreed" type="text" placeholder="Enter pet's breed (e.g., Shih Tzu, Aspin)" />
-                            </div>
-                            <div class="portal-field">
-                                <span class="portal-label">Size</span>
-                                <div class="portal-chips">
-                                    @foreach (var size in new[] { "Small", "Medium", "Large", "XL", "XXL" })
-                                    {
-                                        <label class="portal-chip"><input type="radio" name="newPetSize" value="@size" checked="@(size == "Small")" /><span>@size</span></label>
-                                    }
+                                <div class="portal-field">
+                                    <span class="portal-label">Type</span>
+                                    <div class="portal-chips">
+                                        <label class="portal-chip"><input type="radio" name="newPetType" value="Dog" checked /><span>Dog</span></label>
+                                        <label class="portal-chip"><input type="radio" name="newPetType" value="Cat" /><span>Cat</span></label>
+                                    </div>
                                 </div>
-                            </div>
-                            <button type="button" class="btn portal-btn">+ Add Pet</button>
-                        </section>
-                    </div>
+                                <div class="portal-field">
+                                    <label class="portal-label" for="petBreed">Breed</label>
+                                    <input class="form-control portal-input" id="petBreed" type="text" placeholder="Enter pet's breed (e.g., Shih Tzu, Aspin)" />
+                                </div>
+                                <div class="portal-field">
+                                    <span class="portal-label">Size</span>
+                                    <div class="portal-chips">
+                                        @foreach (var size in new[] { "Small", "Medium", "Large", "XL", "XXL" })
+                                        {
+                                            <label class="portal-chip" data-big="@(size is "XL" or "XXL" ? "true" : "false")"><input type="radio" name="newPetSize" value="@size" checked="@(size == "Small")" /><span>@size</span></label>
+                                        }
+                                    </div>
+                                </div>
+                                <button type="button" class="btn portal-btn">+ Add Pet</button>
+                            </section>
+                        </div>
+                    }
 
                     <h2 class="portal-section-title">My Pet (Select Pet to Book)</h2>
+                    @if (!hasPets)
+                    {
+                        <section class="portal-card portal-panel">
+                            <p class="portal-muted mb-0">No pets added yet.</p>
+                        </section>
+                    }
+
                     @foreach (var p in pets)
                     {
                         <label class="portal-option">
-                            <input type="radio" name="pet" value="@p.Name" checked="@(hasPet && p.Name == pet.Name)" />
+                            <input type="radio" name="pet" value="@p.Name" data-species="@p.Species" checked="@(hasPet && p.Name == pet.Name)" />
                             <span class="portal-option__body">
                                 <span class="portal-pet__name"><strong>@p.Name</strong><span class="portal-species portal-species--@p.Species.ToLower()">@p.Species</span></span>
                                 <small>@p.Details</small>
@@ -209,14 +230,14 @@
                     }
 
                     <label class="portal-section-title" for="note">Special Note (Optional)</label>
-                    <textarea class="form-control portal-input" id="note" rows="2" placeholder="Add any handling or grooming notes."></textarea>
+                    <textarea class="form-control portal-input" id="note" rows="2" disabled="@(!hasPets)" placeholder="Add any handling or grooming notes."></textarea>
 
                     <div class="pawlicy-waiver">
                         <div>
                             <strong>Grooming Pawlicies:</strong> Pets must be at least <strong>3 months old</strong>, <strong>tick- and flea-free</strong>, and have an <strong>updated vaccination record / pet book</strong>. Includes a <strong>15-minute grace period</strong>; free rescheduling is up to <strong>24 hours</strong> before the slot.
                         </div>
                         <label class="pawlicy-waiver__check">
-                            <input type="checkbox" id="pawlicyAgree" required />
+                            <input type="checkbox" id="pawlicyAgree" disabled="@(!hasPets)" required />
                             <span>I confirm my pet meets the Grooming Pawlicies and understand the 50% deposit &amp; 24-hour policy.</span>
                         </label>
                     </div>
@@ -228,14 +249,14 @@
                         <span class="portal-muted">Size (Dogs S–XXL; Cats S–L):</span>
                         @for (var i = 0; i < sizes.Length; i++)
                         {
-                            <label class="portal-size"><input type="radio" id="size-@sizes[i].Key" name="size" value="@sizes[i].Key" checked="@(i == sizeIndex)" /><span>@sizes[i].Label</span></label>
+                            <label class="portal-size" style="@(i >= sizeCount ? "display:none" : null)"><input type="radio" id="size-@sizes[i].Key" name="size" value="@sizes[i].Key" disabled="@(!hasPets)" checked="@(i == sizeIndex)" /><span>@sizes[i].Label</span></label>
                         }
                     </div>
 
                     @foreach (var p in packages)
                     {
                         <label class="portal-option portal-priced" data-prices="@string.Join(",", p.Price)">
-                            <input type="radio" name="package" value="@p.Name" checked="@(hasPackage && p.Name == package.Name)" />
+                            <input type="radio" name="package" value="@p.Name" disabled="@(!hasPets)" checked="@(hasPackage && p.Name == package.Name)" />
                             <span class="portal-option__body"><strong>@p.Name</strong><small>@p.Text</small></span>
                             <span class="portal-price">₱@p.Price[sizeIndex].ToString("N0")</span>
                         </label>
@@ -246,7 +267,7 @@
                         @foreach (var a in addons)
                         {
                             <label class="portal-option portal-priced" data-prices="@string.Join(",", a.Price)">
-                                <input type="checkbox" name="addon" value="@a.Name" checked="@chosen.Contains(a.Name)" />
+                                <input type="checkbox" name="addon" value="@a.Name" disabled="@(!hasPets)" checked="@chosen.Contains(a.Name)" />
                                 <span class="portal-option__body">@a.Name</span>
                                 <span class="portal-price">₱@a.Price[sizeIndex].ToString("N0")</span>
                             </label>
@@ -262,7 +283,7 @@
                 </div>
                 <div class="portal-actions">
                     <a class="btn portal-btn-outline" asp-controller="Portal" asp-action="Dashboard">Back</a>
-                    <button type="submit" id="step1NextBtn" class="btn portal-btn">Next: Date &amp; Time →</button>
+                    <button type="submit" id="step1NextBtn" class="btn portal-btn" disabled="@(!hasPets)">Next: Date &amp; Time →</button>
                 </div>
             </footer>
         </form>
@@ -275,7 +296,27 @@
                     minimumFractionDigits: Number.isInteger(v) ? 0 : 2
                 });
 
+                // Cats: Small–Large only. Dogs: Small–XXL.
+                function applySizeLimit() {
+                    const pet = form.querySelector('input[name="pet"]:checked');
+                    const count = pet && pet.dataset.species === 'Cat' ? 3 : sizes.length;
+                    sizes.forEach((r, i) => r.closest('.portal-size').style.display = i < count ? '' : 'none');
+                    if (sizes.findIndex(r => r.checked) >= count) sizes[count - 1].checked = true;
+                }
+
+                // Add Pet form: hide XL/XXL when the type is Cat.
+                function applyNewPetSizes() {
+                    const isCat = form.querySelector('input[name="newPetType"]:checked')?.value === 'Cat';
+                    form.querySelectorAll('[data-big="true"]').forEach(c => c.style.display = isCat ? 'none' : '');
+                    const picked = form.querySelector('input[name="newPetSize"]:checked');
+                    if (isCat && picked && picked.closest('[data-big="true"]')) {
+                        form.querySelector('input[name="newPetSize"][value="Large"]').checked = true;
+                    }
+                }
+
                 function update() {
+                    applySizeLimit();
+                    applyNewPetSizes();
                     const size = sizes.findIndex(r => r.checked);
                     let total = 0;
 
@@ -465,7 +506,11 @@
                 <span class="portal-status portal-status--pending">Status: Pending Deposit Verification</span>
                 <span class="portal-status portal-status--info">Pending Verification</span>
             </div>
-            <p class="portal-muted">Booking ID: #FF-2026-12048 • Thank you for choosing FURFRESH! Our team is reviewing your 50% deposit payment. You will receive an email and notification once verified.</p>
+            @if (!string.IsNullOrWhiteSpace(bookingId))
+            {
+                <p class="portal-muted">Booking ID: @bookingId</p>
+            }
+            <p class="portal-muted">Thank you for choosing FURFRESH! Our team is reviewing your 50% deposit payment. You will receive an email and notification once verified.</p>
             <div class="portal-details">
                 <strong>Appointment Details</strong>
                 <dl class="portal-lines">
@@ -473,7 +518,7 @@
                     <div><dt>Service</dt><dd>@serviceLine</dd></div>
                     <div><dt>Schedule</dt><dd>@schedule</dd></div>
                     <div><dt>Groomer</dt><dd>@groomer</dd></div>
-                    <div><dt>Reference No.</dt><dd>@(reference == "" ? "201948520391" : reference)</dd></div>
+                    <div><dt>Reference No.</dt><dd>@(string.IsNullOrWhiteSpace(reference) ? "—" : reference)</dd></div>
                     <div><dt>50% Deposit Paid</dt><dd>@FmtPeso(deposit) (Total: @FmtPeso(total) • Balance at salon: @FmtPeso(remainingBalance))</dd></div>
                 </dl>
             </div>

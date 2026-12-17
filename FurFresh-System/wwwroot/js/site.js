@@ -222,7 +222,7 @@ document.addEventListener("click", (e) => {
             proofWrap.style.display = "flex";
             set("[data-bd-proof-file]", d.filename);
             set("[data-bd-proof-ref]", d.ref ? `GCash reference number: ${d.ref}` : "");
-            if (proofImg) proofImg.src = `/images/${d.filename}`;
+            if (proofImg) proofImg.src = `/uploads/receipts/${encodeURIComponent(d.filename)}`;
         } else {
             proofWrap.style.display = "none";
         }

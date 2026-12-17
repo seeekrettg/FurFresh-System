@@ -3386,48 +3386,415 @@ dialog#logoutModal[open] {
    Book Appointment page only
    ========================================================================== */
 
-.book-appointment-page {
-    max-height: 100dvh;
+/* Uniform inner typography (~0.87rem body / ~0.79rem subtext) matching Bookings */
+.book-inner-match,
+.book-inner-match *,
+.book-inner-match *::before,
+.book-inner-match *::after {
+    box-sizing: border-box;
 }
 
-    .book-appointment-page .portal-header {
-        margin-bottom: 8px !important;
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    .book-inner-match::-webkit-scrollbar,
+    .book-inner-match *::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
     }
 
-    .book-appointment-page .portal-title {
-        font-size: 24px !important;
+.book-inner-match {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 100% !important;
+    overflow-y: visible !important;
+    scrollbar-width: none !important;
+}
+
+    .book-inner-match .portal-wizard {
+        display: flex !important;
+        flex-direction: column !important;
+        flex: 1 0 auto !important;
+    }
+
+    .book-inner-match .portal-section-title,
+    .book-inner-match .portal-card__title,
+    .book-inner-match label.portal-section-title,
+    .book-inner-match .portal-step strong {
+        font-size: 0.87rem !important;
+        font-weight: 600 !important;
+        line-height: 1.35 !important;
+        margin-bottom: 0.35rem !important;
+    }
+
+    /* Smaller, cleaner 01 / 02 / 03 stepper matching uniform inner text sizes */
+    .book-inner-match .portal-steps {
+        padding: 0.65rem 0.9rem !important;
+    }
+
+    .book-inner-match .portal-step__dot {
+        width: 1.85rem !important;
+        height: 1.85rem !important;
+        font-size: 0.79rem !important;
+        font-weight: 700 !important;
+    }
+
+    .book-inner-match .portal-step small,
+    .book-inner-match #newPet .portal-label,
+    .book-inner-match #newPet .portal-chip,
+    .book-inner-match #newPet .portal-chip span,
+    .book-inner-match .portal-option__body small,
+    .book-inner-match .pawlicy-waiver,
+    .book-inner-match .pawlicy-waiver strong,
+    .book-inner-match .pawlicy-waiver__check {
+        font-size: 0.79rem !important;
+        line-height: 1.35 !important;
+    }
+
+    /* Smaller, uniform buttons (+ Add a new pet & + Add Pet) */
+    .book-inner-match .portal-btn-outline,
+    .book-inner-match #newPet .portal-btn {
+        font-size: 0.79rem !important;
+        font-weight: 600 !important;
+        line-height: 1.3 !important;
+        padding: 0.32rem 0.68rem !important;
+    }
+
+    /* Keep size selector on a single line with NO scrollbar on desktop */
+    .book-inner-match .portal-sizes {
+        display: flex !important;
+        align-items: center !important;
+        flex-wrap: nowrap !important;
+        gap: 0.2rem 0.32rem !important;
+        overflow-x: visible !important;
+        min-width: 0 !important;
+    }
+
+        .book-inner-match .portal-sizes .portal-section-title,
+        .book-inner-match .portal-sizes .portal-muted,
+        .book-inner-match .portal-size,
+        .book-inner-match .portal-size span {
+            white-space: nowrap !important;
+            margin-bottom: 0 !important;
+        }
+
+            .book-inner-match .portal-sizes .portal-muted,
+            .book-inner-match .portal-size,
+            .book-inner-match .portal-size span {
+                font-size: 0.72rem !important;
+                font-weight: 500 !important;
+                line-height: 1.2 !important;
+            }
+
+    .book-inner-match .portal-size {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 0.14rem !important;
+    }
+
+        .book-inner-match .portal-size input[type="radio"] {
+            margin: 0 !important;
+            transform: scale(0.85);
+        }
+
+@media (max-width: 991.98px) {
+    .book-inner-match .portal-sizes {
+        flex-wrap: wrap !important;
+        gap: 0.3rem 0.55rem !important;
+    }
+}
+
+.book-inner-match .portal-option {
+    padding: 0.52rem 0.75rem !important;
+    font-size: 0.87rem !important;
+    line-height: 1.35 !important;
+}
+
+.book-inner-match .portal-option__body,
+.book-inner-match .portal-option__body strong,
+.book-inner-match .portal-pet__name,
+.book-inner-match .portal-price,
+.book-inner-match #newPet .portal-input,
+.book-inner-match .portal-input,
+.book-inner-match textarea.portal-input,
+.book-inner-match .portal-panel,
+.book-inner-match .portal-summary,
+.book-inner-match .portal-details,
+.book-inner-match .portal-lines dt,
+.book-inner-match .portal-lines dd {
+    font-size: 0.87rem !important;
+    line-height: 1.35 !important;
+}
+
+.book-inner-match .portal-species {
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+}
+
+.book-inner-match .portal-addons {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.42rem !important;
+}
+
+.book-inner-match .pawlicy-waiver {
+    background: #ebf6ef !important;
+    border: 1px solid #c5dfd1 !important;
+    border-radius: 0.65rem !important;
+    padding: 0.62rem 0.78rem !important;
+    font-weight: 400 !important;
+    color: #2c7a4b !important;
+    margin-top: 0.5rem !important;
+}
+
+    .book-inner-match .pawlicy-waiver strong {
+        font-weight: 700 !important;
+    }
+
+.book-inner-match .pawlicy-waiver__check {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 0.45rem !important;
+    margin-top: 0.4rem !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+}
+
+/* Sakto lang na sizing para sa Step 2 (Date, Time Slots, Summary) */
+.book-inner-match .portal-panel {
+    padding: 0.95rem 1.05rem !important;
+}
+
+    .book-inner-match .portal-panel .btn-sm {
+        font-size: 0.72rem !important;
+        padding: 0.18rem 0.48rem !important;
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
+    }
+
+.book-inner-match .portal-calendar {
+    gap: 0.2rem !important;
+    margin-bottom: 0.55rem !important;
+}
+
+    .book-inner-match .portal-calendar a,
+    .book-inner-match .portal-calendar span {
+        font-size: 0.76rem !important;
+        line-height: 1.2 !important;
+        padding: 0.26rem 0 !important;
+    }
+
+.book-inner-match .portal-panel > p {
+    font-size: 0.79rem !important;
+    margin-bottom: 0 !important;
+}
+
+.book-inner-match .portal-group {
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    margin: 0.55rem 0 0.35rem !important;
+}
+
+.book-inner-match .portal-slots {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.32rem !important;
+}
+
+.book-inner-match .portal-slot {
+    font-size: 0.74rem !important;
+    padding: 0.26rem 0.58rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+}
+
+.book-inner-match .portal-summary {
+    margin-top: 0.7rem !important;
+    padding: 0.6rem 0.75rem !important;
+    font-size: 0.78rem !important;
+    line-height: 1.35 !important;
+}
+
+    .book-inner-match .portal-summary strong {
+        font-size: 0.8rem !important;
+        display: block !important;
+        margin-bottom: 0.2rem !important;
+    }
+
+    .book-inner-match .portal-summary p {
+        font-size: 0.76rem !important;
+        margin-bottom: 0.14rem !important;
+    }
+
+        .book-inner-match .portal-summary p:last-child {
+            margin-bottom: 0 !important;
+        }
+
+/* Static bottom bar at the foot of the wave without joining scrollbars */
+.book-inner-match .portal-bar {
+    margin-top: auto !important;
+    padding: 0.45rem 0.85rem !important;
+    font-size: 0.8rem !important;
+}
+
+    .book-inner-match .portal-bar strong {
+        font-size: 0.86rem !important;
+    }
+
+    .book-inner-match .portal-bar small {
+        font-size: 0.74rem !important;
         line-height: 1.2 !important;
     }
 
-    .book-appointment-page .portal-subtitle {
+    .book-inner-match .portal-bar .btn {
+        font-size: 0.76rem !important;
+        padding: 0.28rem 0.62rem !important;
+    }
+
+/* ---------- Layout fixes ---------- */
+
+.portal-page .portal-main,
+.portal-page .portal-content,
+.portal-page .portal-book,
+.portal-page .portal-wizard {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+.book-appointment-page .portal-header {
+    margin-bottom: 8px;
+}
+
+.book-appointment-page .portal-title {
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+.book-appointment-page .portal-subtitle {
+    margin-top: 2px;
+    font-size: 13px;
+}
+
+.book-appointment-page textarea {
+    height: 70px;
+}
+
+/* ---------- Footer: dikit sa pinakababa ---------- */
+
+.portal-page .book-inner-match .portal-bar {
+    position: fixed;
+    left: 300px;
+    right: 0;
+    bottom: 0;
+    margin: 0 !important;
+    border: 0;
+    border-top: 1px solid #d5dbe2;
+    border-radius: 0;
+}
+
+.portal-page .book-inner-match .portal-wizard {
+    padding-bottom: 90px;
+}
+
+@media (max-width: 991.98px) {
+    .portal-page .book-inner-match .portal-bar {
+        left: 0;
+    }
+}
+
+/* ---------- Step 2 and 3: compact ---------- */
+
+.portal-page .book-inner-match .portal-book-grid {
+    gap: 20px;
+}
+
+.portal-page .book-inner-match .portal-panel {
+    gap: 10px;
+}
+
+    /* Year at month buttons: iisang size, kulay lang ang nagbabago */
+    .portal-page .book-inner-match .portal-panel .btn.btn-sm {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        height: 28px;
+        min-height: 28px;
+        margin: 0 !important;
+        padding: 0 10px !important;
+        border: 1px solid var(--auth-primary);
+        font-size: 12px !important;
+        font-weight: 600;
+        line-height: 1 !important;
+    }
+
+.portal-page .book-inner-match .portal-calendar a {
+    width: 32px;
+    height: 32px;
+    padding: 0 !important;
+}
+
+.portal-page .book-inner-match .portal-group {
+    font-size: 14px !important;
+    margin: 4px 0 0 !important;
+}
+
+.portal-page .book-inner-match .portal-slot {
+    min-width: 100px;
+}
+
+.portal-page .book-inner-match .portal-wizard .portal-muted,
+.portal-page .book-inner-match .portal-note {
+    font-size: 13px !important;
+    line-height: 1.4;
+}
+
+.portal-page .book-inner-match .portal-note {
+    padding: 10px 14px;
+}
+
+/* ===== Booking Step 4: compact success card ===== */
+.portal-page .book-inner-match .portal-done {
+    max-width: 560px;
+    gap: 8px;
+}
+
+.portal-page .book-inner-match .portal-done__icon {
+    width: 56px;
+    height: 56px;
+    font-size: 30px;
+}
+
+.portal-page .book-inner-match .portal-done .portal-status {
+    padding: 2px 10px;
+    font-size: 12px;
+}
+
+.portal-page .book-inner-match .portal-done .portal-details {
+    gap: 6px;
+    padding: 12px 16px;
+}
+
+.portal-page .book-inner-match .portal-done .portal-lines {
+    gap: 6px;
+}
+
+    .portal-page .book-inner-match .portal-done .portal-details strong,
+    .portal-page .book-inner-match .portal-done .portal-lines dt,
+    .portal-page .book-inner-match .portal-done .portal-lines dd {
         font-size: 13px !important;
-        margin-top: 2px !important;
     }
 
-    .book-appointment-page .portal-stepper {
-        margin-bottom: 10px !important;
-        padding: 10px 16px !important;
-    }
-
-    .book-appointment-page .package-card,
-    .book-appointment-page .portal-package-card {
-        padding: 10px 14px !important;
-        margin-bottom: 8px !important;
-    }
-
-    .book-appointment-page .addons-grid,
-    .book-appointment-page .portal-addons-grid {
-        max-height: 120px;
-        overflow-y: auto;
-        gap: 8px !important;
-    }
-
-    .book-appointment-page .addon-item,
-    .book-appointment-page .portal-addon-item {
-        padding: 8px 12px !important;
-    }
-
-    .book-appointment-page textarea {
-        min-height: 64px !important;
-        max-height: 76px !important;
-    }
+/* Pantay na size ang dalawang button */
+.portal-page .book-inner-match .portal-done .portal-btn.btn,
+.portal-page .book-inner-match .portal-done .portal-btn-outline.btn {
+    min-width: 160px;
+    min-height: 36px;
+    margin: 0;
+    padding: 6px 16px !important;
+    border: 1px solid var(--auth-primary);
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+}

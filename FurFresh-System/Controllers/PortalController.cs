@@ -33,5 +33,10 @@ namespace FurFresh_System.Controllers
         {
             return View();
         }
+
+        public IActionResult User()
+        {
+            return View();
+        }
     }
 }

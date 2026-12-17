@@ -1436,3 +1436,64 @@ body.auth-page {
         grid-template-columns: minmax(0, 1fr) auto;
     }
 }
+
+/* ===== Dashboard, My Pets, Profile: same size ng Book Appointment ===== */
+.portal-page .portal-content:not(:has(.book-inner-match)) {
+    .portal-title {
+        font-size: 24px;
+        line-height: 1.2;
+    }
+
+    .portal-subtitle {
+        font-size: 13px;
+    }
+
+    .portal-card__title,
+    .portal-section-title,
+    .portal-next__title {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .portal-eyebrow,
+    .portal-next__date,
+    .portal-row,
+    .portal-link,
+    .portal-pet__name,
+    .portal-pet__details,
+    .portal-fields,
+    .portal-fields dd,
+    .portal-muted,
+    .portal-table {
+        font-size: 14px;
+    }
+
+        .portal-status,
+        .portal-species,
+        .portal-table .portal-status {
+            font-size: 12px;
+        }
+
+    .portal-btn.btn,
+    .portal-btn-outline.btn,
+    .portal-btn-small.btn {
+        min-height: 32px;
+        padding: 5px 14px;
+        font-size: 13px;
+    }
+
+    .portal-next,
+    .portal-recent,
+    .portal-pets {
+        min-height: 0;
+    }
+
+    .portal-row {
+        min-height: 42px;
+    }
+
+    .portal-pet {
+        min-height: 0;
+        padding: 8px 12px;
+    }
+}

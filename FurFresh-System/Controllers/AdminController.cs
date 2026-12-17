@@ -26,5 +26,18 @@ namespace FurFresh_System.Controllers
             var users = await _db.Users.ToListAsync();
             return View(users);
         }
+
+        [AllowAnonymous]
+        [HttpGet]
+        public IActionResult Login()
+        {
+            return View(new LoginViewModel());
+        }
+
+        [HttpGet]
+        public IActionResult Dashboard()
+        {
+            return View();
+        }
     }
 }

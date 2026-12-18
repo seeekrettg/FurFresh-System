@@ -1,0 +1,359 @@
+﻿@model IEnumerable<FurFresh_System.ViewModels.AppointmentListViewModel>
+
+@{
+    Layout = "~/Views/Shared/_PortalLayout.cshtml";
+    ViewData["Title"] = "Bookings";
+
+    var bookings = Model.ToList();
+    var hasData = bookings.Any();
+
+    const decimal deposit = 150m;
+}
+
+<header class="portal-header">
+    <div>
+        <h1 class="portal-title">My Bookings</h1>
+        <p class="portal-subtitle">
+            Track your grooming appointments, deposit status, and balance.
+        </p>
+    </div>
+
+    <a class="btn portal-btn"
+       asp-controller="Portal"
+       asp-action="BookAppointment">
+        + Book Appointment
+    </a>
+</header>
+
+@if (TempData["Success"] is string message && message.StartsWith("Appointment submitted successfully!") &&
+     bookings.MaxBy(b => b.AppointmentId) is { BookingStatus: "Pending" } submitted)
+{
+    <partial name="_BookingSubmitted" model="submitted" />
+}
+else
+{
+    <partial name="_PortalSuccessToast" />
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<div class="portal-body">
+
+    @if (hasData)
+    {
+        <section class="portal-card portal-table-card">
+
+            <div class="table-responsive">
+
+
+                <table class="table portal-table">
+
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Pet &amp; Service</th>
+                            <th>Schedule</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var b in bookings)
+                        {
+                            var bookingId =
+                                $"#FF-{b.BookingDate.Year}-{b.AppointmentId:D5}";
+
+                            var service =
+                                $"{b.PetName} • {b.ServiceName}";
+
+                            if (b.AddOnCount > 0)
+                            {
+                                service += $" +{b.AddOnCount}";
+                            }
+
+                            var schedule =
+                                $"{b.BookingDate:MMM d, yyyy} • " +
+                                $"{b.BookingDate.Date.Add(b.BookingTime):h:mm tt}";
+
+                            var total = b.TotalPrice;
+
+                            var balance = total.HasValue
+                                ? Math.Max(0m, total.Value - deposit)
+                                : (decimal?)null;
+
+                            var status = b.BookingStatus == "Pending"
+                                ? "Pending Verification"
+                                : b.BookingStatus;
+
+                            var statusClass =
+                                status.Split(' ')[0].ToLowerInvariant();
+
+                            var payment = total.HasValue
+                                ? $"₱{total.Value:N2}"
+                                : "Price unavailable";
+
+                            if (total.HasValue &&
+                                b.BookingStatus == "Pending")
+                            {
+                                payment += " (Deposit pending)";
+                            }
+                            else if (total.HasValue &&
+                                     (b.BookingStatus == "Confirmed" ||
+                                      b.BookingStatus == "In Progress"))
+                            {
+                                payment += $" (Bal: ₱{balance:N2})";
+                            }
+
+                            var packageAmount = b.PackagePrice.HasValue
+                                ? $"₱{b.PackagePrice.Value:N2}"
+                                : "Unavailable";
+
+                            var totalAmount = total.HasValue
+                                ? $"₱{total.Value:N2}"
+                                : "Unavailable";
+
+                            var balanceAmount = balance.HasValue
+                                ? $"₱{balance.Value:N2}"
+                                : "Unavailable";
+
+                            var breakdown =
+                                $"{b.ServiceName}:{packageAmount}";
+
+                            foreach (var addOn in b.AddOns)
+                            {
+                                breakdown +=
+                                    $"|Add-on · {addOn.AddOnName}:₱{addOn.BookedPrice:N2}";
+                            }
+
+                            breakdown +=
+                                $"|sep:Total Amount:{totalAmount}";
+
+                            breakdown +=
+                                $"|Required Deposit:₱{deposit:N2}";
+
+                            if (b.BookingStatus == "Pending")
+                            {
+                                breakdown +=
+                                    "|Deposit Status:Pending Verification";
+
+                                breakdown +=
+                                    $"|Balance after verification:{balanceAmount}";
+                            }
+                            else if (b.BookingStatus == "Confirmed" ||
+                                     b.BookingStatus == "In Progress")
+                            {
+                                breakdown +=
+                                    $"|Remaining Balance at salon:{balanceAmount}";
+                            }
+
+                            <tr>
+
+                                <!-- Booking ID -->
+                                <td class="portal-table__id">
+                                    @bookingId
+                                </td>
+
+                                <!-- Pet and Service -->
+                                <td>
+                                    @service
+                                </td>
+
+                                <!-- Schedule -->
+                                <td>
+                                    @schedule
+                                </td>
+
+                                <!-- Payment -->
+                                <td>
+                                    @payment
+                                </td>
+
+                                <!-- Status -->
+                                <td>
+                                    <span class="portal-status portal-status--@statusClass">
+                                        @status
+                                    </span>
+                                </td>
+
+                                <!-- Actions -->
+                                <td>
+                                    <div class="portal-actions">
+
+                                        <button type="button"
+                                                class="btn portal-btn-small"
+                                                data-booking-details
+                                                data-id="@b.AppointmentId"
+                                                data-status="@status"
+                                                data-pet="@b.PetName"
+                                                data-meta="@bookingId · @schedule"
+                                                data-breakdown="@breakdown"
+                                                data-ref="@b.ReferenceNumber"
+                                                data-proof-url="@b.PaymentProofUrl">
+                                            View Receipt
+                                        </button>
+
+                                        @if (b.BookingStatus == "Pending" ||
+                                             b.BookingStatus == "Confirmed")
+                                        {
+                                            <button type="button"
+                                                    class="btn portal-btn-small"
+                                                    data-reschedule-booking
+                                                    data-id="@b.AppointmentId"
+                                                    data-pet="@b.PetName"
+                                                    data-current="@schedule">
+                                                Reschedule
+                                            </button>
+
+                                            <button type="button"
+                                                    class="btn portal-btn-small"
+                                                    data-cancel-booking
+                                                    data-id="@b.AppointmentId"
+                                                    data-code="@bookingId"
+                                                    data-pet="@b.PetName"
+                                                    data-schedule="@schedule">
+                                                Cancel
+                                            </button>
+                                        }
+
+                                        @if (b.BookingStatus == "Completed" ||
+                                             b.BookingStatus == "Cancelled")
+                                        {
+                                            <a class="btn portal-btn-small"
+                                               asp-controller="Portal"
+                                               asp-action="BookAppointment">
+                                                Book Again
+                                            </a>
+                                        }
+
+                                    </div>
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+    }
+    else
+    {
+        <section class="portal-card portal-blank">
+
+            <h2 class="portal-empty__title">
+                No bookings yet
+            </h2>
+
+            <p class="portal-muted">
+                Book your pet's first grooming.
+            </p>
+
+            <a class="btn portal-btn"
+               asp-controller="Portal"
+               asp-action="BookAppointment">
+                Book Appointment
+            </a>
+
+        </section>
+    }
+
+    <partial name="~/Views/Modals/_BookingDetailsModal.cshtml" />
+
+    <partial name="~/Views/Modals/_CancelBookingModal.cshtml" />
+
+    <partial name="~/Views/Modals/_RescheduleModal.cshtml" />
+
+        @* Success modal pagkatapos ng Confirm Cancellation (galing sa CancelBooking action). *@
+        <dialog id="cancelSuccessModal" class="ff-modal">
+            <div class="ff-modal__head">
+                <button type="button" class="ff-modal__close" data-close-modal aria-label="Close">&times;</button>
+            </div>
+            <div class="ff-reschedule-success">
+                <div class="ff-success-icon"><i class="fas fa-check"></i></div>
+                <h3 class="ff-modal__title">Booking Cancelled</h3>
+                <p class="ff-modal__sub">Your appointment has been cancelled.</p>
+                <div class="ff-success-details">
+                    <div class="ff-success-row"><span>Booking ID</span><strong data-cx-id></strong></div>
+                    <div class="ff-success-row"><span>Status</span><strong>Cancelled</strong></div>
+                </div>
+                <p class="ff-success-note">Your deposit is subject to FurFresh’s cancellation policy.</p>
+                <button type="button" class="btn portal-btn" data-close-modal>Back to Bookings</button>
+            </div>
+        </dialog>
+
+      @if (TempData["CxId"] is string cxId)
+{
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const m = document.getElementById('cancelSuccessModal');
+
+            if (!(m instanceof HTMLDialogElement)) return;
+
+            const bookingId = m.querySelector('[data-cx-id]');
+
+            if (bookingId) {
+                bookingId.textContent = String(@Json.Serialize(cxId));
+            }
+
+            m.showModal();
+        });
+    </script>
+}
+        @* Success modal pagkatapos ng Confirm Reschedule (galing sa RescheduleBooking action). *@
+        @if (TempData["RsId"] is string rsId)
+{
+    var rsBooking = bookings.FirstOrDefault(x =>
+        x.BookingCode == rsId ||
+        x.AppointmentId.ToString() == rsId);
+
+    var rsPet = rsBooking?.PetName ?? "";
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const m = document.getElementById('rescheduleSuccessModal');
+
+            if (!(m instanceof HTMLDialogElement)) return;
+
+            const bookingId = m.querySelector('[data-success-booking-id]');
+            const pet = m.querySelector('[data-success-pet]');
+            const date = m.querySelector('[data-success-date]');
+            const time = m.querySelector('[data-success-time]');
+
+            if (bookingId) {
+                bookingId.textContent = String(@Json.Serialize(rsId));
+            }
+
+            if (pet) {
+                pet.textContent = String(@Json.Serialize(rsPet));
+            }
+
+            if (date) {
+                    date.textContent = '@(TempData["RsDate"]?.ToString() ?? "")';
+                }
+
+            if (time) {
+                    time.textContent = '@(TempData["RsTime"]?.ToString() ?? "")';
+                }
+
+            m.querySelector('[data-back-to-bookings]')
+                ?.addEventListener('click', () => m.close());
+
+            m.showModal();
+        });
+    </script>
+}
+    </div>
+

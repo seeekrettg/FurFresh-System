@@ -1,0 +1,120 @@
+﻿@model IEnumerable<FurFresh_System.Models.GroomingHistory>
+
+@{
+    Layout = "~/Views/Shared/_PortalLayout.cshtml";
+    ViewData["Title"] = "Grooming History";
+
+    var history = Model.ToList();
+    var petName = ViewData["PetName"];
+}
+
+<header class="portal-header">
+    <div>
+        <h1 class="portal-title">Grooming History</h1>
+
+        <p class="portal-subtitle">
+            View your pet's previous grooming sessions.
+        </p>
+    </div>
+
+    <a asp-controller="Portal"
+       asp-action="Pets"
+       class="btn portal-btn-outline">
+        &larr; Back to My Pets
+    </a>
+</header>
+
+<div class="portal-body">
+
+    <!-- PET INFORMATION -->
+    <div class="portal-section-head">
+        <h2 class="portal-section-title">
+            @petName's Grooming Records
+        </h2>
+
+        <span class="portal-status">
+            @history.Count
+            @(history.Count == 1 ? "session" : "sessions")
+        </span>
+    </div>
+
+    @if (history.Any())
+    {
+        <div class="portal-two">
+
+            @foreach (var item in history)
+            {
+                <section class="portal-card portal-panel">
+
+                    <div class="portal-card__head portal-divider">
+
+                        <h3 class="portal-card__title portal-card__title--dark">
+                            @(item.Service?.ServiceName ?? "Grooming Service")
+                        </h3>
+
+                        <span class="portal-status"
+                              style="background: #e9f6ef; color: #266e52;">
+                            @item.Status
+                        </span>
+
+                    </div>
+
+                    <dl class="portal-fields">
+
+                        <div>
+                            <dt>Session Date</dt>
+                            <dd>
+                                @item.SessionDate.ToString("MMMM dd, yyyy")
+                            </dd>
+                        </div>
+
+                        <div>
+                            <dt>Groomer's Notes</dt>
+                            <dd>
+                                @(string.IsNullOrWhiteSpace(item.StaffNotes)
+                                    ? "No additional notes."
+                                    : item.StaffNotes)
+                            </dd>
+                        </div>
+
+                    </dl>
+
+                </section>
+            }
+
+        </div>
+    }
+    else
+    {
+        <section class="portal-card portal-blank"
+                 style="min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 12px;">
+
+            <div style="font-size: 42px;">
+                &#128062;
+            </div>
+
+            <h2 class="portal-empty__title">
+                No grooming history yet
+            </h2>
+
+            <p class="portal-muted">
+                Completed grooming sessions for @petName
+                will appear here.
+            </p>
+
+            <a asp-controller="Portal"
+               asp-action="BookAppointment"
+               class="btn portal-btn">
+                Book an Appointment
+            </a>
+
+        </section>
+    }
+
+</div>

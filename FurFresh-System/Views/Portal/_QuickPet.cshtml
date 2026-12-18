@@ -1,0 +1,130 @@
+<div>
+    <button type="button" class="btn portal-btn-outline" data-bs-toggle="collapse"
+            data-bs-target="#quickPet" aria-controls="quickPet" aria-expanded="false">+ Add a new pet</button>
+    <div class="collapse" id="quickPet">
+        <div class="bg-white rounded-4 shadow-sm p-3 mt-2 d-grid gap-2">
+            <label class="portal-label" for="quickName">Pet name</label>
+            <input form="quickPetForm" id="quickName" class="form-control portal-input" name="PetName" placeholder="e.g., Milo" required maxlength="100" pattern=".*\S.*" />
+            <div class="row g-2">
+                <div class="col-6">
+                    <label class="portal-label" for="quickType">Type</label>
+                    <select form="quickPetForm" id="quickType" class="form-select" name="PetType" required>
+                        <option>Dog</option><option>Cat</option>
+                    </select>
+                </div>
+                <div class="col-6">
+                    <label class="portal-label" for="quickSize">Size</label>
+                    <select form="quickPetForm" id="quickSize" class="form-select" name="PetSize" required>
+                        <option>Small</option><option>Medium</option><option>Large</option><option>XL</option><option>XXL</option>
+                    </select>
+                </div>
+            </div>
+            <label class="portal-label" for="quickBreed">Breed</label>
+            <input form="quickPetForm" id="quickBreed" class="form-control portal-input" name="PetBreed" placeholder="e.g., Shih Tzu, Persian, or mixed breed" maxlength="100" required pattern=".*\S.*" />
+            <label class="portal-label" for="quickNotes">Grooming notes (optional)</label>
+            <textarea form="quickPetForm" id="quickNotes" class="form-control portal-input" name="GroomingNotes" rows="2" maxlength="500"
+                      placeholder="e.g., Sensitive skin. Gets nervous around loud dryers."></textarea>
+            <div class="text-danger small" role="alert" id="quickError"></div>
+            <div class="quick-pet-actions d-grid gap-2">
+                <button form="quickPetForm" type="submit" class="btn portal-btn" id="quickSave">Save pet</button>
+                <button type="button" class="btn portal-btn-outline" data-bs-toggle="collapse" data-bs-target="#quickPet">Cancel</button>
+            </div>
+        </div>
+    </div>
+    <div id="quickStatus" class="text-success small" role="status"></div>
+</div>
+<style>
+    #quickPet .quick-pet-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #quickPet .quick-pet-actions > .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        min-height: 40px;
+        padding: .5rem !important;
+        border-radius: 999px;
+        font-weight: 600;
+        line-height: 1.5 !important;
+    }
+</style>
+<template id="quickPetOption">
+    <label class="portal-option">
+        <input type="radio" name="pet" />
+        <span class="portal-option__body">
+            <span class="portal-pet__name"><strong></strong><span class="portal-species"></span></span>
+            <small></small>
+        </span>
+    </label>
+</template>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('quickPetForm');
+        const panel = document.getElementById('quickPet');
+        const list = document.getElementById('bookingPets');
+        const save = document.getElementById('quickSave');
+        const error = document.getElementById('quickError');
+        const status = document.getElementById('quickStatus');
+        const { PetSize: size, PetType: type } = form.elements;
+        const updateSizes = () => {
+            for (const option of size.options) {
+                option.disabled = type.value === 'Cat' && ['XL', 'XXL'].includes(option.value);
+                if (option.disabled && option.selected) size.value = 'Small';
+            }
+        };
+        type.addEventListener('change', updateSizes);
+        updateSizes();
+        panel.addEventListener('shown.bs.collapse', () => {
+            status.textContent = '';
+            form.elements.PetName.focus();
+        });
+        form.addEventListener('submit', async event => {
+            event.preventDefault();
+            if (save.disabled) return;
+            const data = new FormData(form);
+            const known = new Set(Array.from(list.querySelectorAll('input'), input => input.value));
+            save.disabled = true;
+            save.textContent = 'Saving…';
+            error.textContent = '';
+            try {
+                const response = await fetch(form.action, { method: 'POST', body: data });
+                if (!response.ok) throw new Error();
+                // Pet/Create returns the rendered My Pets page after validation.
+                const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+                const validation = page.querySelector('.portal-body .alert-danger');
+                if (validation) {
+                    error.textContent = validation.textContent.trim();
+                    return;
+                }
+                const added = Array.from(page.querySelectorAll('[data-pet-id]'))
+                    .map(card => card.dataset)
+                    .find(p => !known.has(p.petId) && p.name === data.get('PetName').trim()
+                        && p.type === data.get('PetType') && p.breed === data.get('PetBreed').trim()
+                        && p.size === data.get('PetSize'));
+                if (!added) throw new Error();
+                const row = document.getElementById('quickPetOption').content.firstElementChild.cloneNode(true);
+                const radio = row.querySelector('input');
+                radio.value = added.petId;
+                radio.dataset.size = added.size;
+                row.querySelector('strong').textContent = added.name;
+                const badge = row.querySelector('.portal-species');
+                badge.textContent = added.type;
+                badge.classList.add('portal-species--' + added.type.toLowerCase());
+                row.querySelector('small').textContent = added.breed + ' • ' + added.size;
+                list.prepend(row);
+                document.getElementById('noBookingPets')?.remove();
+                radio.checked = true;
+                radio.dispatchEvent(new Event('change', { bubbles: true }));
+                form.reset();
+                updateSizes();
+                bootstrap.Collapse.getOrCreateInstance(panel, { toggle: false }).hide();
+                status.textContent = '✓ ' + added.name + ' added and selected.';
+                radio.focus({ preventScroll: true });
+            } catch {
+                error.textContent = 'Could not confirm the save. Check My Pets before trying again.';
+            } finally {
+                save.disabled = false;
+                save.textContent = 'Save pet';
+            }
+        });
+    });
+</script>

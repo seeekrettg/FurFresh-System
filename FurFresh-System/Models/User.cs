@@ -22,12 +22,13 @@ namespace FurFresh_System.Models
 
         [Required] 
         public string UserRole { get; set; } = Roles.PetOwner;
+
+        public bool IsActive { get; set; } = true;
     }
 
     public static class Roles
     {
         public const string PetOwner = "PetOwner";
-        public const string Veterinarian = "Veterinarian";
         public const string Admin = "Admin";
     }
 }

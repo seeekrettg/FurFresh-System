@@ -1,8 +1,526 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    Layout = null;
+    ViewData["Title"] = "FurFresh — Pet Grooming";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
+</head>
+<body class="ff-landing">
+
+    <!-- HERO BAND + BUBBLES -->
+    <div class="ff-hero-band" id="home">
+        <span class="ff-bubble ff-bubble--b1" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--b2" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--b3" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--b4" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--b5" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--b6" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--b7" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--b8" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--b9" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--b10" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--b11" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--b12" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--b13" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--b14" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--b15" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--b16" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--b17" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--b18" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--b19" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--b20" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--b21" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--b22" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--b23" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--b24" aria-hidden="true"></span>
+
+        <header class="ff-nav">
+            <div class="ff-container ff-nav__inner">
+                <a asp-controller="Home" asp-action="Index" class="ff-brand">FURFRESH</a>
+                <nav class="ff-nav__links" aria-label="Primary navigation">
+                    <a href="#home">Home</a>
+                    <a href="#services">Services</a>
+                    <a href="#about">About &amp; Contact</a>
+
+                    <a asp-controller="Admin" asp-action="Login"
+                       class="ff-pill-btn ff-pill-btn--sm ff-pill-btn--outline">
+                        Admin Login
+                    </a>
+
+                    <a asp-controller="Account" asp-action="Login"
+                       class="ff-pill-btn ff-pill-btn--sm">
+                        Log in
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <section class="ff-hero">
+            <div class="ff-container ff-hero__grid">
+                <div class="ff-hero__copy">
+                    <h1>Pamper Your<br />Furry Friends</h1>
+                    <p>Gentle bubble baths and stress-free grooming tailored for your dog or cat.</p>
+                    <a asp-controller="Account" asp-action="Login" class="ff-pill-btn">Book Now</a>
+                </div>
+
+                <div class="ff-hero__art">
+                    <img src="~/images/hero-cats.png"
+                         alt="Three cute cats relaxing in soap bubbles for FurFresh"
+                         class="ff-hero__cats"
+                         asp-append-version="true" />
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SERVICES & PACKAGES + BUBBLES -->
+    <section class="ff-services" id="services">
+        <span class="ff-bubble ff-bubble--srv-1" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--srv-2" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--srv-3" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--srv-4" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--srv-5" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--srv-6" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--srv-7" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--srv-8" aria-hidden="true"></span>
+
+        <div class="ff-container">
+            <div class="ff-section-head">
+                <h2>Grooming Packages</h2>
+                <p>Select pet type and size to see exact package rates and inclusions.</p>
+            </div>
+
+            <div class="ff-pricing-controls" role="region" aria-label="Pet type and size selector">
+                <div class="ff-pet-tabs" role="tablist" aria-label="Pet Type">
+                    <button type="button" class="ff-pet-tab is-active" data-pet="dog" role="tab" aria-selected="true">
+                        Dog Grooming
+                    </button>
+                    <button type="button" class="ff-pet-tab" data-pet="cat" role="tab" aria-selected="false">
+                        Cat Grooming
+                    </button>
+                </div>
+
+                <div id="ff-size-pills" class="ff-size-pills" aria-label="Pet Size"></div>
+            </div>
+
+            <div class="ff-packages">
+                <article class="ff-package">
+                    <h3>Essential Care</h3>
+                    <div class="ff-package__price-row">
+                        <span id="pkg-essential-orig" class="ff-package__orig">₱500</span>
+                        <p id="pkg-essential-price" class="ff-package__price">₱425</p>
+                    </div>
+                    <p class="ff-package__desc">Gentle bath, blow-dry, and basic hygiene care for everyday freshness.</p>
+                    <ul class="ff-checklist">
+                        <li>Full Bathing</li>
+                        <li>Blow Dry</li>
+                        <li>Coat Brushing</li>
+                        <li>Nail Clipping</li>
+                        <li>Ear Cleaning</li>
+                    </ul>
+                </article>
+
+                <article class="ff-package">
+                    <h3>Complete Care</h3>
+                    <div class="ff-package__price-row">
+                        <span id="pkg-complete-orig" class="ff-package__orig">₱650</span>
+                        <p id="pkg-complete-price" class="ff-package__price">₱550</p>
+                    </div>
+                    <p class="ff-package__desc">Everything in Essential Care plus paw pad trim, cologne, and basic trim.</p>
+                    <ul class="ff-checklist">
+                        <li>Essential Care</li>
+                        <li>Paw Pad Trim</li>
+                        <li>Cologne</li>
+                        <li>Basic Trim</li>
+                    </ul>
+                </article>
+
+                <article class="ff-package">
+                    <h3>Deluxe Care</h3>
+                    <div class="ff-package__price-row">
+                        <span id="pkg-deluxe-orig" class="ff-package__orig">₱850</span>
+                        <p id="pkg-deluxe-price" class="ff-package__price">₱720</p>
+                    </div>
+                    <p class="ff-package__desc">Full pampering with styling, nail filing, teeth brushing, and tear stain wipe.</p>
+                    <ul class="ff-checklist">
+                        <li>Complete Care</li>
+                        <li>Special Cut</li>
+                        <li>Nail Filing</li>
+                        <li>Teeth Brushing</li>
+                        <li>Tear Stain Wipe</li>
+                        <li>Priority Handling</li>
+                    </ul>
+                </article>
+            </div>
+
+            <div class="ff-addons">
+                <div class="ff-section-head">
+                    <h2>Other Services &amp; Add-Ons</h2>
+                    <p>Size-based coat treatments and flat-rate extras.</p>
+                </div>
+
+                <table class="ff-size-table">
+                    <thead>
+                        <tr>
+                            <th>Size-Based Coat Care</th>
+                            <th>Small (&lt;6kg)</th>
+                            <th>Medium (6–12kg)</th>
+                            <th>Large (12–20kg)</th>
+                            <th>X-Large (20+kg)</th>
+                            <th>XX-Large (30+kg)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Dematting</td>
+                            <td>₱200</td>
+                            <td>₱300</td>
+                            <td>₱400</td>
+                            <td>₱550</td>
+                            <td>₱750</td>
+                        </tr>
+                        <tr>
+                            <td>Deshedding</td>
+                            <td>₱150</td>
+                            <td>₱200</td>
+                            <td>₱300</td>
+                            <td>₱450</td>
+                            <td>₱650</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="ff-flat-grid">
+                    <ul class="ff-flat-list">
+                        <li>
+                            <span>Teeth Brushing</span>
+                            <span class="ff-flat-list__dots"></span>
+                            <span class="ff-flat-list__price">₱150</span>
+                        </li>
+                        <li>
+                            <span>Nail Filing</span>
+                            <span class="ff-flat-list__dots"></span>
+                            <span class="ff-flat-list__price">₱150</span>
+                        </li>
+                        <li>
+                            <span>Medicated Bath</span>
+                            <span class="ff-flat-list__dots"></span>
+                            <span class="ff-flat-list__price">₱250</span>
+                        </li>
+                        <li>
+                            <span>Anal Sac</span>
+                            <span class="ff-flat-list__dots"></span>
+                            <span class="ff-flat-list__price">₱200</span>
+                        </li>
+                    </ul>
+
+                    <ul class="ff-flat-list">
+                        <li>
+                            <span>Whitening Shampoo</span>
+                            <span class="ff-flat-list__dots"></span>
+                            <span class="ff-flat-list__price">₱150</span>
+                        </li>
+                        <li>
+                            <span>Tear Stain Wipe</span>
+                            <span class="ff-flat-list__dots"></span>
+                            <span class="ff-flat-list__price">₱100</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="ff-how" id="how-it-works">
+        <div class="ff-container ff-how__grid">
+            <div class="ff-how__intro">
+                <h2>How It Works</h2>
+                <p>Book in minutes and drop off with peace of mind.</p>
+            </div>
+
+            <div class="ff-how__steps">
+                <div class="ff-step">
+                    <span class="ff-step__num">1</span>
+                    <span class="ff-step__pill">Pick Pet &amp; Date</span>
+                    <p>Choose dog or cat, preferred schedule, and grooming package.</p>
+                </div>
+
+                <span class="ff-step__arrow" aria-hidden="true">→</span>
+
+                <div class="ff-step">
+                    <span class="ff-step__num">2</span>
+                    <span class="ff-step__pill">Confirm Slot</span>
+                    <p>Lock in your appointment time and pet notes ahead of time.</p>
+                </div>
+
+                <span class="ff-step__arrow" aria-hidden="true">→</span>
+
+                <div class="ff-step">
+                    <span class="ff-step__num">3</span>
+                    <span class="ff-step__pill">Pamper &amp; Pick Up</span>
+                    <p>Your pet enjoys calm, gentle care before heading home fresh.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GROOMING PAWLICIES + BUBBLES -->
+    <section class="ff-pawlicies" id="pawlicies">
+        <span class="ff-bubble ff-bubble--paw-1" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--paw-2" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--paw-3" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--paw-4" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--paw-5" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--paw-6" aria-hidden="true"></span>
+
+        <div class="ff-container">
+            <div class="ff-section-head">
+                <h2>Grooming Pawlicies</h2>
+                <p>Quick reminders before your pet’s session so every visit stays safe and calm.</p>
+            </div>
+
+            <div class="ff-pawlicies__grid">
+                <article class="ff-policy-card">
+                    <span class="ff-policy-card__pill ff-policy-card__pill--blue">General Rules</span>
+                    <ul class="ff-policy-list">
+                        <li>Pets must be healthy, free of ticks &amp; fleas, and not pregnant or in heat.</li>
+                        <li>Pets must have complete and updated vaccinations. Please bring your pet book or vaccination records.</li>
+                        <li>Owners must complete the pet and owner information form and sign the service waiver before any service.</li>
+                        <li>We reserve the right to refuse or stop service if a pet poses a safety risk to staff, other pets, or customers.</li>
+                        <li>For hygienic reasons, we recommend using your pet’s own toothbrush.</li>
+                        <li>Appointment cancellations or rescheduling must be made at least 24 hours in advance.</li>
+                    </ul>
+                </article>
+
+                <article class="ff-policy-card ff-policy-card--mint">
+                    <span class="ff-policy-card__pill ff-policy-card__pill--mint">Grooming Pawlicies</span>
+                    <ul class="ff-policy-list">
+                        <li>Pets must be at least 3 months old to avail grooming services.</li>
+                        <li>Pets must be picked up on time. Hourly fees apply 2 hours after completion.</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT US + BUBBLES -->
+    <section class="ff-about" id="about">
+        <span class="ff-bubble ff-bubble--about-1" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--about-2" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--about-3" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--about-4" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--about-5" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--about-6" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--about-7" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--about-8" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--about-9" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--about-10" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--about-11" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--about-12" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--about-13" aria-hidden="true"></span>
+        <span class="ff-bubble ff-bubble--about-14" aria-hidden="true"></span>
+
+        <div class="ff-container ff-about__grid">
+            <div class="ff-about__copy">
+                <span class="ff-eyebrow">ABOUT FURFRESH</span>
+                <h2>Grooming made simple for you and your pet</h2>
+                <p>No noisy cages or rushed appointments—just clean, gentle care in a calm space.</p>
+            </div>
+
+            <div class="ff-about__pills">
+                <div class="ff-highlight-pill ff-highlight-pill--mint">
+                    <strong>One-on-One Care</strong>
+                    <span class="ff-highlight-pill__dot">•</span>
+                    <span>Full attention per pet</span>
+                </div>
+
+                <div class="ff-highlight-pill ff-highlight-pill--blue">
+                    <strong>Clean &amp; Safe</strong>
+                    <span class="ff-highlight-pill__dot">•</span>
+                    <span>Sanitized tools every session</span>
+                </div>
+
+                <div class="ff-highlight-pill ff-highlight-pill--mint">
+                    <strong>Dogs &amp; Cats</strong>
+                    <span class="ff-highlight-pill__dot">•</span>
+                    <span>All breeds and coat types</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ff-contact" id="contact" aria-labelledby="ff-contact-title">
+        <div class="ff-container">
+            <div class="ff-section-head ff-contact__head">
+                <h2 id="ff-contact-title">Contact Us</h2>
+                <p>Have questions about our grooming services? We'd love to hear from you.</p>
+            </div>
+
+            <dl class="ff-contact__grid">
+                <div class="ff-contact__card">
+                    <dt>Visit Us</dt>
+                    <dd>Address to be confirmed</dd>
+                </div>
+
+                <div class="ff-contact__card">
+                    <dt>Call Us</dt>
+                    <dd>Phone number to be announced</dd>
+                </div>
+
+                <div class="ff-contact__card">
+                    <dt>Email Us</dt>
+                    <dd><a class="ff-contact__email" href="mailto:furfresh@gmail.com">furfresh@gmail.com</a></dd>
+                </div>
+
+                <div class="ff-contact__card">
+                    <dt>Operating Hours</dt>
+                    <dd>9:00 AM – 6:00 PM</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="ff-footer">
+        <div class="ff-container ff-footer__inner">
+            <a asp-controller="Home" asp-action="Index" class="ff-footer__brand">
+                <img src="~/images/hero-cats.png" alt="FurFresh logo" asp-append-version="true" />
+                <span>FURFRESH</span>
+            </a>
+            <p class="ff-footer__copy">&copy; @DateTime.Now.Year FurFresh. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const pricingData = {
+                dog: {
+                    sizes: [
+                        {
+                            key: "small",
+                            label: "Small (<6kg)",
+                            essential: { orig: "₱500", promo: "₱425" },
+                            complete: { orig: "₱650", promo: "₱550" },
+                            deluxe: { orig: "₱850", promo: "₱720" }
+                        },
+                        {
+                            key: "medium",
+                            label: "Medium (6–12kg)",
+                            essential: { orig: "₱650", promo: "₱550" },
+                            complete: { orig: "₱800", promo: "₱680" },
+                            deluxe: { orig: "₱1,050", promo: "₱890" }
+                        },
+                        {
+                            key: "large",
+                            label: "Large (12–20kg)",
+                            essential: { orig: "₱850", promo: "₱720" },
+                            complete: { orig: "₱1,050", promo: "₱890" },
+                            deluxe: { orig: "₱1,350", promo: "₱1,150" }
+                        },
+                        {
+                            key: "xlarge",
+                            label: "X-Large (20+kg)",
+                            essential: { orig: "₱1,100", promo: "₱935" },
+                            complete: { orig: "₱1,350", promo: "₱1,150" },
+                            deluxe: { orig: "₱1,650", promo: "₱1,400" }
+                        },
+                        {
+                            key: "xxlarge",
+                            label: "XX-Large (30+kg)",
+                            essential: { orig: "₱1,300", promo: "₱1,105" },
+                            complete: { orig: "₱1,600", promo: "₱1,360" },
+                            deluxe: { orig: "₱1,900", promo: "₱1,615" }
+                        }
+                    ]
+                },
+                cat: {
+                    sizes: [
+                        {
+                            key: "small",
+                            label: "Small (<3kg)",
+                            essential: { orig: "₱500", promo: "₱425" },
+                            complete: { orig: "₱650", promo: "₱550" },
+                            deluxe: { orig: "₱850", promo: "₱720" }
+                        },
+                        {
+                            key: "medium",
+                            label: "Medium (3–6kg)",
+                            essential: { orig: "₱650", promo: "₱550" },
+                            complete: { orig: "₱800", promo: "₱680" },
+                            deluxe: { orig: "₱1,050", promo: "₱890" }
+                        },
+                        {
+                            key: "large",
+                            label: "Large (6kg+)",
+                            essential: { orig: "₱750", promo: "₱640" },
+                            complete: { orig: "₱950", promo: "₱810" },
+                            deluxe: { orig: "₱1,200", promo: "₱1,020" }
+                        }
+                    ]
+                }
+            };
+
+            let activePet = "dog";
+            let activeSizeKey = "small";
+
+            const petTabs = document.querySelectorAll(".ff-pet-tab");
+            const sizePillsContainer = document.getElementById("ff-size-pills");
+
+            function renderPrices() {
+                const petSizes = pricingData[activePet].sizes;
+                let currentSize = petSizes.find(s => s.key === activeSizeKey);
+                if (!currentSize) {
+                    currentSize = petSizes[0];
+                    activeSizeKey = currentSize.key;
+                }
+
+                sizePillsContainer.innerHTML = "";
+                petSizes.forEach(size => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "ff-size-pill" + (size.key === activeSizeKey ? " is-active" : "");
+                    btn.textContent = size.label;
+                    btn.addEventListener("click", () => {
+                        activeSizeKey = size.key;
+                        renderPrices();
+                    });
+                    sizePillsContainer.appendChild(btn);
+                });
+
+                document.getElementById("pkg-essential-orig").textContent = currentSize.essential.orig;
+                document.getElementById("pkg-essential-price").textContent = currentSize.essential.promo;
+
+                document.getElementById("pkg-complete-orig").textContent = currentSize.complete.orig;
+                document.getElementById("pkg-complete-price").textContent = currentSize.complete.promo;
+
+                document.getElementById("pkg-deluxe-orig").textContent = currentSize.deluxe.orig;
+                document.getElementById("pkg-deluxe-price").textContent = currentSize.deluxe.promo;
+            }
+
+            petTabs.forEach(tab => {
+                tab.addEventListener("click", () => {
+                    activePet = tab.dataset.pet;
+                    petTabs.forEach(t => {
+                        const isSelected = t === tab;
+                        t.classList.toggle("is-active", isSelected);
+                        t.setAttribute("aria-selected", isSelected ? "true" : "false");
+                    });
+                    renderPrices();
+                });
+            });
+
+            renderPrices();
+        })();
+    </script>
+</body>
+</html>

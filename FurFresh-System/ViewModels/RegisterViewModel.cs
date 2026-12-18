@@ -6,15 +6,17 @@ namespace FurFresh_System.ViewModels
     {
         [Required(ErrorMessage = "Full name is required.")]
         [StringLength(100)]
-        public string FullName { get; set; } = "";
+        public string FullName { get; set; } = string.Empty;
+
 
         [Required(ErrorMessage = "Email is required.")]
         [EmailAddress(ErrorMessage = "Enter a valid email.")]
         public string Email { get; set; } = "";
 
         [Required(ErrorMessage = "Contact number is required.")]
-        [Phone(ErrorMessage = "Enter a valid contact number.")]
-        public string ContactNumber { get; set; } = "";
+        [RegularExpression(@"^(09|\+639)\d{9}$", ErrorMessage = "Enter a valid mobile number, like 09171234567 or +639171234567.")]
+        public string PhoneNumber { get; set; } = "";
+
 
         [Required(ErrorMessage = "Password is required.")]
         [MinLength(8, ErrorMessage = "Password must be at least 8 characters.")]
@@ -25,5 +27,6 @@ namespace FurFresh_System.ViewModels
         [Compare("Password", ErrorMessage = "Passwords do not match.")]
         [DataType(DataType.Password)]
         public string ConfirmPassword { get; set; } = "";
+
     }
 }

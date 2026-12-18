@@ -1,0 +1,251 @@
+﻿@{
+    Layout = "~/Views/Shared/_PortalLayout.cshtml";
+    ViewData["Title"] = "Dashboard";
+
+    var displayName = ViewBag.CustomerName as string;
+
+    var greeting = string.IsNullOrWhiteSpace(displayName)
+        ? "Welcome!"
+        : $"Welcome, {displayName}!";
+
+    var bannerState =
+        ViewBag.BannerState as string ?? "none";
+
+    var recentBookings =
+        ViewBag.RecentBookings as
+        (string Date, string Service, string Status)[]
+        ?? Array.Empty<(string Date, string Service, string Status)>();
+
+    var pets =
+        ViewBag.DashboardPets as
+        (string Name, string Species, string Details)[]
+        ?? Array.Empty<(string Name, string Species, string Details)>();
+
+    var upcomingAppointments =
+        ViewBag.UpcomingAppointments as
+        (string Species, string Service, string Date, string Status)[]
+        ?? Array.Empty<(string Species, string Service, string Date, string Status)>();
+}
+<header class="portal-header">
+    <div>
+        <h1 class="portal-title">@greeting</h1>
+        <p class="portal-subtitle">
+            Fresh, gentle grooming for your furry friends.
+        </p>
+    </div>
+
+    <a class="btn portal-btn"
+       asp-controller="Portal"
+       asp-action="BookAppointment">
+        Book Appointment
+    </a>
+</header>
+
+<!-- BOOKING STATUS BANNER -->
+<div class="portal-banner-slot">
+    @switch (bannerState)
+    {
+        case "confirmed":
+            <div class="portal-banner portal-banner--confirmed"
+                 role="status">
+                <strong>Booking confirmed.</strong>
+            </div>
+            break;
+
+        case "pending":
+            <div class="d-flex align-items-center flex-wrap gap-2 bg-white rounded-4 shadow-sm p-3" style="font-size: .875rem" role="status">
+                <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+                    <circle cx="16" cy="16" r="16" fill="#fff1cd"/>
+                    <path d="M16 8a8 8 0 1 0 0 16a8 8 0 1 0 0-16M16 11v5l4 2" stroke="#906013" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+                </svg>
+                <div class="me-auto">
+                    <strong>Deposit pending verification</strong>
+                    <div class="text-secondary">Your booking will be confirmed once your deposit is verified.</div>
+                </div>
+                <a class="btn portal-btn mt-0 rounded-pill px-3 py-1" style="font-size: inherit; min-height: 32px" asp-action="Bookings">View bookings</a>
+            </div>
+            break;
+
+        case "cancelled":
+            <div class="portal-banner portal-banner--cancelled"
+                 role="status">
+                <strong>Booking cancelled.</strong>
+            </div>
+            break;
+    }
+</div>
+
+<!-- DASHBOARD CONTENT -->
+<div class="portal-grid">
+
+    <div class="portal-column">
+
+        <!-- NEXT APPOINTMENT -->
+        <section class="portal-card portal-next">
+
+            @if (upcomingAppointments.Length > 0)
+            {
+                var appointment = upcomingAppointments[0];
+
+                <div>
+                    <p class="portal-eyebrow">
+                        Next appointment
+                    </p>
+
+                    <span class="portal-species portal-species--@appointment.Species.ToLower()">
+                        @appointment.Species
+                    </span>
+
+                    <h2 class="portal-next__title">
+                        @appointment.Service
+                    </h2>
+
+                    <p class="portal-next__date">
+                        @appointment.Date
+                    </p>
+
+                    <span class="portal-status">
+                        @appointment.Status
+                    </span>
+                </div>
+
+                <div class="portal-next__actions">
+
+                    <a class="btn portal-btn-outline"
+                       asp-controller="Portal"
+                       asp-action="Bookings">
+                        Reschedule
+                    </a>
+
+                    <a class="portal-link"
+                       asp-controller="Portal"
+                       asp-action="Bookings">
+                        Cancel
+                    </a>
+                </div>
+            }
+            else
+            {
+                <div>
+                    <p class="portal-eyebrow">
+                        Next appointment
+                    </p>
+
+                    <h2 class="portal-next__title">
+                        No upcoming appointments
+                    </h2>
+
+                    <p class="portal-muted">
+                        Book your pet's first grooming.
+                    </p>
+                </div>
+
+                <div class="portal-next__actions">
+                    <a class="btn portal-btn-outline"
+                       asp-controller="Portal"
+                       asp-action="BookAppointment">
+                        Book Appointment
+                    </a>
+                </div>
+            }
+
+        </section>
+
+        <!-- RECENT BOOKINGS -->
+        <section class="portal-card portal-recent">
+
+            <div class="portal-card__head">
+
+                <h2 class="portal-card__title">
+                    Recent bookings
+                </h2>
+
+                <a class="portal-link"
+                   asp-controller="Portal"
+                   asp-action="Bookings">
+                    View all
+                </a>
+
+            </div>
+
+            <ul class="portal-rows">
+
+                @foreach (var booking in recentBookings)
+                {
+                    <li class="portal-row">
+
+                        <span class="portal-row__date">
+                            @booking.Date
+                        </span>
+
+                        <span class="portal-row__service">
+                            @booking.Service
+                        </span>
+
+                        <span class="portal-status">
+                            @booking.Status
+                        </span>
+
+                        <a class="portal-link"
+                           asp-controller="Portal"
+                           asp-action="BookAppointment">
+                            Book again
+                        </a>
+
+                    </li>
+                }
+
+            </ul>
+
+        </section>
+
+    </div>
+
+    <!-- MY PETS -->
+    <section class="portal-card portal-pets">
+
+        <div class="portal-card__head">
+
+            <h2 class="portal-card__title">
+                My Pets
+            </h2>
+
+            <a class="portal-link"
+               asp-controller="Portal"
+               asp-action="Pets">
+                Manage
+            </a>
+
+        </div>
+
+        @if (pets.Length == 0)
+        {
+            <p class="portal-muted">
+                No pets added yet.
+            </p>
+        }
+
+        @foreach (var pet in pets)
+        {
+            <div class="portal-pet">
+
+                <div class="portal-pet__name">
+
+                    <strong>@pet.Name</strong>
+
+                    <span class="portal-species portal-species--@pet.Species.ToLower()">
+                        @pet.Species
+                    </span>
+
+                </div>
+
+                <div class="portal-pet__details">
+                    @pet.Details
+                </div>
+
+            </div>
+        }
+
+    </section>
+
+</div>

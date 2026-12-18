@@ -1,0 +1,804 @@
+﻿@model FurFresh_System.ViewModels.MyPetsViewModel
+
+@{
+    Layout = "~/Views/Shared/_PortalLayout.cshtml";
+    ViewData["Title"] = "My Pets";
+
+    var pets = Model.Pets;
+    var hasData = pets.Any();
+}
+
+<style>
+    #addPetModal,
+    #editPetModal {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+        #addPetModal .modal-dialog,
+        #editPetModal .modal-dialog {
+            box-sizing: border-box;
+            width: calc(100% - 2.5rem) !important;
+            max-width: 860px !important;
+            margin: 1.25rem auto !important;
+            min-height: calc(100% - 2.5rem);
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        #addPetModal .modal-content.portal-modal,
+        #editPetModal .modal-content.portal-modal {
+            /* Override the shared narrow .portal-modal width, not just the dialog. */
+            box-sizing: border-box;
+            width: 100% !important;
+            max-width: none !important;
+            min-width: 0 !important;
+            margin: 0 auto !important;
+            height: auto !important;
+            min-height: 0 !important;
+            display: flex;
+            flex-direction: column;
+            padding: 1.2rem 1.5rem;
+            gap: 0.65rem;
+            border-radius: 18px;
+            max-height: none !important;
+            overflow: visible !important;
+        }
+
+        #addPetModal .portal-field,
+        #editPetModal .portal-field {
+            margin-bottom: 0;
+        }
+
+        #addPetModal .portal-label,
+        #editPetModal .portal-label {
+            font-size: 0.86rem;
+            margin-bottom: 0.25rem;
+        }
+
+        #addPetModal .portal-input,
+        #editPetModal .portal-input {
+            padding: 0.42rem 0.72rem;
+            font-size: 0.88rem;
+        }
+
+        #addPetModal .portal-chips,
+        #editPetModal .portal-chips {
+            gap: 0.4rem;
+        }
+
+        #addPetModal .portal-chip span,
+        #editPetModal .portal-chip span {
+            padding: 0.3rem 0.78rem;
+            font-size: 0.84rem;
+        }
+
+        #addPetModal .portal-btn,
+        #editPetModal .portal-btn {
+            padding: 0.55rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        #addPetModal .pet-form-grid,
+        #editPetModal .pet-form-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            column-gap: 1rem;
+            row-gap: 0.6rem;
+            align-items: start;
+        }
+
+    .pet-form-grid .portal-field {
+        grid-column: span 2;
+        min-width: 0;
+    }
+
+    .pet-form-grid .pet-field-half {
+        grid-column: span 3;
+    }
+
+    .pet-form-grid .pet-field-wide {
+        grid-column: 1 / -1;
+    }
+
+    /* Size uses the whole row unless the female-specific field is visible. */
+    .pet-form-grid .pet-size-field {
+        grid-column: 1 / -1;
+    }
+
+    .pet-form-grid:has(.pet-conditional-box:not([style*="display: none"])) .pet-size-field {
+        grid-column: span 3;
+    }
+
+    .pet-form-grid .portal-input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .pet-form-grid .portal-chips {
+        flex-wrap: wrap;
+    }
+
+    .pet-form-grid textarea.portal-input {
+        min-height: 56px;
+        resize: vertical;
+    }
+
+    #addPetModal .pet-modal-submit,
+    #editPetModal .pet-modal-submit {
+        align-self: flex-end;
+        min-width: 170px;
+    }
+
+    /* Short/narrow screens can still scroll rather than clipping the actions. */
+    @@media (max-width: 640px) {
+        #addPetModal .modal-dialog,
+        #editPetModal .modal-dialog {
+            width: calc(100% - 1rem) !important;
+            margin: 0.5rem auto !important;
+            min-height: calc(100% - 1rem);
+        }
+
+        #addPetModal .modal-content.portal-modal,
+        #editPetModal .modal-content.portal-modal {
+            padding: 1rem;
+        }
+
+        #addPetModal .pet-form-grid,
+        #editPetModal .pet-form-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+            #addPetModal .pet-form-grid .portal-field,
+            #editPetModal .pet-form-grid .portal-field {
+                grid-column: 1 / -1;
+            }
+
+        #addPetModal .pet-modal-submit,
+        #editPetModal .pet-modal-submit {
+            align-self: stretch;
+        }
+    }
+
+    .pet-conditional-box {
+        background: #f7f9fb;
+        border: 1px solid #d8e2ec;
+        border-radius: 12px;
+        padding: 0.65rem 0.8rem;
+    }
+
+    .pet-age-warning {
+        color: #b91c1c;
+        font-size: 0.76rem;
+        margin-top: 0.2rem;
+        display: none;
+    }
+
+    .pet-age-ok {
+        color: #266e52;
+        font-size: 0.76rem;
+        margin-top: 0.2rem;
+        display: none;
+    }
+
+    .portal-two .pet-empty-card {
+        box-sizing: border-box;
+        width: 100% !important;
+        max-width: 520px !important;
+        min-height: 180px;
+        justify-self: start;
+        align-self: start;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 8px;
+    }
+
+    .pet-empty-card h3,
+    .pet-empty-card p {
+        margin: 0;
+    }
+
+
+    /* Pet-only feedback; keeps the other portal pages unchanged. */
+    .pet-notice {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+        padding: 0.65rem 0.85rem;
+        border: 1px solid;
+        border-radius: 10px;
+        font-size: 0.86rem;
+        line-height: 1.4;
+    }
+
+        .pet-notice[hidden] {
+            display: none !important;
+        }
+
+    .pet-notice--success {
+        background: #e9f6ef;
+        color: #266e52;
+        border-color: #bbddcb;
+    }
+
+    .pet-notice--error {
+        background: #fff1f1;
+        color: #9f2929;
+        border-color: #efc6c6;
+    }
+
+    .pet-notice--info {
+        background: #eef5fb;
+        color: #305b83;
+        border-color: #ccddeb;
+    }
+
+    .pet-page-notice {
+        margin-bottom: 1rem;
+    }
+
+    .pet-notice__text {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .pet-notice__close {
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font-size: 1.2rem;
+        line-height: 1;
+        padding: 0.1rem 0.25rem;
+        flex-shrink: 0;
+        cursor: pointer;
+    }
+
+    .pet-form-grid .portal-input[aria-invalid="true"] {
+        border-color: #c24141 !important;
+    }
+
+    .pet-form-grid .pet-field-error {
+        color: #a92929;
+        font-size: 0.76rem;
+        margin-top: 0.2rem;
+        display: block;
+    }
+
+    .pet-form-grid .pet-invalid-group .portal-chip span {
+        border-color: #c24141;
+    }
+
+    .pet-form-grid input[type="checkbox"][aria-invalid="true"] {
+        outline: 1px solid #c24141;
+        outline-offset: 2px;
+    }
+
+    .portal-page .portal-two.pet-cards {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, max(420px, 50% - 12px)), 1fr));
+    }
+
+    .pet-tabs {
+        display: inline-flex;
+        align-self: flex-start;
+        padding: 4px;
+        background: #e4f2ee;
+        border-radius: 2rem;
+        max-width: 100%;
+    }
+
+    .pet-tabs a {
+        padding: .5rem clamp(.55rem, 2vw, 1rem);
+        border-radius: 2rem;
+        text-decoration: none;
+        text-align: center;
+        font-size: .875rem;
+        font-weight: 600;
+        color: var(--auth-primary);
+    }
+
+    .pet-tabs a[aria-current="page"], .pet-tabs a:hover {
+        background: var(--auth-primary);
+        color: white;
+    }
+
+    .portal-page .portal-btn-outline.btn-outline-danger {
+        --auth-primary: var(--bs-danger);
+    }
+
+    .pet-modal-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+
+    .portal-page .pet-modal-actions > .btn {
+        border-radius: 999px;
+        margin: 0;
+        min-height: 40px;
+        padding: 0.5rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+</style>
+
+<header class="portal-header">
+    <div>
+        <h1 class="portal-title">My Pets</h1>
+        <p class="portal-subtitle">Manage the pet profiles you use when booking grooming appointments.</p>
+    </div>
+    <button type="button" class="btn portal-btn" data-bs-toggle="modal" data-bs-target="#addPetModal">+ Add Pet</button>
+</header>
+
+<div class="portal-body">
+    <partial name="_PortalSuccessToast" />
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger" role="alert">
+            @TempData["Error"]
+        </div>
+    }
+    <nav class="pet-tabs mb-3" aria-label="Pet lists">
+        <a asp-action="Pets" asp-route-archived="false" aria-current="@(!Model.Archived ? "page" : null)">Active Pets (@Model.ActiveCount)</a>
+        <a asp-action="Pets" asp-route-archived="true" aria-current="@(Model.Archived ? "page" : null)">Archived Pets (@Model.ArchivedCount)</a>
+    </nav>
+    @if (hasData)
+    {
+        @if (Model.Archived)
+        {
+            <p class="small text-secondary">Restore a pet to book again. Only pets without booking or grooming history can be permanently deleted.</p>
+        }
+        <div class="portal-two pet-cards">
+            @foreach (var pet in pets)
+            {
+                <section class="portal-card portal-panel" data-pet-id="@pet.PetId" data-name="@pet.PetName"
+                         data-breed="@pet.Breed" data-type="@pet.PetType" data-size="@pet.PetSize">
+
+                    <div class="portal-card__head portal-divider flex-wrap gap-2">
+
+                        <div class="portal-pet__name">
+                            <h3 class="portal-card__title portal-card__title--dark">
+                                @pet.PetName
+                            </h3>
+
+                            @if (!string.IsNullOrWhiteSpace(pet.PetType))
+                            {
+                                <span class="portal-species portal-species--@pet.PetType.ToLower()">
+                                    @pet.PetType
+                                </span>
+                            }
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2 ms-auto align-items-center justify-content-end">
+                            @if (Model.Archived)
+                            {
+                                <form asp-action="RestorePet" method="post" class="m-0">
+                                    <input type="hidden" name="petId" value="@pet.PetId" />
+                                    <button type="submit" class="btn portal-btn-outline">Restore</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn portal-btn-outline"
+                                        data-bs-toggle="modal" data-bs-target="#editPetModal-@pet.PetId">
+                                    Edit Details
+                                </button>
+                            }
+                            @if (!Model.Archived || Model.DeletableIds.Contains(pet.PetId))
+                            {
+                                <button type="button" class="btn portal-btn-outline btn-outline-danger"
+                                        data-bs-toggle="modal" data-bs-target="#archivePetModal-@pet.PetId">
+                                    @(Model.Archived ? "Delete Permanently" : "Archive")
+                                </button>
+                            }
+                        </div>
+                    </div>
+
+                    <dl class="portal-fields" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+
+                        <div>
+                            <dt>Breed</dt>
+                            <dd>@pet.Breed</dd>
+                        </div>
+
+                        <div>
+                            <dt>Size</dt>
+                            <dd>@pet.PetSize</dd>
+                        </div>
+
+                        
+                            <div>
+                                <dt>Grooming Notes</dt>
+                                <dd>
+                                    @(string.IsNullOrWhiteSpace(pet.GroomingNotes) ? "None" : pet.GroomingNotes)
+                                </dd>
+                            </div>
+
+                        </dl>
+
+                        <!-- GROOMING HISTORY BUTTON -->
+                        <div class="d-flex justify-content-end mt-3">
+                            <a asp-controller="GroomingHistory"
+                               asp-action="Index"
+                               asp-route-petId="@pet.PetId"
+                               class="btn portal-btn-outline">
+                                Grooming History
+                            </a>
+                        </div>
+
+                    </section>
+            }
+        </div>
+    }
+    else if (Model.Archived)
+    {
+        <section class="portal-card portal-blank">
+            <h2 class="portal-empty__title">No archived pets</h2>
+            <p class="text-secondary small mb-0">Pets you archive will appear here.</p>
+        </section>
+    }
+    else
+    {
+        <section class="portal-card portal-blank">
+            <h2 class="portal-empty__title">No active pets</h2>
+            <p class="portal-muted">@(Model.ArchivedCount > 0 ? "Restore an archived pet or add a new one." : "Add your first pet")</p>
+            <button type="button" class="btn portal-btn" data-bs-toggle="modal" data-bs-target="#addPetModal">+ Add pet</button>
+        </section>
+    }
+</div>
+
+<!-- ADD PET MODAL -->
+<div class="modal fade" id="addPetModal" tabindex="-1" aria-labelledby="addPetTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content portal-modal">
+
+            <form asp-controller="Pet" asp-action="Create" method="post" class="d-flex flex-column gap-3">
+                @Html.AntiForgeryToken()
+
+                <div class="portal-card__head">
+                    <h2 class="portal-card__title portal-card__title--dark" id="addPetTitle">Add Pet</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="portal-field">
+                    <label class="portal-label" for="petName">Name</label>
+                    <input class="form-control portal-input" id="petName" name="PetName" type="text" placeholder="Enter your pet's name" required />
+                </div>
+
+                <div class="portal-field">
+                    <span class="portal-label">Type</span>
+
+                    <div class="portal-chips">
+                        <label class="portal-chip">
+                            <input type="radio"
+                                   name="PetType"
+                                   value="Dog"
+                                   required />
+                            <span>Dog</span>
+                        </label>
+
+                        <label class="portal-chip">
+                            <input type="radio"
+                                   name="PetType"
+                                   value="Cat"
+                                   required />
+                            <span>Cat</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="portal-field">
+                    <label class="portal-label" for="petBreed">Breed</label>
+                    <input class="form-control portal-input" id="petBreed" name="PetBreed" type="text" placeholder="Enter pet's breed (e.g., Shih Tzu, Aspin)" required />
+                </div>
+
+                <div class="portal-field">
+                    <span class="portal-label">Size</span>
+                    <div class="portal-chips">
+                        @foreach (var size in new[] { "Small", "Medium", "Large", "XL", "XXL" })
+                        {
+                            <label class="portal-chip"><input type="radio" name="PetSize" value="@size" checked="@(size == "Small")" /><span>@size</span></label>
+                        }
+                    </div>
+                </div>
+
+                <!-- Grooming Notes -->
+                <div class="portal-field">
+                    <label class="portal-label" for="groomingNotes">
+                        Grooming Notes (Optional)
+                    </label>
+
+                    <textarea class="form-control portal-input"
+                              id="groomingNotes"
+                              name="GroomingNotes"
+                              maxlength="500"
+                              rows="3"
+                              placeholder="Enter special grooming instructions"></textarea>
+                </div>
+
+                <button type="submit" class="btn portal-btn">+ Add Pet</button>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Pet Modal -->
+@foreach (var pet in pets.Where(p => !p.IsArchived))
+{
+    <div class="modal fade"
+         id="editPetModal-@pet.PetId"
+         tabindex="-1"
+         aria-labelledby="editPetTitle-@pet.PetId"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content portal-modal">
+
+                <form asp-controller="Pet"
+                      asp-action="Edit"
+                      asp-route-PetId="@pet.PetId"
+                      method="post"
+                      class="d-flex flex-column gap-3">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           name="PetId"
+                           value="@pet.PetId" />
+
+                    <div class="portal-card__head">
+                        <h2 class="portal-card__title portal-card__title--dark"
+                            id="editPetTitle-@pet.PetId">
+                            Edit Pet Details
+                        </h2>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Close">
+                        </button>
+                    </div>
+
+                    <!-- Pet Name -->
+                    <div class="portal-field">
+                        <label class="portal-label"
+                               for="editPetName-@pet.PetId">
+                            Name
+                        </label>
+
+                        <input class="form-control portal-input"
+                               id="editPetName-@pet.PetId"
+                               name="PetName"
+                               type="text"
+                               value="@pet.PetName"
+                               maxlength="100"
+                               required />
+                    </div>
+
+                    <div class="portal-field">
+                        <span class="portal-label">Type</span>
+
+                        <div class="portal-chips">
+                            @foreach (var type in new[] { "Dog", "Cat" })
+                            {
+                                <label class="portal-chip">
+                                    <input type="radio"
+                                           name="PetType"
+                                           value="@type"
+                                           checked="@(pet.PetType == type)"
+                                           required />
+                                    <span>@type</span>
+                                </label>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Pet Breed -->
+                    <div class="portal-field">
+                        <label class="portal-label"
+                               for="editPetBreed-@pet.PetId">
+                            Breed
+                        </label>
+
+                        <input class="form-control portal-input"
+                               id="editPetBreed-@pet.PetId"
+                               name="PetBreed"
+                               type="text"
+                               value="@pet.Breed"
+                               maxlength="100"
+                               required />
+                    </div>
+
+                    <!-- Pet Size -->
+                    <div class="portal-field">
+                        <span class="portal-label">Size</span>
+
+                        <div class="portal-chips">
+                            @foreach (var size in new[]
+                            {
+                                "Small", "Medium", "Large", "XL", "XXL"
+                            })
+                            {
+                                <label class="portal-chip">
+                                    <input type="radio"
+                                           name="PetSize"
+                                           value="@size"
+                                           checked="@(pet.PetSize == size)"
+                                           required />
+
+                                    <span>@size</span>
+                                </label>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Grooming Notes -->
+                    <div class="portal-field">
+                        <label class="portal-label"
+                               for="editGroomingNotes-@pet.PetId">
+                            Grooming Notes (Optional)
+                        </label>
+
+                        <textarea class="form-control portal-input"
+                                  id="editGroomingNotes-@pet.PetId"
+                                  name="GroomingNotes"
+                                  maxlength="500"
+                                  rows="3">@pet.GroomingNotes</textarea>
+                    </div>
+
+                    <div class="pet-modal-actions">
+                        <button type="submit" class="btn portal-btn">
+                            Save Changes
+                        </button>
+                        <button type="button"
+                                class="btn portal-btn-outline"
+                                data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Archive or permanently delete a pet -->
+@foreach (var pet in pets.Where(p => !p.IsArchived || Model.DeletableIds.Contains(p.PetId)))
+{
+    <div class="modal fade"
+         id="archivePetModal-@pet.PetId"
+         tabindex="-1"
+         aria-labelledby="archivePetTitle-@pet.PetId"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content portal-modal">
+
+                <form asp-controller="@(Model.Archived ? "Portal" : "Pet")"
+                      asp-action="@(Model.Archived ? "DeletePetPermanently" : "Delete")"
+                      method="post"
+                      class="d-flex flex-column gap-3">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           name="PetId"
+                           value="@pet.PetId" />
+
+                    <div class="portal-card__head">
+
+                        <h2 class="portal-card__title portal-card__title--dark"
+                            id="archivePetTitle-@pet.PetId">
+                            @(Model.Archived ? "Delete Pet Permanently" : "Archive Pet")
+                        </h2>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Close">
+                        </button>
+
+                    </div>
+
+                    <p>
+                        Are you sure you want to @(Model.Archived ? "permanently delete" : "archive")
+                        <strong>@pet.PetName</strong>?
+                    </p>
+
+                    <p class="text-secondary">
+                        @(Model.Archived
+                            ? "This removes the pet profile and grooming notes permanently. You cannot undo this action."
+                            : "You can restore this pet from Archived Pets. Previous records will be retained.")
+                    </p>
+
+                    <div class="pet-modal-actions">
+                        <button type="submit" class="btn btn-danger">
+                            @(Model.Archived ? "Delete Permanently" : "Confirm Archive")
+                        </button>
+                        <button type="button"
+                                class="btn portal-btn-outline"
+                                data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        // Fix modal positioning
+        document.querySelectorAll(".modal").forEach(modal => {
+            document.body.appendChild(modal);
+        });
+
+        // Apply pet size restrictions to each form
+        document.querySelectorAll("form").forEach(form => {
+
+            const petTypes = form.querySelectorAll(
+                'input[name="PetType"]'
+            );
+
+            if (petTypes.length === 0) {
+                return;
+            }
+
+            function updatePetSizes() {
+
+                const selectedType = form.querySelector(
+                    'input[name="PetType"]:checked'
+                );
+
+                const isCat =
+                    selectedType instanceof HTMLInputElement &&
+                    selectedType.value === "Cat";
+
+                form.querySelectorAll(
+                    'input[name="PetSize"]'
+                ).forEach(size => {
+
+                    if (!(size instanceof HTMLInputElement)) {
+                        return;
+                    }
+
+                    const restricted =
+                        isCat &&
+                        (size.value === "XL" ||
+                            size.value === "XXL");
+
+                    size.disabled = restricted;
+
+                    if (restricted && size.checked) {
+                        size.checked = false;
+                    }
+
+                    const label = size.closest("label");
+
+                    if (label) {
+                        label.style.opacity =
+                            restricted ? "0.4" : "1";
+
+                        label.style.cursor =
+                            restricted ? "not-allowed" : "";
+                    }
+                });
+            }
+
+            petTypes.forEach(type => {
+                type.addEventListener("change", updatePetSizes);
+            });
+
+            updatePetSizes();
+        });
+    </script>
+}

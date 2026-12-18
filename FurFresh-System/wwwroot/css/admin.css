@@ -1,0 +1,2291 @@
+﻿body.ff-admin {
+    margin: 0;
+}
+
+.ff-admin *, .ff-admin *::before, .ff-admin *::after {
+    box-sizing: border-box;
+}
+
+.ff-admin :is(h1,h2,h3,h4,p,ul,ol,dl,dd) {
+    margin: 0;
+}
+
+.ff-admin :is(h1,h2,h3,h4) {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+.ff-admin :is(button,input,select,textarea) {
+    margin: 0;
+    font: inherit;
+}
+
+.ff-admin button {
+    background-color: transparent;
+    border: 0;
+    color: inherit;
+    padding: 0;
+}
+
+.ff-admin :is(input,select,textarea) {
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    padding: 0;
+}
+
+.ff-admin :is(input[type="checkbox"],input[type="radio"]) {
+    appearance: auto;
+}
+
+.ff-admin svg {
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+.ff-admin img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.ff-admin table {
+    border-collapse: collapse;
+    border-color: inherit;
+}
+
+.ff-admin th {
+    text-align: inherit;
+}
+
+.ff-admin :disabled {
+    cursor: not-allowed;
+}
+
+@keyframes ff-pulse {
+    50% {
+        opacity: .5;
+    }
+}
+
+.ff-admin .ff-space-y-10 > :not([hidden]):not(.d-none) ~ :not([hidden]):not(.d-none) {
+    margin-top: 10px;
+}
+
+.ff-admin .ff-space-y-12 > :not([hidden]):not(.d-none) ~ :not([hidden]):not(.d-none) {
+    margin-top: 12px;
+}
+
+.ff-admin .ff-space-y-14 > :not([hidden]):not(.d-none) ~ :not([hidden]):not(.d-none) {
+    margin-top: 14px;
+}
+
+.ff-admin .ff-space-y-16 > :not([hidden]):not(.d-none) ~ :not([hidden]):not(.d-none) {
+    margin-top: 16px;
+}
+
+.ff-admin .ff-space-y-20 > :not([hidden]):not(.d-none) ~ :not([hidden]):not(.d-none) {
+    margin-top: 20px;
+}
+
+.ff-admin .ff-space-y-4 > :not([hidden]):not(.d-none) ~ :not([hidden]):not(.d-none) {
+    margin-top: 4px;
+}
+
+.ff-admin .ff-space-y-6 > :not([hidden]):not(.d-none) ~ :not([hidden]):not(.d-none) {
+    margin-top: 6px;
+}
+
+.ff-admin .ff-space-y-8 > :not([hidden]):not(.d-none) ~ :not([hidden]):not(.d-none) {
+    margin-top: 8px;
+}
+
+.ff-admin.ff-antialiased, .ff-admin .ff-antialiased {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.ff-admin.ff-bg-active-mint, .ff-admin .ff-bg-active-mint {
+    background-color: #a8dcc4;
+}
+
+.ff-admin.ff-bg-amber-100, .ff-admin .ff-bg-amber-100 {
+    background-color: #fef3c7;
+}
+
+.ff-admin.ff-bg-amber-400, .ff-admin .ff-bg-amber-400 {
+    background-color: #fbbf24;
+}
+
+.ff-admin.ff-bg-amber-50, .ff-admin .ff-bg-amber-50 {
+    background-color: #fffbeb;
+}
+
+.ff-admin.ff-bg-amber-50-a70, .ff-admin .ff-bg-amber-50-a70 {
+    background-color: rgba(255, 251, 235, 0.7);
+}
+
+.ff-admin.ff-bg-amber-50-a80, .ff-admin .ff-bg-amber-50-a80 {
+    background-color: rgba(255, 251, 235, 0.8);
+}
+
+.ff-admin.ff-bg-amber-50-a90, .ff-admin .ff-bg-amber-50-a90 {
+    background-color: rgba(255, 251, 235, 0.9);
+}
+
+.ff-admin.ff-bg-amber-500, .ff-admin .ff-bg-amber-500 {
+    background-color: #f59e0b;
+}
+
+.ff-admin.ff-bg-blue, .ff-admin .ff-bg-blue {
+    background-color: #1e5b8d;
+}
+
+.ff-admin.ff-bg-blue-100, .ff-admin .ff-bg-blue-100 {
+    background-color: #dbeafe;
+}
+
+.ff-admin.ff-bg-blue-50, .ff-admin .ff-bg-blue-50 {
+    background-color: #eff6ff;
+}
+
+.ff-admin.ff-bg-deep-blue, .ff-admin .ff-bg-deep-blue {
+    background-color: #225378;
+}
+
+.ff-admin.ff-bg-deep-green, .ff-admin .ff-bg-deep-green {
+    background-color: #14533c;
+}
+
+.ff-admin.ff-bg-green, .ff-admin .ff-bg-green {
+    background-color: #256a51;
+}
+
+.ff-admin.ff-bg-green-dot, .ff-admin .ff-bg-green-dot {
+    background-color: #22c55e;
+}
+
+.ff-admin.ff-bg-mint, .ff-admin .ff-bg-mint {
+    background-color: #cfebdd;
+}
+
+.ff-admin.ff-bg-mint-a60, .ff-admin .ff-bg-mint-a60 {
+    background-color: rgba(207, 235, 221, 0.6);
+}
+
+.ff-admin.ff-bg-mint-a70, .ff-admin .ff-bg-mint-a70 {
+    background-color: rgba(207, 235, 221, 0.7);
+}
+
+.ff-admin.ff-bg-mint-soft, .ff-admin .ff-bg-mint-soft {
+    background-color: #ddf2e8;
+}
+
+.ff-admin.ff-bg-mint-strong, .ff-admin .ff-bg-mint-strong {
+    background-color: #e4f5ec;
+}
+
+.ff-admin.ff-bg-mint-strong-a80, .ff-admin .ff-bg-mint-strong-a80 {
+    background-color: rgba(228, 245, 236, 0.8);
+}
+
+.ff-admin.ff-bg-mint-verified, .ff-admin .ff-bg-mint-verified {
+    background-color: #e3f4ed;
+}
+
+.ff-admin.ff-bg-paid-green, .ff-admin .ff-bg-paid-green {
+    background-color: #1b6d50;
+}
+
+.ff-admin.ff-bg-pale, .ff-admin .ff-bg-pale {
+    background-color: #f7fbfb;
+}
+
+.ff-admin.ff-bg-primary, .ff-admin .ff-bg-primary {
+    background-color: #2f5c8c;
+}
+
+.ff-admin.ff-bg-primary-a10, .ff-admin .ff-bg-primary-a10 {
+    background-color: rgba(47, 92, 140, 0.1);
+}
+
+.ff-admin.ff-bg-rose-100, .ff-admin .ff-bg-rose-100 {
+    background-color: #ffe4e6;
+}
+
+.ff-admin.ff-bg-rose-50, .ff-admin .ff-bg-rose-50 {
+    background-color: #fff1f2;
+}
+
+.ff-admin.ff-bg-rose-700, .ff-admin .ff-bg-rose-700 {
+    background-color: #be123c;
+}
+
+.ff-admin.ff-bg-slate-100, .ff-admin .ff-bg-slate-100 {
+    background-color: #f1f5f9;
+}
+
+.ff-admin.ff-bg-slate-50, .ff-admin .ff-bg-slate-50 {
+    background-color: #f8fafc;
+}
+
+.ff-admin.ff-bg-slate-50-a60, .ff-admin .ff-bg-slate-50-a60 {
+    background-color: rgba(248, 250, 252, 0.6);
+}
+
+.ff-admin.ff-bg-slate-50-a70, .ff-admin .ff-bg-slate-50-a70 {
+    background-color: rgba(248, 250, 252, 0.7);
+}
+
+.ff-admin.ff-bg-slate-900, .ff-admin .ff-bg-slate-900 {
+    background-color: #0f172a;
+}
+
+.ff-admin.ff-bg-slate-900-a40, .ff-admin .ff-bg-slate-900-a40 {
+    background-color: rgba(15, 23, 42, 0.4);
+}
+
+.ff-admin.ff-bg-slate-900-a50, .ff-admin .ff-bg-slate-900-a50 {
+    background-color: rgba(15, 23, 42, 0.5);
+}
+
+.ff-admin.ff-bg-success-green, .ff-admin .ff-bg-success-green {
+    background-color: #156e4b;
+}
+
+.ff-admin.ff-bg-surface-mint, .ff-admin .ff-bg-surface-mint {
+    background-color: #f8faf7;
+}
+
+.ff-admin.ff-bg-surface-mint-a55, .ff-admin .ff-bg-surface-mint-a55 {
+    background-color: rgba(248, 250, 247, 0.55);
+}
+
+.ff-admin.ff-bg-surface-mint-a60, .ff-admin .ff-bg-surface-mint-a60 {
+    background-color: rgba(248, 250, 247, 0.6);
+}
+
+.ff-admin.ff-bg-surface-mint-a70, .ff-admin .ff-bg-surface-mint-a70 {
+    background-color: rgba(248, 250, 247, 0.7);
+}
+
+.ff-admin.ff-bg-surface-mint-a95, .ff-admin .ff-bg-surface-mint-a95 {
+    background-color: rgba(248, 250, 247, 0.95);
+}
+
+.ff-admin.ff-bg-white, .ff-admin .ff-bg-white {
+    background-color: #ffffff;
+}
+
+.ff-admin.ff-bg-white-a20, .ff-admin .ff-bg-white-a20 {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.ff-admin.ff-bg-white-a80, .ff-admin .ff-bg-white-a80 {
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+.ff-admin.ff-blur-sm, .ff-admin .ff-blur-sm {
+    backdrop-filter: blur(4px);
+}
+
+.ff-admin.ff-blur-xs, .ff-admin .ff-blur-xs {
+    backdrop-filter: blur(2px);
+}
+
+.ff-admin.ff-border, .ff-admin .ff-border {
+    border: 1px solid #e2e8f0;
+}
+
+.ff-admin.ff-bottom-20px, .ff-admin .ff-bottom-20px {
+    bottom: 20px;
+}
+
+.ff-admin.ff-col-span-2, .ff-admin .ff-col-span-2 {
+    grid-column: span 2/span 2;
+}
+
+.ff-admin.ff-cursor-disabled, .ff-admin .ff-cursor-disabled {
+    cursor: not-allowed;
+}
+
+.ff-admin.ff-cursor-pointer, .ff-admin .ff-cursor-pointer {
+    cursor: pointer;
+}
+
+.ff-admin.ff-flex-fill, .ff-admin .ff-flex-fill {
+    flex: 1 1 0%;
+}
+
+.ff-admin.ff-font-mono, .ff-admin .ff-font-mono {
+    font-family: ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+
+.ff-admin.ff-font-sans, .ff-admin .ff-font-sans {
+    font-family: Poppins,system-ui,sans-serif;
+}
+
+.ff-admin.ff-fs-10, .ff-admin .ff-fs-10 {
+    font-size: 10px;
+}
+
+.ff-admin.ff-fs-11, .ff-admin .ff-fs-11 {
+    font-size: 11px;
+}
+
+.ff-admin.ff-fs-12, .ff-admin .ff-fs-12 {
+    font-size: 12px;
+}
+
+.ff-admin.ff-fs-13, .ff-admin .ff-fs-13 {
+    font-size: 13px;
+}
+
+.ff-admin.ff-fs-14, .ff-admin .ff-fs-14 {
+    font-size: 14px;
+}
+
+.ff-admin.ff-fs-16, .ff-admin .ff-fs-16 {
+    font-size: 16px;
+}
+
+.ff-admin.ff-fs-18, .ff-admin .ff-fs-18 {
+    font-size: 18px;
+}
+
+.ff-admin.ff-fs-20, .ff-admin .ff-fs-20 {
+    font-size: 20px;
+}
+
+.ff-admin.ff-fs-22, .ff-admin .ff-fs-22 {
+    font-size: 22px;
+}
+
+.ff-admin.ff-fs-24, .ff-admin .ff-fs-24 {
+    font-size: 24px;
+}
+
+.ff-admin.ff-fs-26, .ff-admin .ff-fs-26 {
+    font-size: 26px;
+}
+
+.ff-admin.ff-fs-8, .ff-admin .ff-fs-8 {
+    font-size: 8px;
+}
+
+.ff-admin.ff-fs-9, .ff-admin .ff-fs-9 {
+    font-size: 9px;
+}
+
+.ff-admin.ff-gap-10, .ff-admin .ff-gap-10 {
+    gap: 10px;
+}
+
+.ff-admin.ff-gap-12, .ff-admin .ff-gap-12 {
+    gap: 12px;
+}
+
+.ff-admin.ff-gap-16, .ff-admin .ff-gap-16 {
+    gap: 16px;
+}
+
+.ff-admin.ff-gap-20, .ff-admin .ff-gap-20 {
+    gap: 20px;
+}
+
+.ff-admin.ff-gap-4, .ff-admin .ff-gap-4 {
+    gap: 4px;
+}
+
+.ff-admin.ff-gap-6, .ff-admin .ff-gap-6 {
+    gap: 6px;
+}
+
+.ff-admin.ff-gap-8, .ff-admin .ff-gap-8 {
+    gap: 8px;
+}
+
+.ff-admin.ff-gap-x-24, .ff-admin .ff-gap-x-24 {
+    column-gap: 24px;
+}
+
+.ff-admin.ff-gap-y-4, .ff-admin .ff-gap-y-4 {
+    row-gap: 4px;
+}
+
+.ff-admin.ff-gap-y-8, .ff-admin .ff-gap-y-8 {
+    row-gap: 8px;
+}
+
+.ff-admin.ff-grid-cols-1, .ff-admin .ff-grid-cols-1 {
+    grid-template-columns: repeat(1,minmax(0,1fr));
+}
+
+.ff-admin.ff-grid-cols-2, .ff-admin .ff-grid-cols-2 {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+}
+
+.ff-admin.ff-grid-cols-3, .ff-admin .ff-grid-cols-3 {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+}
+
+.ff-admin.ff-grid-cols-7, .ff-admin .ff-grid-cols-7 {
+    grid-template-columns: repeat(7,minmax(0,1fr));
+}
+
+.ff-admin.ff-h-10px, .ff-admin .ff-h-10px {
+    height: 10px;
+}
+
+.ff-admin.ff-h-16px, .ff-admin .ff-h-16px {
+    height: 16px;
+}
+
+.ff-admin.ff-h-24px, .ff-admin .ff-h-24px {
+    height: 24px;
+}
+
+.ff-admin.ff-h-28px, .ff-admin .ff-h-28px {
+    height: 28px;
+}
+
+.ff-admin.ff-h-32px, .ff-admin .ff-h-32px {
+    height: 32px;
+}
+
+.ff-admin.ff-h-36px, .ff-admin .ff-h-36px {
+    height: 36px;
+}
+
+.ff-admin.ff-h-48px, .ff-admin .ff-h-48px {
+    height: 48px;
+}
+
+.ff-admin.ff-h-6px, .ff-admin .ff-h-6px {
+    height: 6px;
+}
+
+.ff-admin.ff-h-8px, .ff-admin .ff-h-8px {
+    height: 8px;
+}
+
+.ff-admin.ff-inset-0, .ff-admin .ff-inset-0 {
+    inset: 0;
+}
+
+.ff-admin.ff-leading-16px, .ff-admin .ff-leading-16px {
+    line-height: 16px;
+}
+
+.ff-admin.ff-leading-20px, .ff-admin .ff-leading-20px {
+    line-height: 20px;
+}
+
+.ff-admin.ff-leading-24px, .ff-admin .ff-leading-24px {
+    line-height: 24px;
+}
+
+.ff-admin.ff-leading-28px, .ff-admin .ff-leading-28px {
+    line-height: 28px;
+}
+
+.ff-admin.ff-leading-32px, .ff-admin .ff-leading-32px {
+    line-height: 32px;
+}
+
+.ff-admin.ff-leading-34px, .ff-admin .ff-leading-34px {
+    line-height: 34px;
+}
+
+.ff-admin.ff-leading-snug, .ff-admin .ff-leading-snug {
+    line-height: 1.375;
+}
+
+.ff-admin.ff-leading-tight, .ff-admin .ff-leading-tight {
+    line-height: 1;
+}
+
+.ff-admin.ff-left-0px, .ff-admin .ff-left-0px {
+    left: 0px;
+}
+
+.ff-admin.ff-left-16px, .ff-admin .ff-left-16px {
+    left: 16px;
+}
+
+.ff-admin.ff-line-clamp-2, .ff-admin .ff-line-clamp-2 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+.ff-admin.ff-max-h-92vh, .ff-admin .ff-max-h-92vh {
+    max-height: 92vh;
+}
+
+.ff-admin.ff-max-w-1024px, .ff-admin .ff-max-w-1024px {
+    max-width: 1024px;
+}
+
+.ff-admin.ff-max-w-220px, .ff-admin .ff-max-w-220px {
+    max-width: 220px;
+}
+
+.ff-admin.ff-max-w-384px, .ff-admin .ff-max-w-384px {
+    max-width: 384px;
+}
+
+.ff-admin.ff-max-w-448px, .ff-admin .ff-max-w-448px {
+    max-width: 448px;
+}
+
+.ff-admin.ff-mb-12, .ff-admin .ff-mb-12 {
+    margin-bottom: 12px;
+}
+
+.ff-admin.ff-mb-16, .ff-admin .ff-mb-16 {
+    margin-bottom: 16px;
+}
+
+.ff-admin.ff-mb-2, .ff-admin .ff-mb-2 {
+    margin-bottom: 2px;
+}
+
+.ff-admin.ff-mb-4, .ff-admin .ff-mb-4 {
+    margin-bottom: 4px;
+}
+
+.ff-admin.ff-mb-6, .ff-admin .ff-mb-6 {
+    margin-bottom: 6px;
+}
+
+.ff-admin.ff-mb-8, .ff-admin .ff-mb-8 {
+    margin-bottom: 8px;
+}
+
+.ff-admin.ff-min-h-145px, .ff-admin .ff-min-h-145px {
+    min-height: 145px;
+}
+
+.ff-admin.ff-min-h-38px, .ff-admin .ff-min-h-38px {
+    min-height: 38px;
+}
+
+.ff-admin.ff-min-h-70px, .ff-admin .ff-min-h-70px {
+    min-height: 70px;
+}
+
+.ff-admin.ff-min-w-0px, .ff-admin .ff-min-w-0px {
+    min-width: 0px;
+}
+
+.ff-admin.ff-min-w-150px, .ff-admin .ff-min-w-150px {
+    min-width: 150px;
+}
+
+.ff-admin.ff-min-w-480px, .ff-admin .ff-min-w-480px {
+    min-width: 480px;
+}
+
+.ff-admin.ff-min-w-540px, .ff-admin .ff-min-w-540px {
+    min-width: 540px;
+}
+
+.ff-admin.ff-min-w-700px, .ff-admin .ff-min-w-700px {
+    min-width: 700px;
+}
+
+.ff-admin.ff-min-w-720px, .ff-admin .ff-min-w-720px {
+    min-width: 720px;
+}
+
+.ff-admin.ff-min-w-840px, .ff-admin .ff-min-w-840px {
+    min-width: 840px;
+}
+
+.ff-admin.ff-min-w-920px, .ff-admin .ff-min-w-920px {
+    min-width: 920px;
+}
+
+.ff-admin.ff-mr-24, .ff-admin .ff-mr-24 {
+    margin-right: 24px;
+}
+
+.ff-admin.ff-mr-4, .ff-admin .ff-mr-4 {
+    margin-right: 4px;
+}
+
+.ff-admin.ff-mr-8, .ff-admin .ff-mr-8 {
+    margin-right: 8px;
+}
+
+.ff-admin.ff-mt-12, .ff-admin .ff-mt-12 {
+    margin-top: 12px;
+}
+
+.ff-admin.ff-mt-16, .ff-admin .ff-mt-16 {
+    margin-top: 16px;
+}
+
+.ff-admin.ff-mt-2, .ff-admin .ff-mt-2 {
+    margin-top: 2px;
+}
+
+.ff-admin.ff-mt-20, .ff-admin .ff-mt-20 {
+    margin-top: 20px;
+}
+
+.ff-admin.ff-mt-24, .ff-admin .ff-mt-24 {
+    margin-top: 24px;
+}
+
+.ff-admin.ff-mt-4, .ff-admin .ff-mt-4 {
+    margin-top: 4px;
+}
+
+.ff-admin.ff-mt-6, .ff-admin .ff-mt-6 {
+    margin-top: 6px;
+}
+
+.ff-admin.ff-mt-8, .ff-admin .ff-mt-8 {
+    margin-top: 8px;
+}
+
+.ff-admin.ff-my-12, .ff-admin .ff-my-12 {
+    margin-top: 12px;
+    margin-bottom: 12px;
+}
+
+.ff-admin.ff-my-16, .ff-admin .ff-my-16 {
+    margin-top: 16px;
+    margin-bottom: 16px;
+}
+
+.ff-admin.ff-opacity-75, .ff-admin .ff-opacity-75 {
+    opacity: 0.75;
+}
+
+.ff-admin.ff-opacity-90, .ff-admin .ff-opacity-90 {
+    opacity: 0.9;
+}
+
+.ff-admin.ff-outline-none, .ff-admin .ff-outline-none {
+    outline: none;
+}
+
+.ff-admin.ff-overflow-x-auto, .ff-admin .ff-overflow-x-auto {
+    overflow-x: auto;
+}
+
+.ff-admin.ff-overflow-x-hidden, .ff-admin .ff-overflow-x-hidden {
+    overflow-x: hidden;
+}
+
+.ff-admin.ff-overflow-y-auto, .ff-admin .ff-overflow-y-auto {
+    overflow-y: auto;
+}
+
+.ff-admin.ff-p-10, .ff-admin .ff-p-10 {
+    padding: 10px;
+}
+
+.ff-admin.ff-p-12, .ff-admin .ff-p-12 {
+    padding: 12px;
+}
+
+.ff-admin.ff-p-14, .ff-admin .ff-p-14 {
+    padding: 14px;
+}
+
+.ff-admin.ff-p-16, .ff-admin .ff-p-16 {
+    padding: 16px;
+}
+
+.ff-admin.ff-p-20, .ff-admin .ff-p-20 {
+    padding: 20px;
+}
+
+.ff-admin.ff-p-24, .ff-admin .ff-p-24 {
+    padding: 24px;
+}
+
+.ff-admin.ff-p-4, .ff-admin .ff-p-4 {
+    padding: 4px;
+}
+
+.ff-admin.ff-p-40, .ff-admin .ff-p-40 {
+    padding: 40px;
+}
+
+.ff-admin.ff-p-8, .ff-admin .ff-p-8 {
+    padding: 8px;
+}
+
+.ff-admin.ff-pb-112, .ff-admin .ff-pb-112 {
+    padding-bottom: 112px;
+}
+
+.ff-admin.ff-pb-12, .ff-admin .ff-pb-12 {
+    padding-bottom: 12px;
+}
+
+.ff-admin.ff-pb-16, .ff-admin .ff-pb-16 {
+    padding-bottom: 16px;
+}
+
+.ff-admin.ff-pb-24, .ff-admin .ff-pb-24 {
+    padding-bottom: 24px;
+}
+
+.ff-admin.ff-pb-32, .ff-admin .ff-pb-32 {
+    padding-bottom: 32px;
+}
+
+.ff-admin.ff-pl-40, .ff-admin .ff-pl-40 {
+    padding-left: 40px;
+}
+
+.ff-admin.ff-pointer-auto, .ff-admin .ff-pointer-auto {
+    pointer-events: auto;
+}
+
+.ff-admin.ff-pointer-none, .ff-admin .ff-pointer-none {
+    pointer-events: none;
+}
+
+.ff-admin.ff-pr-32, .ff-admin .ff-pr-32 {
+    padding-right: 32px;
+}
+
+.ff-admin.ff-pt-10, .ff-admin .ff-pt-10 {
+    padding-top: 10px;
+}
+
+.ff-admin.ff-pt-12, .ff-admin .ff-pt-12 {
+    padding-top: 12px;
+}
+
+.ff-admin.ff-pt-16, .ff-admin .ff-pt-16 {
+    padding-top: 16px;
+}
+
+.ff-admin.ff-pt-20, .ff-admin .ff-pt-20 {
+    padding-top: 20px;
+}
+
+.ff-admin.ff-pt-4, .ff-admin .ff-pt-4 {
+    padding-top: 4px;
+}
+
+.ff-admin.ff-pt-8, .ff-admin .ff-pt-8 {
+    padding-top: 8px;
+}
+
+.ff-admin.ff-pulse, .ff-admin .ff-pulse {
+    animation: ff-pulse 2s infinite;
+}
+
+.ff-admin.ff-px-10, .ff-admin .ff-px-10 {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.ff-admin.ff-px-12, .ff-admin .ff-px-12 {
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+.ff-admin.ff-px-14, .ff-admin .ff-px-14 {
+    padding-left: 14px;
+    padding-right: 14px;
+}
+
+.ff-admin.ff-px-16, .ff-admin .ff-px-16 {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.ff-admin.ff-px-20, .ff-admin .ff-px-20 {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.ff-admin.ff-px-24, .ff-admin .ff-px-24 {
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.ff-admin.ff-px-4, .ff-admin .ff-px-4 {
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+.ff-admin.ff-px-6, .ff-admin .ff-px-6 {
+    padding-left: 6px;
+    padding-right: 6px;
+}
+
+.ff-admin.ff-px-8, .ff-admin .ff-px-8 {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.ff-admin.ff-py-0p8, .ff-admin .ff-py-0p8 {
+    padding-top: 0.8px;
+    padding-bottom: 0.8px;
+}
+
+.ff-admin.ff-py-10, .ff-admin .ff-py-10 {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.ff-admin.ff-py-12, .ff-admin .ff-py-12 {
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.ff-admin.ff-py-14, .ff-admin .ff-py-14 {
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+.ff-admin.ff-py-16, .ff-admin .ff-py-16 {
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.ff-admin.ff-py-2, .ff-admin .ff-py-2 {
+    padding-top: 2px;
+    padding-bottom: 2px;
+}
+
+.ff-admin.ff-py-20, .ff-admin .ff-py-20 {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.ff-admin.ff-py-24, .ff-admin .ff-py-24 {
+    padding-top: 24px;
+    padding-bottom: 24px;
+}
+
+.ff-admin.ff-py-32, .ff-admin .ff-py-32 {
+    padding-top: 32px;
+    padding-bottom: 32px;
+}
+
+.ff-admin.ff-py-4, .ff-admin .ff-py-4 {
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+.ff-admin.ff-py-40, .ff-admin .ff-py-40 {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.ff-admin.ff-py-6, .ff-admin .ff-py-6 {
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.ff-admin.ff-py-8, .ff-admin .ff-py-8 {
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.ff-admin.ff-radius-12, .ff-admin .ff-radius-12 {
+    border-radius: 12px;
+}
+
+.ff-admin.ff-radius-16, .ff-admin .ff-radius-16 {
+    border-radius: 16px;
+}
+
+.ff-admin.ff-radius-24, .ff-admin .ff-radius-24 {
+    border-radius: 24px;
+}
+
+.ff-admin.ff-radius-6, .ff-admin .ff-radius-6 {
+    border-radius: 6px;
+}
+
+.ff-admin.ff-radius-8, .ff-admin .ff-radius-8 {
+    border-radius: 8px;
+}
+
+.ff-admin.ff-radius-999, .ff-admin .ff-radius-999 {
+    border-radius: 999px;
+}
+
+.ff-admin.ff-right-14px, .ff-admin .ff-right-14px {
+    right: 14px;
+}
+
+.ff-admin.ff-right-20px, .ff-admin .ff-right-20px {
+    right: 20px;
+}
+
+.ff-admin.ff-ring-2, .ff-admin .ff-ring-2 {
+    box-shadow: 0 0 0 2px var(--ff-ring, rgba(47,92,142,.15));
+}
+
+.ff-admin.ff-ring-primary-a15, .ff-admin .ff-ring-primary-a15 {
+    --ff-ring: rgba(47, 92, 140, 0.15);
+}
+
+.ff-admin.ff-shadow-lg, .ff-admin .ff-shadow-lg {
+    box-shadow: 0 10px 15px -3px rgba(35,46,60,.15);
+}
+
+.ff-admin.ff-shadow-sm, .ff-admin .ff-shadow-sm {
+    box-shadow: 0 1px 3px rgba(35,46,60,.10);
+}
+
+.ff-admin.ff-shadow-xl, .ff-admin .ff-shadow-xl {
+    box-shadow: 0 20px 25px -5px rgba(35,46,60,.15);
+}
+
+.ff-admin.ff-shadow-xs, .ff-admin .ff-shadow-xs {
+    box-shadow: 0 1px 2px rgba(35,46,60,.05);
+}
+
+.ff-admin.ff-sidebar-offscreen, .ff-admin .ff-sidebar-offscreen {
+    transform: translateX(-100%);
+}
+
+.ff-admin.ff-tabular-nums, .ff-admin .ff-tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+.ff-admin.ff-text-amber-600, .ff-admin .ff-text-amber-600 {
+    color: #d97706;
+}
+
+.ff-admin.ff-text-amber-700, .ff-admin .ff-text-amber-700 {
+    color: #b45309;
+}
+
+.ff-admin.ff-text-amber-800, .ff-admin .ff-text-amber-800 {
+    color: #92400e;
+}
+
+.ff-admin.ff-text-amber-900, .ff-admin .ff-text-amber-900 {
+    color: #78350f;
+}
+
+.ff-admin.ff-text-amber-950, .ff-admin .ff-text-amber-950 {
+    color: #451a03;
+}
+
+.ff-admin.ff-text-blue, .ff-admin .ff-text-blue {
+    color: #1e5b8d;
+}
+
+.ff-admin.ff-text-blue-800, .ff-admin .ff-text-blue-800 {
+    color: #1e40af;
+}
+
+.ff-admin.ff-text-deep-blue, .ff-admin .ff-text-deep-blue {
+    color: #225378;
+}
+
+.ff-admin.ff-text-deep-green, .ff-admin .ff-text-deep-green {
+    color: #14533c;
+}
+
+.ff-admin.ff-text-gray, .ff-admin .ff-text-gray {
+    color: #4b5563;
+}
+
+.ff-admin.ff-text-green, .ff-admin .ff-text-green {
+    color: #256a51;
+}
+
+.ff-admin.ff-text-ink, .ff-admin .ff-text-ink {
+    color: #26303a;
+}
+
+.ff-admin.ff-text-ink-soft, .ff-admin .ff-text-ink-soft {
+    color: #374151;
+}
+
+.ff-admin.ff-text-muted, .ff-admin .ff-text-muted {
+    color: #6b7280;
+}
+
+.ff-admin.ff-text-paid-green, .ff-admin .ff-text-paid-green {
+    color: #1b6d50;
+}
+
+.ff-admin.ff-text-primary, .ff-admin .ff-text-primary {
+    color: #2f5c8c;
+}
+
+.ff-admin.ff-text-rose-700, .ff-admin .ff-text-rose-700 {
+    color: #be123c;
+}
+
+.ff-admin.ff-text-rose-800, .ff-admin .ff-text-rose-800 {
+    color: #9f1239;
+}
+
+.ff-admin.ff-text-slate-300, .ff-admin .ff-text-slate-300 {
+    color: #cbd5e1;
+}
+
+.ff-admin.ff-text-slate-400, .ff-admin .ff-text-slate-400 {
+    color: #94a3b8;
+}
+
+.ff-admin.ff-text-slate-500, .ff-admin .ff-text-slate-500 {
+    color: #64748b;
+}
+
+.ff-admin.ff-text-slate-600, .ff-admin .ff-text-slate-600 {
+    color: #475569;
+}
+
+.ff-admin.ff-text-slate-700, .ff-admin .ff-text-slate-700 {
+    color: #334155;
+}
+
+.ff-admin.ff-text-slate-800, .ff-admin .ff-text-slate-800 {
+    color: #1e293b;
+}
+
+.ff-admin.ff-text-slate-900, .ff-admin .ff-text-slate-900 {
+    color: #0f172a;
+}
+
+.ff-admin.ff-text-success-green, .ff-admin .ff-text-success-green {
+    color: #156e4b;
+}
+
+.ff-admin.ff-text-white, .ff-admin .ff-text-white {
+    color: #ffffff;
+}
+
+.ff-admin.ff-top-0px, .ff-admin .ff-top-0px {
+    top: 0px;
+}
+
+.ff-admin.ff-top-50, .ff-admin .ff-top-50 {
+    top: 50%;
+}
+
+.ff-admin.ff-top-56px, .ff-admin .ff-top-56px {
+    top: 56px;
+}
+
+.ff-admin.ff-tracking-0p01em, .ff-admin .ff-tracking-0p01em {
+    letter-spacing: -0.01em;
+}
+
+.ff-admin.ff-tracking-0p02em, .ff-admin .ff-tracking-0p02em {
+    letter-spacing: 0.02em;
+}
+
+.ff-admin.ff-tracking-0p05em, .ff-admin .ff-tracking-0p05em {
+    letter-spacing: 0.05em;
+}
+
+.ff-admin.ff-tracking-wide, .ff-admin .ff-tracking-wide {
+    letter-spacing: .05em;
+}
+
+.ff-admin.ff-transition-all, .ff-admin .ff-transition-all {
+    transition: all .15s ease;
+}
+
+.ff-admin.ff-transition-colors, .ff-admin .ff-transition-colors {
+    transition: color .15s,background-color .15s,border-color .15s;
+}
+
+.ff-admin.ff-transition-opacity, .ff-admin .ff-transition-opacity {
+    transition: opacity .15s ease;
+}
+
+.ff-admin.ff-transition-transform, .ff-admin .ff-transition-transform {
+    transition: transform .15s ease;
+}
+
+.ff-admin.ff-translate-y-half, .ff-admin .ff-translate-y-half {
+    transform: translateY(-50%);
+}
+
+.ff-admin.ff-viewport-height, .ff-admin .ff-viewport-height {
+    height: 100vh;
+}
+
+.ff-admin.ff-w-10px, .ff-admin .ff-w-10px {
+    width: 10px;
+}
+
+.ff-admin.ff-w-16px, .ff-admin .ff-w-16px {
+    width: 16px;
+}
+
+.ff-admin.ff-w-240px, .ff-admin .ff-w-240px {
+    width: 240px;
+}
+
+.ff-admin.ff-w-24px, .ff-admin .ff-w-24px {
+    width: 24px;
+}
+
+.ff-admin.ff-w-28px, .ff-admin .ff-w-28px {
+    width: 28px;
+}
+
+.ff-admin.ff-w-32px, .ff-admin .ff-w-32px {
+    width: 32px;
+}
+
+.ff-admin.ff-w-36px, .ff-admin .ff-w-36px {
+    width: 36px;
+}
+
+.ff-admin.ff-w-48px, .ff-admin .ff-w-48px {
+    width: 48px;
+}
+
+.ff-admin.ff-w-6px, .ff-admin .ff-w-6px {
+    width: 6px;
+}
+
+.ff-admin.ff-w-8px, .ff-admin .ff-w-8px {
+    width: 8px;
+}
+
+.ff-admin.ff-weight-bold, .ff-admin .ff-weight-bold {
+    font-weight: 700;
+}
+
+.ff-admin.ff-weight-extrabold, .ff-admin .ff-weight-extrabold {
+    font-weight: 800;
+}
+
+.ff-admin.ff-weight-medium, .ff-admin .ff-weight-medium {
+    font-weight: 500;
+}
+
+.ff-admin.ff-weight-normal, .ff-admin .ff-weight-normal {
+    font-weight: 400;
+}
+
+.ff-admin.ff-weight-semibold, .ff-admin .ff-weight-semibold {
+    font-weight: 600;
+}
+
+.ff-admin.ff-z-10, .ff-admin .ff-z-10 {
+    z-index: 10;
+}
+
+.ff-admin.ff-z-20, .ff-admin .ff-z-20 {
+    z-index: 20;
+}
+
+.ff-admin.ff-z-30, .ff-admin .ff-z-30 {
+    z-index: 30;
+}
+
+.ff-admin.ff-z-40, .ff-admin .ff-z-40 {
+    z-index: 40;
+}
+
+.ff-admin.ff-z-50, .ff-admin .ff-z-50 {
+    z-index: 50;
+}
+
+.ff-admin.ff-z-60, .ff-admin .ff-z-60 {
+    z-index: 60;
+}
+
+.ff-admin .ff-divide-y > :not([hidden]):not(.d-none) ~ :not([hidden]):not(.d-none) {
+    border-top-width: 1px;
+    border-top-style: solid;
+}
+
+.ff-admin.ff-border-2, .ff-admin .ff-border-2 {
+    border-width: 2px;
+    border-style: solid;
+}
+
+.ff-admin.ff-border-bottom, .ff-admin .ff-border-bottom {
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.ff-admin.ff-border-collapse, .ff-admin .ff-border-collapse {
+    border-collapse: collapse;
+}
+
+.ff-admin.ff-border-dashed, .ff-admin .ff-border-dashed {
+    border-style: dashed;
+}
+
+.ff-admin.ff-border-end, .ff-admin .ff-border-end {
+    border-right: 1px solid #e2e8f0;
+}
+
+.ff-admin.ff-border-start-4, .ff-admin .ff-border-start-4 {
+    border-left-width: 4px;
+    border-left-style: solid;
+}
+
+.ff-admin.ff-border-top, .ff-admin .ff-border-top {
+    border-top: 1px solid #e2e8f0;
+}
+
+.ff-admin .ff-divide-line > :not([hidden]):not(.d-none) ~ :not([hidden]):not(.d-none) {
+    border-color: #dcebf7;
+}
+
+.ff-admin.ff-border-amber-100, .ff-admin .ff-border-amber-100 {
+    border-color: #fef3c7;
+}
+
+.ff-admin.ff-border-amber-200, .ff-admin .ff-border-amber-200 {
+    border-color: #fde68a;
+}
+
+.ff-admin.ff-border-amber-200-a80, .ff-admin .ff-border-amber-200-a80 {
+    border-color: rgba(253, 230, 138, 0.8);
+}
+
+.ff-admin.ff-border-amber-300, .ff-admin .ff-border-amber-300 {
+    border-color: #fcd34d;
+}
+
+.ff-admin.ff-border-blue, .ff-admin .ff-border-blue {
+    border-color: #1e5b8d;
+}
+
+.ff-admin.ff-border-blue-200, .ff-admin .ff-border-blue-200 {
+    border-color: #bfdbfe;
+}
+
+.ff-admin.ff-border-emerald-100, .ff-admin .ff-border-emerald-100 {
+    border-color: #d1fae5;
+}
+
+.ff-admin.ff-border-emerald-200, .ff-admin .ff-border-emerald-200 {
+    border-color: #a7f3d0;
+}
+
+.ff-admin.ff-border-emerald-300, .ff-admin .ff-border-emerald-300 {
+    border-color: #6ee7b7;
+}
+
+.ff-admin.ff-border-line, .ff-admin .ff-border-line {
+    border-color: #dcebf7;
+}
+
+.ff-admin.ff-border-line-a80, .ff-admin .ff-border-line-a80 {
+    border-color: rgba(220, 235, 247, 0.8);
+}
+
+.ff-admin.ff-border-line-blue, .ff-admin .ff-border-line-blue {
+    border-color: #b7cde0;
+}
+
+.ff-admin.ff-border-primary, .ff-admin .ff-border-primary {
+    border-color: #2f5c8c;
+}
+
+.ff-admin.ff-border-rose-200, .ff-admin .ff-border-rose-200 {
+    border-color: #fecdd3;
+}
+
+.ff-admin.ff-border-slate-100, .ff-admin .ff-border-slate-100 {
+    border-color: #f1f5f9;
+}
+
+.ff-admin.ff-border-slate-200, .ff-admin .ff-border-slate-200 {
+    border-color: #e2e8f0;
+}
+
+.ff-admin.ff-border-slate-200-a70, .ff-admin .ff-border-slate-200-a70 {
+    border-color: rgba(226, 232, 240, 0.7);
+}
+
+.ff-admin.ff-border-slate-200-a80, .ff-admin .ff-border-slate-200-a80 {
+    border-color: rgba(226, 232, 240, 0.8);
+}
+
+.ff-admin.ff-border-slate-300, .ff-admin .ff-border-slate-300 {
+    border-color: #cbd5e1;
+}
+
+.ff-admin.ff-duration-200, .ff-admin .ff-duration-200 {
+    transition-duration: 200ms;
+}
+
+.ff-admin.ff-duration-500, .ff-admin .ff-duration-500 {
+    transition-duration: 500ms;
+}
+
+.ff-admin.ff-active-scale-99:active, .ff-admin .ff-active-scale-99:active {
+    transform: scale(.99);
+}
+
+.ff-admin.ff-focus-outline-none:focus, .ff-admin .ff-focus-outline-none:focus {
+    outline: none;
+}
+
+.ff-admin.ff-focus-ring-2:focus, .ff-admin .ff-focus-ring-2:focus {
+    box-shadow: 0 0 0 2px var(--ff-ring, rgba(47,92,142,.15));
+}
+
+.ff-admin.ff-focus-ring-primary-a15:focus, .ff-admin .ff-focus-ring-primary-a15:focus {
+    --ff-ring: rgba(47, 92, 140, 0.15);
+}
+
+.ff-admin.ff-hover-bg-amber-100:hover, .ff-admin .ff-hover-bg-amber-100:hover {
+    background-color: #fef3c7;
+}
+
+.ff-admin.ff-hover-bg-blue-100:hover, .ff-admin .ff-hover-bg-blue-100:hover {
+    background-color: #dbeafe;
+}
+
+.ff-admin.ff-hover-bg-blue-dark:hover, .ff-admin .ff-hover-bg-blue-dark:hover {
+    background-color: #16466e;
+}
+
+.ff-admin.ff-hover-bg-blue-hover:hover, .ff-admin .ff-hover-bg-blue-hover:hover {
+    background-color: #3a6ea5;
+}
+
+.ff-admin.ff-hover-bg-deep-green:hover, .ff-admin .ff-hover-bg-deep-green:hover {
+    background-color: #14533c;
+}
+
+.ff-admin.ff-hover-bg-line:hover, .ff-admin .ff-hover-bg-line:hover {
+    background-color: #dcebf7;
+}
+
+.ff-admin.ff-hover-bg-mint-hover:hover, .ff-admin .ff-hover-bg-mint-hover:hover {
+    background-color: #d2ece1;
+}
+
+.ff-admin.ff-hover-bg-mint-soft:hover, .ff-admin .ff-hover-bg-mint-soft:hover {
+    background-color: #ddf2e8;
+}
+
+.ff-admin.ff-hover-bg-rose-800:hover, .ff-admin .ff-hover-bg-rose-800:hover {
+    background-color: #9f1239;
+}
+
+.ff-admin.ff-hover-bg-slate-100:hover, .ff-admin .ff-hover-bg-slate-100:hover {
+    background-color: #f1f5f9;
+}
+
+.ff-admin.ff-hover-bg-slate-200:hover, .ff-admin .ff-hover-bg-slate-200:hover {
+    background-color: #e2e8f0;
+}
+
+.ff-admin.ff-hover-bg-slate-50-a80:hover, .ff-admin .ff-hover-bg-slate-50-a80:hover {
+    background-color: rgba(248, 250, 252, 0.8);
+}
+
+.ff-admin.ff-hover-bg-slate-50:hover, .ff-admin .ff-hover-bg-slate-50:hover {
+    background-color: #f8fafc;
+}
+
+.ff-admin.ff-hover-bg-surface-mint-a60:hover, .ff-admin .ff-hover-bg-surface-mint-a60:hover {
+    background-color: rgba(248, 250, 247, 0.6);
+}
+
+.ff-admin.ff-hover-opacity-80:hover, .ff-admin .ff-hover-opacity-80:hover {
+    opacity: 0.8;
+}
+
+.ff-admin.ff-hover-shadow-sm:hover, .ff-admin .ff-hover-shadow-sm:hover {
+    box-shadow: 0 1px 3px rgba(35,46,60,.10);
+}
+
+.ff-admin.ff-hover-text-ink:hover, .ff-admin .ff-hover-text-ink:hover {
+    color: #26303a;
+}
+
+.ff-admin.ff-hover-text-primary:hover, .ff-admin .ff-hover-text-primary:hover {
+    color: #2f5c8c;
+}
+
+.ff-admin.ff-hover-text-slate-600:hover, .ff-admin .ff-hover-text-slate-600:hover {
+    color: #475569;
+}
+
+.ff-admin.ff-hover-underline:hover, .ff-admin .ff-hover-underline:hover {
+    text-decoration: underline;
+}
+
+.ff-admin.ff-placeholder-text-muted::placeholder, .ff-admin .ff-placeholder-text-muted::placeholder {
+    color: #6b7280;
+}
+
+.ff-admin.ff-selection-bg-primary::selection, .ff-admin .ff-selection-bg-primary::selection {
+    background-color: #2f5c8c;
+}
+
+.ff-admin.ff-selection-text-white::selection, .ff-admin .ff-selection-text-white::selection {
+    color: #ffffff;
+}
+
+.ff-admin.ff-last-border-end-0:last-child, .ff-admin .ff-last-border-end-0:last-child {
+    border-right-width: 0;
+}
+
+.ff-admin.ff-focus-border-blue:focus, .ff-admin .ff-focus-border-blue:focus {
+    border-color: #1e5b8d;
+}
+
+.ff-admin.ff-focus-border-primary:focus, .ff-admin .ff-focus-border-primary:focus {
+    border-color: #2f5c8c;
+}
+
+.ff-admin.ff-hover-border-primary:hover, .ff-admin .ff-hover-border-primary:hover {
+    border-color: #2f5c8c;
+}
+
+@media (min-width:576px) {
+    .ff-admin.ff-sm-col-span-2, .ff-admin .ff-sm-col-span-2 {
+        grid-column: span 2/span 2;
+    }
+
+    .ff-admin.ff-sm-grid-cols-2, .ff-admin .ff-sm-grid-cols-2 {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .ff-admin.ff-sm-grid-cols-3, .ff-admin .ff-sm-grid-cols-3 {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .ff-admin.ff-sm-grid-cols-4, .ff-admin .ff-sm-grid-cols-4 {
+        grid-template-columns: repeat(4,minmax(0,1fr));
+    }
+
+    .ff-admin.ff-sm-p-20, .ff-admin .ff-sm-p-20 {
+        padding: 20px;
+    }
+
+    .ff-admin.ff-sm-p-24, .ff-admin .ff-sm-p-24 {
+        padding: 24px;
+    }
+
+    .ff-admin.ff-sm-px-32, .ff-admin .ff-sm-px-32 {
+        padding-left: 32px;
+        padding-right: 32px;
+    }
+
+    .ff-admin.ff-sm-w-280px, .ff-admin .ff-sm-w-280px {
+        width: 280px;
+    }
+}
+
+@media (min-width:768px) {
+    .ff-admin.ff-md-col-span-2, .ff-admin .ff-md-col-span-2 {
+        grid-column: span 2/span 2;
+    }
+
+    .ff-admin.ff-md-grid-cols-2, .ff-admin .ff-md-grid-cols-2 {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media (min-width:992px) {
+    .ff-admin.ff-lg-col-span-4, .ff-admin .ff-lg-col-span-4 {
+        grid-column: span 4/span 4;
+    }
+
+    .ff-admin.ff-lg-col-span-5, .ff-admin .ff-lg-col-span-5 {
+        grid-column: span 5/span 5;
+    }
+
+    .ff-admin.ff-lg-col-span-7, .ff-admin .ff-lg-col-span-7 {
+        grid-column: span 7/span 7;
+    }
+
+    .ff-admin.ff-lg-col-span-8, .ff-admin .ff-lg-col-span-8 {
+        grid-column: span 8/span 8;
+    }
+
+    .ff-admin.ff-lg-grid-cols-12, .ff-admin .ff-lg-grid-cols-12 {
+        grid-template-columns: repeat(12,minmax(0,1fr));
+    }
+
+    .ff-admin.ff-lg-grid-cols-2, .ff-admin .ff-lg-grid-cols-2 {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .ff-admin.ff-lg-grid-cols-3, .ff-admin .ff-lg-grid-cols-3 {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .ff-admin.ff-lg-grid-cols-5, .ff-admin .ff-lg-grid-cols-5 {
+        grid-template-columns: repeat(5,minmax(0,1fr));
+    }
+
+    .ff-admin.ff-lg-pb-24, .ff-admin .ff-lg-pb-24 {
+        padding-bottom: 24px;
+    }
+
+    .ff-admin.ff-lg-pt-28, .ff-admin .ff-lg-pt-28 {
+        padding-top: 28px;
+    }
+
+    .ff-admin.ff-lg-shadow-none, .ff-admin .ff-lg-shadow-none {
+        box-shadow: none;
+    }
+
+    .ff-admin.ff-lg-top-0px, .ff-admin .ff-lg-top-0px {
+        top: 0px;
+    }
+
+    .ff-admin.ff-lg-translate-x-0, .ff-admin .ff-lg-translate-x-0 {
+        transform: translateX(0);
+    }
+}
+
+@media (min-width:1200px) {
+    .ff-admin.ff-xl-grid-cols-2, .ff-admin .ff-xl-grid-cols-2 {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+
+body, button, input, select, textarea {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+    }
+
+/* Smooth tab & modal transitions */
+.fade-in {
+    animation: fadeIn 0.2s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+.ff-admin {
+    --auth-bg: #f4faf8;
+    --auth-surface: #ffffff;
+    --auth-primary: #2f5c8e;
+    --auth-primary-hover: #254b75;
+    --auth-primary-text: #ddf0ff;
+    --auth-input-bg: #ddebf8;
+    --auth-text: #232e3c;
+    --auth-muted: #7a7a7a;
+    --portal-mint: #edf8f2;
+    --portal-mint-strong: #e4f5ec;
+    --portal-mint-border: #a8dcc3;
+    --portal-border: #d8e2ec;
+    --portal-shadow: 0 8px 24px rgba(35, 46, 60, .10);
+}
+
+#receiptModal > div {
+    max-width: 720px;
+    padding: 16px;
+}
+#receiptModal > div > div:first-child { padding-bottom: 8px; }
+#receiptModal #receiptProofImage { max-height: clamp(120px, 30dvh, 220px) !important; }
+#receiptModal #receiptAmount { font-size: 14px; }
+#receiptModal .receipt-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding-block: 10px;
+    overflow-wrap: anywhere;
+}
+#receiptModal .receipt-summary {
+    display: grid;
+    gap: 12px;
+    align-content: center;
+}
+#receiptModal .receipt-summary > div:first-child {
+    flex-direction: column;
+    align-items: start !important;
+    gap: 12px;
+}
+#receiptModal .receipt-summary .text-end { text-align: left !important; }
+#receiptModal .receipt-layout > div:last-child { padding: 10px; }
+#receiptProofLink { display: inline-block; }
+#receiptModal > div > div:last-child { flex-wrap: wrap; }
+@media (max-width: 590px) {
+    #receiptModal .receipt-layout { grid-template-columns: 1fr; }
+}
+.ff-admin .owner-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.ff-admin .owner-actions button {
+    border: 1px solid #2f5c8e;
+    color: #2f5c8e;
+    background: white;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    padding: 8px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+.ff-admin .owner-actions button.danger { color: #b32638; border-color: #cf4050; }
+.ff-admin .owner-actions button:hover, .ff-admin .owner-actions button.primary {
+    background: #2f5c8e;
+    color: white;
+}
+.ff-admin .owner-actions button.danger:hover { background: #b32638; }
+.ff-admin .owner-actions button:disabled { opacity: .55; cursor: default; }
+.ff-admin .groomer-row input[readonly] { background: #f5f8fa; border-color: transparent; }
+
+body.ff-admin {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--auth-bg);
+    color: var(--auth-text);
+    font-family: "Poppins", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.ff-admin :is(button, input, select, textarea) {
+    font-family: inherit;
+}
+
+.ff-admin [class~="ff-bg-surface-mint"],
+.ff-admin [class~="ff-bg-surface-mint-a70"],
+.ff-admin [class~="ff-bg-surface-mint-a60"] {
+    background-color: var(--auth-bg);
+}
+
+.ff-admin [class~="ff-text-ink"] {
+    color: var(--auth-text);
+}
+
+.ff-admin [class~="ff-text-muted"] {
+    color: #5f6b7a;
+}
+
+.ff-admin [class~="ff-text-primary"],
+.ff-admin [class~="ff-text-blue"] {
+    color: var(--auth-primary);
+}
+
+.ff-admin [class~="ff-bg-primary"],
+.ff-admin [class~="ff-bg-blue"] {
+    background-color: var(--auth-primary);
+}
+
+.ff-admin [class~="ff-bg-primary-a10"] {
+    background-color: var(--auth-input-bg);
+}
+
+.ff-admin [class~="ff-border-primary"],
+.ff-admin [class~="ff-border-blue"] {
+    border-color: var(--auth-primary);
+}
+
+.ff-admin [class~="ff-border-line"],
+.ff-admin [class~="ff-border-line-a80"] {
+    border-color: var(--portal-border);
+}
+
+.ff-admin [class~="ff-divide-line"] > :not([hidden]):not(.d-none) ~ :not([hidden]):not(.d-none) {
+    border-color: #e5e8ec;
+}
+
+.ff-admin [class~="ff-bg-mint"],
+.ff-admin [class~="ff-bg-mint-a70"],
+.ff-admin [class~="ff-bg-mint-a60"],
+.ff-admin [class~="ff-bg-mint-soft"],
+.ff-admin [class~="ff-bg-mint-verified"],
+.ff-admin [class~="ff-bg-mint-strong-a80"] {
+    background-color: var(--portal-mint-strong);
+}
+
+.ff-admin [class~="ff-text-green"] {
+    color: #266e52;
+}
+
+.ff-admin [class~="ff-bg-mint-strong"] {
+    background-color: var(--portal-mint-strong);
+}
+
+.ff-admin #sidebar {
+    background: var(--auth-surface);
+    border-right: 1px solid #edf0f2;
+    padding: 28px 16px 20px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+    .ff-admin #sidebar > div:first-child > div:first-child {
+        flex-wrap: wrap;
+        align-items: center;
+        column-gap: 8px;
+        row-gap: 6px;
+        padding: 0 8px 30px;
+    }
+
+        .ff-admin #sidebar > div:first-child > div:first-child > span:first-child {
+            color: #000;
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -.025em;
+        }
+
+        .ff-admin #sidebar > div:first-child > div:first-child > span:nth-child(2) {
+            background: var(--portal-mint);
+            color: #266e52;
+            font-size: 10px;
+            padding: 3px 8px;
+        }
+
+    .ff-admin #navMenu .nav-btn,
+    .ff-admin #sidebar > div:last-child > button {
+        border-radius: 14px;
+        min-height: 48px;
+        padding: 13px 12px;
+        color: var(--auth-text);
+        background-color: transparent;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.4;
+        text-align: left;
+    }
+
+        .ff-admin #navMenu .nav-btn > span:first-child {
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .ff-admin #navMenu .nav-btn svg {
+            flex-shrink: 0;
+        }
+
+        .ff-admin #navMenu .nav-btn:hover,
+        .ff-admin #navMenu .nav-btn[class~="ff-bg-active-mint"],
+        .ff-admin #sidebar > div:last-child > button:hover {
+            background: var(--portal-mint);
+            color: var(--auth-text);
+        }
+
+        .ff-admin #navMenu .nav-btn[class~="ff-bg-active-mint"] {
+            font-weight: 600;
+        }
+
+    .ff-admin #sidebar > div:last-child > button {
+        justify-content: flex-start;
+        gap: 10px;
+    }
+
+.ff-admin main {
+    padding-bottom: 32px;
+}
+
+    .ff-admin main > header {
+        background: var(--auth-bg);
+        border: 0;
+        box-shadow: none;
+        padding: 26px 24px 18px;
+    }
+
+        .ff-admin main > header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #000;
+            line-height: 1.25;
+        }
+
+        .ff-admin main > header #currentDateLabel {
+            color: #4b5563;
+        }
+
+.ff-admin #tabContent {
+    padding: 6px 24px 0;
+}
+
+    .ff-admin #tabContent :is(div, section)[class~="ff-bg-white"][class~="ff-radius-16"][class~="ff-border-line"] {
+        background: var(--auth-surface);
+        border-color: #e1e7ed;
+        border-radius: 16px;
+        box-shadow: var(--portal-shadow);
+    }
+
+    .ff-admin #tabContent :is(h2, h3) {
+        color: var(--auth-primary);
+        font-weight: 700;
+        line-height: 1.4;
+    }
+
+    .ff-admin #tabContent h2 {
+        font-size: 16px;
+    }
+
+    .ff-admin #tabContent h3[class~="ff-fs-16"] {
+        font-size: 16px;
+    }
+
+    .ff-admin #tabContent table {
+        color: var(--auth-text);
+    }
+
+    .ff-admin #tabContent thead :is(th, tr):not([class~="ff-bg-green"]) {
+        background-color: #f4f7fa;
+        color: var(--auth-text);
+    }
+
+    .ff-admin #tabContent thead [class~="ff-bg-green"],
+    .ff-admin #tabContent thead tr[class~="ff-bg-green"] th {
+        background: var(--auth-primary);
+        color: #fff;
+    }
+
+.ff-admin :is(button, a)[class~="ff-bg-primary"],
+.ff-admin button[class~="ff-bg-blue"],
+.ff-admin #bookingConfirmBtn,
+.ff-admin button[onclick="openModal('newServiceModal')"],
+.ff-admin button[type="submit"][class~="ff-bg-mint"] {
+    background-color: var(--auth-primary);
+    color: #fff;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+    .ff-admin :is(button, a)[class~="ff-bg-primary"]:hover:not(:disabled),
+    .ff-admin button[class~="ff-bg-blue"]:hover:not(:disabled),
+    .ff-admin #bookingConfirmBtn:hover:not(:disabled),
+    .ff-admin button[onclick="openModal('newServiceModal')"]:hover,
+    .ff-admin button[type="submit"][class~="ff-bg-mint"]:hover {
+        background-color: var(--auth-primary-hover);
+        color: #fff;
+    }
+
+.ff-admin button[class~="ff-hover-bg-mint-soft"]:hover:not([type="submit"]):not([onclick="openModal('newServiceModal')"]):not(#sidebar button) {
+    background-color: var(--portal-mint-border);
+}
+
+.ff-admin :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea) {
+    border-color: #b8c9d9;
+    color: var(--auth-text);
+}
+
+.ff-admin #globalSearchInput {
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: none;
+}
+
+.ff-admin :is(input[type="checkbox"], input[type="radio"]) {
+    accent-color: var(--auth-primary);
+}
+
+.ff-admin :is(input, select, textarea):focus {
+    border-color: var(--auth-primary);
+}
+
+.ff-admin :is(button, a, input, select, textarea):focus-visible {
+    outline: 2px solid var(--auth-primary);
+    outline-offset: 2px;
+}
+
+.ff-admin [id$="Modal"][class~="position-fixed"] {
+    background-color: rgba(35, 46, 60, .42);
+}
+
+    .ff-admin [id$="Modal"][class~="position-fixed"] > div[class~="ff-bg-white"] {
+        border-radius: 18px;
+        box-shadow: 0 20px 50px rgba(35, 46, 60, .18);
+        border-color: #d8e2ec;
+        max-height: calc(100dvh - 32px);
+        overflow-y: auto;
+    }
+
+.ff-admin [id$="Modal"] h3 {
+    color: var(--auth-text);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.ff-admin [id$="Modal"] :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) {
+    border-radius: 10px;
+}
+
+.ff-admin [id$="Modal"] button[class~="ff-px-20"][class~="ff-py-10"],
+.ff-admin [id$="Modal"] button[class~="ff-px-16"][class~="ff-py-10"] {
+    border-radius: 999px;
+}
+
+@media (min-width: 992px) {
+    .ff-admin #sidebar {
+        width: 240px;
+        height: 100vh;
+        height: 100dvh;
+    }
+
+    .ff-admin main > header {
+        padding: 30px 32px 22px 24px;
+    }
+
+    .ff-admin #tabContent {
+        padding: 6px 32px 0 24px;
+    }
+}
+
+@media (max-width: 639px) {
+    .ff-admin main > header {
+        padding: 20px 16px 16px;
+    }
+
+    .ff-admin #tabContent {
+        padding: 6px 16px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ff-admin .fade-in {
+        animation: none;
+    }
+}
+
+
+@media (min-width: 992px) {
+    .ff-admin .ff-lg-sticky {
+        position: sticky !important;
+    }
+}
+
+.ff-admin.ff-border-l-amber-500, .ff-admin .ff-border-l-amber-500 {
+    border-left-color: #f59e0b;
+}
+
+.ff-admin.ff-border-l-deep-blue, .ff-admin .ff-border-l-deep-blue {
+    border-left-color: #225378;
+}
+
+.ff-admin.ff-border-l-rose-500, .ff-admin .ff-border-l-rose-500 {
+    border-left-color: #f43f5e;
+}
+
+.ff-admin.ff-border-l-success-green, .ff-admin .ff-border-l-success-green {
+    border-left-color: #156e4b;
+}
+
+.ff-admin #tabContent table.ff-min-w-700px {
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+    .ff-admin #tabContent table.ff-min-w-700px thead th {
+        padding: 12px 8px;
+        background: #edf8f2;
+        color: #2f5c8e;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+        .ff-admin #tabContent table.ff-min-w-700px thead th span {
+            color: #5f6b7a;
+            font-size: 11px;
+            font-weight: 400;
+        }
+
+    .ff-admin #tabContent table.ff-min-w-700px th:first-child,
+    .ff-admin #tabContent table.ff-min-w-700px td:first-child {
+        width: 27%;
+        text-align: left;
+        padding-left: 16px;
+    }
+
+    .ff-admin #tabContent table.ff-min-w-700px tbody td {
+        padding: 12px 8px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #2f5c8e;
+        border-bottom: 1px solid #e5e8ec;
+    }
+
+        .ff-admin #tabContent table.ff-min-w-700px tbody td:first-child div {
+            color: #232e3c;
+            font-weight: 500;
+        }
+
+    .ff-admin #tabContent table.ff-min-w-700px tbody tr {
+        background: #ffffff;
+    }
+
+        .ff-admin #tabContent table.ff-min-w-700px tbody tr:hover {
+            background: #f4faf8;
+        }
+
+.ff-admin #tabContent table.ff-min-w-480px {
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+    .ff-admin #tabContent table.ff-min-w-480px thead th {
+        background: #edf8f2;
+        color: #2f5c8e;
+        padding: 12px 8px;
+        font-size: 12px;
+        font-weight: 600;
+        text-align: center;
+    }
+
+        .ff-admin #tabContent table.ff-min-w-480px thead th span {
+            color: #5f6b7a;
+            font-size: 10px;
+            font-weight: 400;
+        }
+
+    .ff-admin #tabContent table.ff-min-w-480px tbody td {
+        background: #fff;
+        color: #2f5c8e;
+        padding: 12px 8px;
+        font-weight: 500;
+        border-bottom: 1px solid #e5e8ec;
+    }
+
+    .ff-admin #tabContent table.ff-min-w-480px th:first-child,
+    .ff-admin #tabContent table.ff-min-w-480px td:first-child {
+        text-align: left;
+    }
+
+    .ff-admin #tabContent table.ff-min-w-480px tbody td:first-child {
+        color: #232e3c;
+    }
+
+.ff-admin #tabContent div:has(> div > table.ff-min-w-480px) strong {
+    color: #2f5c8e !important;
+    font-weight: 500;
+}
+
+.ff-admin #tabContent div:has(+ div > div > table.ff-min-w-480px) > .d-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+}
+
+    .ff-admin #tabContent div:has(+ div > div > table.ff-min-w-480px) > .d-grid > div {
+        background: #edf8f2;
+        border: 1px solid #d8e8df;
+        border-radius: 12px;
+        padding: 14px;
+        grid-column: auto;
+    }
+
+        .ff-admin #tabContent div:has(+ div > div > table.ff-min-w-480px) > .d-grid > div:nth-child(1) {
+            order: 1;
+        }
+
+        .ff-admin #tabContent div:has(+ div > div > table.ff-min-w-480px) > .d-grid > div:nth-child(3) {
+            order: 2;
+        }
+
+        .ff-admin #tabContent div:has(+ div > div > table.ff-min-w-480px) > .d-grid > div:nth-child(2) {
+            order: 3;
+        }
+
+.ff-admin #tabContent div:has(+ div > div > table.ff-min-w-480px) h4 {
+    color: #2f5c8e;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.ff-admin #tabContent div:has(+ div > div > table.ff-min-w-480px) ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ff-admin #tabContent div:has(+ div > div > table.ff-min-w-480px) > .d-grid > div > .d-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+}
+
+@media (max-width: 767px) {
+    .ff-admin #tabContent div:has(+ div > div > table.ff-min-w-480px) > .d-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ff-admin {
+    font-family: "Poppins", system-ui, sans-serif;
+    font-size: 13px;
+}
+
+    .ff-admin main > header h1 {
+        font-size: 21px;
+        font-weight: 700;
+    }
+
+    .ff-admin main > header #currentDateLabel {
+        font-size: 12px;
+    }
+
+    .ff-admin #navMenu .nav-btn {
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .ff-admin #tabContent h2,
+    .ff-admin #tabContent h3 {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .ff-admin #tabContent .ff-fs-14 {
+        font-size: 13px;
+    }
+
+    .ff-admin #tabContent table th,
+    .ff-admin #tabContent table td {
+        font-size: 12px;
+    }
+
+    .ff-admin #tabContent button,
+    .ff-admin #tabContent select {
+        font-size: 12px;
+    }
+
+    .ff-admin [id$="Modal"] h3 {
+        font-size: 18px;
+    }
+
+    .ff-admin [id$="Modal"] input,
+    .ff-admin [id$="Modal"] select,
+    .ff-admin [id$="Modal"] textarea {
+        font-size: 13px;
+    }
+/* Admin account dialogs */
+.ff-admin .account-modal {
+    width: min(30rem, calc(100% - 2rem));
+    max-height: 92dvh;
+    margin: auto;
+    border: 0;
+    overscroll-behavior: contain;
+}
+
+.account-modal::backdrop {
+    background: rgb(15 23 42 / 40%);
+    backdrop-filter: blur(3px);
+}
+
+.account-modal + .account-modal::backdrop {
+    backdrop-filter: none;
+}
+
+#accountForm {
+    color: var(--ff-ink, #182c3a);
+}
+
+#accountForm label {
+    margin-bottom: 6px;
+}
+
+#accountForm input {
+    height: 48px;
+    font-size: 15px;
+    color: inherit;
+    border: 1.5px solid var(--ff-line, #b7cec5);
+    background: var(--ff-surface, #f4f7f6);
+}
+
+/* The registration form already has a reveal button for each password. */
+#accountForm input[type="password"]::-ms-reveal {
+    display: none;
+}
+
+#accountForm input::placeholder {
+    color: var(--ff-muted, #5d6d76);
+    opacity: 1;
+}
+
+#accountForm input:focus {
+    outline: none;
+    background: white;
+    border-color: var(--ff-brand-blue, #325e8a);
+    box-shadow: 0 0 0 4px rgba(50, 94, 138, .15);
+}
+
+#accountCancel {
+    border: 1px solid #6c757d;
+    color: #6c757d;
+    font-size: 1rem;
+}
+
+#accountCancel:hover {
+    background: #6c757d;
+    color: white;
+}
+
+#accountSubmit {
+    min-height: 50px;
+    font-size: 1.05rem;
+    box-shadow: 0 4px 10px rgba(50, 94, 138, .15);
+}
+
+#accountForm input[aria-invalid="true"] {
+    border-color: #b42318;
+}
+
+.account-modal [aria-pressed="false"] .eye-slash,
+.account-modal .account-error:empty {
+    display: none;
+}
+
+.account-modal .account-error {
+    padding: 12px 16px;
+}
+
+.account-modal button:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.account-modal :focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}

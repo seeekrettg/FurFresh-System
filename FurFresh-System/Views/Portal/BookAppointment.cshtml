@@ -1,0 +1,562 @@
+﻿@model IEnumerable<FurFresh_System.Models.Pet>
+@{
+    Layout = "~/Views/Shared/_PortalLayout.cshtml";
+    ViewData["Title"] = "Book Appointment";
+
+    var query = Context.Request.Query;
+    string Get(string key, string fallback) => query.ContainsKey(key) ? query[key].ToString() : fallback;
+
+    var step = int.TryParse(Get("step", "1"), out var s) ? Math.Clamp(s, 1, 3) : 1;
+    var agreeToPolicies = Get("AgreeToPolicies", "false") == "true";
+    var specialNote = Get("SpecialNote", "");
+    var pets = Model.ToList();
+    var hasPets = pets.Any();
+    var prices = (IEnumerable<(int ServiceId, string Name, string PetType, string ServiceType, string PetSize, decimal Price)>)ViewBag.BookingPrices;
+    var pet = pets.FirstOrDefault(p => p.PetId.ToString() == Get("pet", ""));
+    var hasPet = pet != null;
+    var available = prices.Where(p => pet != null && (p.PetType == pet.PetType || p.PetType == "Both") && p.PetSize == pet.PetSize).ToList();
+    var packages = available.Where(p => p.ServiceType == "Package").ToList();
+    var addons = available.Where(p => p.ServiceType == "AddOn").ToList();
+    var package = packages.FirstOrDefault(p => p.ServiceId.ToString() == Get("package", ""));
+    var hasPackage = package.ServiceId != 0;
+    var chosen = query["addon"].Select(x => x!).Concat(Get("addons", "").Split('|', StringSplitOptions.RemoveEmptyEntries)).Distinct().ToList();
+    var picked = addons.Where(a => chosen.Contains(a.ServiceId.ToString())).ToList();
+    if (step > 1 && (!hasPet || !hasPackage || picked.Count != chosen.Count)) { step = 1; }
+    var total = (hasPackage ? package.Price : 0m) + picked.Sum(a => a.Price);
+    var deposit = Math.Min(150m, total);
+    var today = DateTime.UtcNow.AddHours(8).Date;
+    var minYear = today.Year;
+    var maxYear = today.Year + 1;
+    var year = int.TryParse(Get("year", ""), out var y) ? Math.Clamp(y, minYear, maxYear) : today.Year;
+    var month = int.TryParse(Get("month", ""), out var m) ? Math.Clamp(m, 1, 12) : today.Month;
+    var daysInMonth = DateTime.DaysInMonth(year, month);
+    var firstDayOffset = (int)new DateTime(year, month, 1).DayOfWeek;
+    var day = int.TryParse(Get("day", today.Day.ToString()), out var d) ? Math.Clamp(d, 1, daysInMonth) : Math.Min(today.Day, daysInMonth);
+    var time = Get("time", "09:00");
+    var date = new DateTime(year, month, day);
+    var english = System.Globalization.CultureInfo.GetCultureInfo("en-US");
+    var validTime = TimeSpan.TryParseExact(time, @"hh\:mm", System.Globalization.CultureInfo.InvariantCulture, out var bookingTime);
+    if (step == 3 && (!validTime || date.Add(bookingTime) <= DateTime.UtcNow.AddHours(8))) { step = 2; }
+    var schedule = $"{date.ToString("dddd, MMM d, yyyy", english)} • {time}";
+    var serviceItems = new List<string>();
+    if (hasPackage) { serviceItems.Add(package.Name!); }
+    serviceItems.AddRange(picked.Select(a => a.Name));
+    var serviceLine = serviceItems.Count > 0 ? string.Join(" • ", serviceItems) : "None";
+    var petLine = pet != null ? $"{pet.PetName} ({pet.PetType} • {pet.Breed} • {pet.PetSize})" : "None";
+
+    var prevDate = new DateTime(year, month, 1).AddMonths(-1);
+    var nextDate = new DateTime(year, month, 1).AddMonths(1);
+    var canGoPrev = prevDate.Year >= minYear;
+    var canGoNext = nextDate.Year <= maxYear;
+
+    // Carries the current choices to another step.
+    Dictionary<string, string> Route(int toStep, int? toYear = null, int? toMonth = null, int? toDay = null, string? toTime = null)
+    {
+        var nextYear = Math.Clamp(toYear ?? year, minYear, maxYear);
+        var nextMonth = Math.Clamp(toMonth ?? month, 1, 12);
+        var maxDay = DateTime.DaysInMonth(nextYear, nextMonth);
+        var nextDay = Math.Clamp(toDay ?? day, 1, maxDay);
+        return new()
+        {
+            ["step"] = toStep.ToString(),
+            ["pet"] = pet?.PetId.ToString() ?? "",
+            ["package"] = hasPackage ? package.ServiceId.ToString() : "",
+            ["year"] = nextYear.ToString(),
+            ["month"] = nextMonth.ToString(),
+            ["day"] = nextDay.ToString(),
+           ["time"] = toTime ?? time,
+["addons"] = string.Join("|", picked.Select(a => a.ServiceId)),
+["AgreeToPolicies"] = agreeToPolicies ? "true" : "false",
+["SpecialNote"] = specialNote
+        };
+    }
+
+    var subtitle = step switch
+    {
+        1 => "Select your pet, grooming package, and optional add-ons.",
+        2 => "Select your preferred appointment date and time.",
+        3 => "Upload your deposit payment proof and submit your booking.",
+        _ => "Your appointment request has been received and is pending verification."
+    };
+
+    var stepNames = new[]
+    {
+    ("Service & Pet", "Package & add-ons"),
+    ("Date & Time", "Choose a schedule"),
+    ("Deposit Payment", "Payment proof & confirm")
+};
+}
+
+<div class="portal-book book-inner-match">
+    <header class="portal-header">
+        <div>
+            <h1 class="portal-title">Book an Appointment</h1>
+            <p class="portal-subtitle">@subtitle</p>
+        </div>
+    </header>
+
+    @if (TempData["Error"] is string errorMessage)
+    {
+        <div class="alert alert-danger" role="alert">@errorMessage</div>
+    }
+    <ol class="portal-card portal-steps">
+        @for (var i = 0; i < stepNames.Length; i++)
+        {
+            var number = i + 1;
+            <li class="portal-step @(number < step ? "done" : number == step ? "current" : "")" aria-current="@(number == step ? "step" : null)">
+                <span class="portal-step__dot">@(number < step ? "✓" : "0" + number)</span>
+                <span><strong>@stepNames[i].Item1</strong><small>@stepNames[i].Item2</small></span>
+            </li>
+        }
+    </ol>
+
+    @if (step == 1)
+    {
+        var preview = prices
+            .Where(p => p.PetSize == "Small" && (p.PetType == "Dog" || p.PetType == "Both") && p.Price > 0)
+            .OrderBy(p => p.ServiceId);
+        var previewPackages = preview.Where(p => p.ServiceType == "Package").OrderBy(p => p.Price)
+            .Select(p => new { serviceId = p.ServiceId, serviceName = p.Name, price = p.Price });
+        var previewAddons = preview.Where(p => p.ServiceType == "AddOn")
+            .Select(p => new { addOnId = p.ServiceId, addOnName = p.Name, price = p.Price });
+        <form id="quickPetForm" asp-controller="Pet" asp-action="Create" method="post" hidden></form>
+        <form class="portal-wizard" method="get" asp-controller="Portal" asp-action="BookAppointment">
+            <input type="hidden" name="step" value="2" />
+            <input type="hidden" name="year" value="@year" />
+            <input type="hidden" name="month" value="@month" />
+            <input type="hidden" name="day" value="@day" />
+            <input type="hidden" name="time" value="@time" />
+
+            <div class="portal-book-grid" id="bookingChoices">
+                <div class="portal-stack">
+                    <partial name="_QuickPet" />
+                    <h2 class="portal-section-title">My Pet (Select Pet to Book)</h2>
+                    @if (!hasPets)
+                    {
+                        <section id="noBookingPets" class="portal-card portal-panel">
+                            <p class="portal-muted mb-0">No pets added yet.</p>
+                        </section>
+                    }
+
+                    <div class="portal-stack" id="bookingPets">
+                    @foreach (var p in pets)
+                    {
+                        <label class="portal-option">
+                            <input type="radio" name="pet" value="@p.PetId" data-size="@p.PetSize" checked="@(p.PetId == pet?.PetId)" />
+                            <span class="portal-option__body">
+                                <span class="portal-pet__name"><strong>@p.PetName</strong><span class="portal-species portal-species--@p.PetType.ToLower()">@p.PetType</span></span>
+                                <small>@p.Breed • @p.PetSize</small>
+                            </span>
+                        </label>
+                    }
+
+                    </div>
+                    <label class="portal-section-title" for="SpecialNote">
+                        Special Note (Optional)
+                    </label>
+
+                    <textarea name="SpecialNote"
+                              id="SpecialNote"
+                              class="form-control portal-input"
+                              rows="3"
+                              maxlength="500"
+                              placeholder="Enter any special instructions for your pet's grooming (optional).">@specialNote</textarea>
+                    <!-- GROOMING PAWLICIES -->
+                    <div class="booking-policy-box">
+
+                        <p>
+                            <strong>Grooming Pawlicies:</strong>
+                            Pets must be at least <strong>3 months old</strong>,
+                            <strong>tick- and flea-free</strong>, and have an
+                            <strong>updated vaccination record / pet book.</strong>
+                            Includes a <strong>15-minute grace period;</strong>
+                            free rescheduling is up to
+                            <strong>24 hours before the slot.</strong>
+                        </p>
+
+                        <label class="booking-policy-agreement">
+
+                            <input type="checkbox"
+                                   name="AgreeToPolicies"
+                                   id="AcceptPolicies"
+                                   value="true"
+                                   checked="@agreeToPolicies"
+                                   required />
+                            <span>
+                                I confirm my pet meets the Grooming Pawlicies
+                                and understand the deposit and 24-hour
+                                rescheduling policy.
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <!-- RIGHT COLUMN: PACKAGES AND ADD-ONS -->
+                <div class="portal-stack">
+
+                    <div class="portal-section-head portal-sizes">
+                        <h2 class="portal-section-title">Select Package</h2>
+                        <span class="portal-muted" id="bookingSize" role="status">Small dog preview · Select a pet for exact prices.</span>
+                    </div>
+
+                    <div id="packageOptions" class="portal-stack"></div>
+
+                    <h2 class="portal-section-title">Add-ons (Optional)</h2>
+
+                    <div id="addonOptions" class="portal-addons"></div>
+
+                    <p id="bookingError" role="status"></p>
+
+                </div>
+            </div>
+
+            <footer class="portal-bar">
+                <div>
+                    <strong>Total: <span id="bookingTotal">₱0</span></strong>
+                    <small>Deposit due <span id="bookingDeposit">₱0</span></small>
+                    <small>Remaining balance <span id="bookingBalance">₱0</span></small>
+                </div>
+                <div class="portal-actions">
+                    <a class="btn portal-btn-outline" asp-controller="Portal" asp-action="Dashboard">Back</a>
+                    <button type="submit" id="step1NextBtn" disabled class="btn portal-btn">Next: Date &amp; Time →</button>
+                </div>
+            </footer>
+        </form>
+
+        <div id="bookingConfig" hidden
+             data-package="@package.ServiceId"
+             data-addons="@string.Join(",", picked.Select(a => a.ServiceId))"
+             data-package-url="@Url.Action("GetGroomingServices", "Portal")"
+             data-addon-url="@Url.Action("GetGroomingAddOns", "Portal")"></div>
+
+        <script>
+            (() => {
+                const packageBox = document.getElementById('packageOptions');
+                const addonBox = document.getElementById('addonOptions');
+                const next = document.getElementById('step1NextBtn');
+                const size = document.getElementById('bookingSize');
+                const error = document.getElementById('bookingError');
+                const totalText = document.getElementById('bookingTotal');
+                const depositText = document.getElementById('bookingDeposit');
+                const balanceText = document.getElementById('bookingBalance');
+                if (!packageBox || !addonBox || !(next instanceof HTMLButtonElement) || !size || !error || !totalText || !depositText || !balanceText) return;
+                const money = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' });
+                const config = document.getElementById('bookingConfig');
+                if (!config) return;
+                const initialPackage = Number(config.dataset.package);
+                const initialAddons = (config.dataset.addons || '').split(',').filter(Boolean).map(Number);
+                const packageUrl = config.dataset.packageUrl || '';
+                const addonUrl = config.dataset.addonUrl || '';
+                let request = 0;
+                const packageDescriptions = new Map([
+                    ["Essential Care", "Full bath, blow-dry, coat brushing, nail clipping, and ear cleaning."],
+
+                    ["Complete Care", "Essential Care plus paw pad trim, cologne, and a basic trim."],
+
+                    ["Deluxe Care", "Complete Care plus a special cut, nail filing, teeth brushing, tear stain wipe, and priority handling."]
+                ]);
+                const calculate = () => {
+                    let cents = 0;
+                    document.querySelectorAll('input[data-price]:checked').forEach(el => {
+                        if (el instanceof HTMLInputElement) cents += Math.round(Number(el.dataset.price) * 100);
+                    });
+                    const deposit = Math.min(15000, cents);
+                    totalText.textContent = money.format(cents / 100);
+                    depositText.textContent = money.format(deposit / 100);
+                    balanceText.textContent = money.format((cents - deposit) / 100);
+                    next.disabled = !document.querySelector('input[name="package"]:checked');
+                };
+                const load = async (restore = false) => {
+                    const version = ++request;
+                    packageBox.replaceChildren(); addonBox.replaceChildren(); error.textContent = '';
+                    calculate();
+                    const pet = document.querySelector('input[name="pet"]:checked');
+                    const previewOnly = !pet;
+                    size.textContent = previewOnly
+                        ? 'Small dog preview · Select a pet for exact prices.'
+                        : 'Booking size: ' + pet.dataset.size;
+                    try {
+                        let packages = @Json.Serialize(previewPackages);
+                        let addons = @Json.Serialize(previewAddons);
+                        if (pet) {
+                            const responses = await Promise.all([fetch(packageUrl + '?petId=' + encodeURIComponent(pet.value)), fetch(addonUrl + '?petId=' + encodeURIComponent(pet.value))]);
+                            if (responses.some(r => !r.ok)) throw new Error('Request failed');
+                            [packages, addons] = await Promise.all(responses.map(r => r.json()));
+                        }
+                        if (version !== request) return;
+                        for (const [items, isAddon] of [[packages, false], [addons, true]]) {
+                            const box = isAddon ? addonBox : packageBox;
+                            for (const item of items) {
+                                const id = isAddon ? item.addOnId : item.serviceId;
+                                const name = isAddon ? item.addOnName : item.serviceName;
+                                const label = document.createElement('label'); label.className = 'portal-option';
+                                const input = document.createElement('input'); input.type = isAddon ? 'checkbox' : 'radio'; input.name = isAddon ? 'addon' : 'package'; input.value = String(id); input.dataset.price = String(item.price);
+                                input.disabled = previewOnly;
+                                input.checked = !previewOnly && restore && (isAddon ? initialAddons.includes(id) : initialPackage === id);
+                                const body = document.createElement('span');
+                                body.className = 'portal-option__body';
+
+                                if (isAddon) {
+                                    body.textContent = name;
+                                } else {
+                                    const title = document.createElement('strong');
+                                    title.textContent = name;
+
+                                    const description = document.createElement('small');
+                                    description.textContent = packageDescriptions.get(name) || '';
+
+                                    body.append(title, description);
+                                } const price = document.createElement('span'); price.className = 'portal-price'; price.textContent = money.format(item.price);
+                                label.append(input, body, price); box.append(label);
+                            }
+                            if (!items.length) box.textContent = isAddon ? 'No add-ons configured for this size.' : 'No packages available for this pet.';
+                        }
+                        calculate();
+                    } catch { if (version === request) { packageBox.replaceChildren(); addonBox.replaceChildren(); error.textContent = 'Unable to load services. Please select your pet again or refresh.'; calculate(); } }
+                };
+                document.getElementById('bookingPets').addEventListener('change', () => load(false));
+                packageBox.addEventListener('change', calculate); addonBox.addEventListener('change', calculate);
+                load(true);
+            })();
+        </script>
+    }
+    else if (step == 2)
+    {
+        <div class="portal-wizard">
+            <div class="portal-book-grid">
+                <section class="portal-card portal-panel align-self-start">
+                    <h2 class="portal-card__title portal-card__title--dark">Select Date</h2>
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        @if (canGoPrev)
+                        {
+                            <a class="btn btn-sm portal-btn-outline" asp-controller="Portal" asp-action="BookAppointment" asp-all-route-data="Route(2, toYear: prevDate.Year, toMonth: prevDate.Month)" aria-label="Previous month">←</a>
+                        }
+                        else
+                        {
+                            <span class="btn btn-sm portal-btn-outline disabled" aria-disabled="true">←</span>
+                        }
+                        <strong>@date.ToString("MMMM yyyy", english)</strong>
+                        @if (canGoNext)
+                        {
+                            <a class="btn btn-sm portal-btn-outline" asp-controller="Portal" asp-action="BookAppointment" asp-all-route-data="Route(2, toYear: nextDate.Year, toMonth: nextDate.Month)" aria-label="Next month">→</a>
+                        }
+                        else
+                        {
+                            <span class="btn btn-sm portal-btn-outline disabled" aria-disabled="true">→</span>
+                        }
+                    </div>
+                    <div class="d-flex gap-1 mb-2">
+                        @for (var yr = minYear; yr <= maxYear; yr++)
+                        {
+                            <a class="btn btn-sm @(yr == year ? "portal-btn" : "portal-btn-outline")" asp-controller="Portal" asp-action="BookAppointment" asp-all-route-data="Route(2, toYear: yr)">@yr</a>
+                        }
+                    </div>
+                    <div class="d-flex flex-wrap gap-1 mb-2">
+                        @for (var mo = 1; mo <= 12; mo++)
+                        {
+                            var shortMonth = new DateTime(year, mo, 1).ToString("MMM", english);
+                            <a class="btn btn-sm @(mo == month ? "portal-btn" : "portal-btn-outline")" asp-controller="Portal" asp-action="BookAppointment" asp-all-route-data="Route(2, toYear: year, toMonth: mo)">@shortMonth</a>
+                        }
+                    </div>
+                    <div class="portal-calendar">
+                        @foreach (var name in new[] { "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" })
+                        {
+                            <span class="portal-calendar__head">@name</span>
+                        }
+                        @for (var blank = 0; blank < firstDayOffset; blank++)
+                        {
+                            <span></span>
+                        }
+                        @for (var n = 1; n <= daysInMonth; n++)
+                        {
+                            <a class="@(n == day ? "active" : "")" asp-controller="Portal" asp-action="BookAppointment" asp-all-route-data="Route(2, toDay: n)">@n</a>
+                        }
+                    </div>
+                    <p>Selected: <strong>@date.ToString("dddd, MMMM d, yyyy", english)</strong></p>
+                </section>
+
+                <section class="portal-card portal-panel">
+                    <h2 class="portal-card__title portal-card__title--dark">Select Time Slot</h2>
+                    <div id="availableSlots" data-selected="@time" data-date="@date.ToString("yyyy-MM-dd")" data-url="@Url.Action("GetAvailableSlots", "Portal")" class="portal-slots">Loading available slots...</div>
+                    <p id="slotMessage" role="status"></p>
+                    <div class="portal-summary">
+                        <strong>Appointment Summary</strong>
+                        <p><b>Pet:</b> @petLine</p>
+                        <p><b>Package:</b> @serviceLine</p>
+                        <p><b>Schedule:</b> @schedule</p>
+                        <p><b>Groomer:</b> To be assigned</p>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="portal-bar">
+                <div><strong>Total: ₱@total.ToString("N2")</strong><small>Deposit due ₱@deposit</small></div>
+                <div class="portal-actions">
+                    <a class="btn portal-btn-outline" asp-controller="Portal" asp-action="BookAppointment" asp-all-route-data="Route(1)">Back</a>
+                    <a id="paymentNext" class="btn portal-btn disabled" aria-disabled="true" asp-controller="Portal" asp-action="BookAppointment" asp-all-route-data="Route(3)">Next: Deposit Payment →</a>
+                </div>
+            </footer>
+        </div>
+        <script>
+            (async () => {
+                const box = document.getElementById('availableSlots');
+                const next = document.getElementById('paymentNext');
+                const message = document.getElementById('slotMessage');
+                if (!box || !(next instanceof HTMLAnchorElement) || !message) return;
+                const selected = box.dataset.selected;
+                const date = box.dataset.date || '';
+                try {
+                    const response = await fetch((box.dataset.url || '') + '?date=' + encodeURIComponent(date));
+                    if (!response.ok) throw new Error('Unavailable');
+                    const slots = await response.json();
+                    box.replaceChildren();
+                    for (const slot of slots) {
+                        const link = document.createElement('a');
+                        link.className = 'portal-slot' + (slot.available ? '' : ' disabled') + (slot.available && slot.value === selected ? ' active' : '');
+                        link.textContent = slot.label;
+                        if (slot.available) {
+                            const url = new URL(window.location.href);
+                            url.searchParams.set('step', '2');
+                            url.searchParams.set('time', slot.value);
+                            link.href = url.toString();
+                            if (slot.value === selected) {
+                                next.classList.remove('disabled');
+                                next.removeAttribute('aria-disabled');
+                            }
+                        } else { link.setAttribute('aria-disabled', 'true'); }
+                        box.append(link);
+                    }
+                    if (next.classList.contains('disabled')) message.textContent = 'Select an available time slot.';
+                } catch { box.textContent = ''; message.textContent = 'Select a future date or try refreshing.'; }
+                next.addEventListener('click', event => { if (next.classList.contains('disabled')) event.preventDefault(); });
+            })();
+        </script>
+    }
+    else if (step == 3)
+    {
+        <form class="portal-wizard" asp-controller="Portal" asp-action="ConfirmBooking" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+            <input type="hidden"
+                   name="AgreeToPolicies"
+                   value="@(agreeToPolicies ? "true" : "false")" />
+
+            <input type="hidden"
+                   name="SpecialNote"
+                   value="@specialNote" />
+            <input type="hidden" name="PetId" value="@(pet?.PetId)" />
+            <input type="hidden" name="ServiceId" value="@package.ServiceId" />
+            <input type="hidden" name="BookingDate" value="@date.ToString("yyyy-MM-dd")" />
+            <input type="hidden" name="BookingTime" value="@bookingTime.ToString()" />
+            @foreach (var addon in picked)
+            {
+                <input type="hidden" name="AddOnIds" value="@addon.ServiceId" />
+            }
+            <div class="portal-book-grid portal-book-grid--even">
+                <section class="portal-card portal-panel">
+                    <h2 class="portal-card__title portal-card__title--dark">Payment Details</h2>
+                    <p class="portal-muted">Test booking only until real payment details are configured. Do not send money to placeholder details.</p>
+                    <div class="portal-pay"><strong>GCash: 0917-XXX-XXXX</strong><span>FURFRESH</span></div>
+                    <div class="portal-pay portal-pay--due"><strong>Deposit Amount Due: ₱@deposit</strong></div>
+                    <div class="portal-field">
+                        <label class="portal-label" for="reference">Reference Number</label>
+                        <input class="form-control portal-input" id="reference" name="ReferenceNumber" maxlength="30" inputmode="numeric" placeholder="Enter your reference number" required />
+                    </div>
+                    <div class="portal-field">
+                        <label class="portal-label" for="proof">Proof of Payment</label>
+                        <input class="form-control portal-input" id="proof" name="PaymentProof" type="file" accept="image/jpeg,image/png" />
+                    </div>
+                    <p class="portal-muted text-center">Your booking remains pending until payment is verified.</p>
+                </section>
+
+                <section class="portal-card portal-panel align-self-start">
+                    <h2 class="portal-card__title portal-card__title--dark">Booking Summary</h2>
+                    <dl class="portal-lines">
+                        <div><dt>Pet</dt><dd>@petLine</dd></div>
+                        <div><dt>Package</dt><dd>@(hasPackage ? $"{package.Name} — ₱{package.Price:N2}" : "None")</dd></div>
+                        <div>
+                            <dt>Add-ons</dt>
+                            <dd>
+                                @foreach (var a in picked)
+                                {
+                                    <div>@a.Name — ₱@a.Price</div>
+                                }
+                                @if (picked.Count == 0)
+                                {
+                                    <div>None</div>
+                                }
+                            </dd>
+                        </div>
+                        <div><dt>Schedule</dt><dd>@schedule</dd></div>
+                        <div class="portal-lines__total"><dt>Total Amount</dt><dd>₱@total.ToString("N2")</dd></div>
+                        <div class="portal-lines__due"><dt>Deposit Due</dt><dd>₱@deposit</dd></div>
+                        <div><dt>Remaining Balance (Pay at salon)</dt><dd>₱@((total - deposit).ToString("N2"))</dd></div>
+                    </dl>
+                    <p class="portal-note">Estimated balance after deposit verification.</p>
+                </section>
+            </div>
+
+            <footer class="portal-bar">
+                <div><strong>Total: ₱@total.ToString("N2")</strong><small>Deposit due ₱@deposit</small></div>
+                <div class="portal-actions">
+                    <a class="btn portal-btn-outline" asp-controller="Portal" asp-action="BookAppointment" asp-all-route-data="Route(2)">Back</a>
+                    <button type="submit" class="btn portal-btn">Submit Booking</button>
+                </div>
+            </footer>
+            
+        </form>
+    }
+</div>
+<style>
+    /* Keep the selection form consistent across the existing booking overrides. */
+    #bookingChoices, #bookingChoices :is(label, input, select, option, textarea, button, span, small, strong, h2, p, .portal-option__body, .portal-option, .small) {
+        font-size: 0.875rem !important;
+    }
+
+    #bookingChoices .portal-sizes {
+        flex-wrap: wrap !important;
+    }
+
+    #bookingChoices #bookingSize {
+        white-space: normal !important;
+    }
+
+    .booking-policy-box {
+        background: #eaf5ed;
+        border: 1px solid #c8dfcf;
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-top: 4px;
+        color: #286749;
+        font-size: 12px;
+        line-height: 1.5;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+        .booking-policy-box p {
+            font-size: 12px;
+            margin: 0 0 8px;
+            line-height: 1.5;
+        }
+
+    .booking-policy-agreement {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        line-height: 1.5;
+    }
+
+        .booking-policy-agreement input {
+            width: 14px;
+            height: 14px;
+            margin-top: 2px;
+            flex-shrink: 0;
+            accent-color: #286749;
+        }
+</style>

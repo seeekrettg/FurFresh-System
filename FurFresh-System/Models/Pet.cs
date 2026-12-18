@@ -14,6 +14,11 @@ namespace FurFresh_System.Models
         [Required, StringLength(maximumLength: 100)]
         public string PetName { get; set; } = "";
 
+        [Required, StringLength(10)]
+        [RegularExpression(@"^(Dog|Cat)$",
+            ErrorMessage = "Please select Dog or Cat.")]
+        public string PetType { get; set; } = "";
+
         [Required, StringLength(maximumLength: 100)]
         public string Breed { get; set; } = "";
 

@@ -1,232 +1,563 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
-
-// Write your JavaScript code.
-
-document.addEventListener("click", (e) => {
-    const closeBtn = e.target.closest("[data-close-modal]");
-    if (closeBtn) {
-        closeBtn.closest("dialog")?.close();
-        return;
-    }
-
-    if (e.target instanceof HTMLDialogElement && e.target.open) {
-        e.target.close();
-        return;
-    }
-
-    const openId = e.target.closest("[data-open-modal]")?.dataset.openModal;
-    if (openId) {
-        document.getElementById(openId)?.showModal();
-        return;
-    }
-
-    const petBtn = e.target.closest("[data-pet-modal]");
-    if (petBtn) {
-        const modal = document.getElementById("petFormModal");
-        if (!modal) return;
-        const isEdit = Boolean(petBtn.dataset.id);
-        modal.querySelector("[data-pet-title]").textContent = isEdit ? "Edit Pet Details" : "Add Pet";
-        modal.querySelector("[data-pet-sub]").textContent = isEdit
-            ? "Update the information FurFresh uses for grooming."
-            : "Create a pet profile to use when booking.";
-        modal.querySelector("[name='Id']").value = petBtn.dataset.id || "";
-        modal.querySelector("[name='Name']").value = petBtn.dataset.name || "";
-        modal.querySelector("[name='Breed']").value = petBtn.dataset.breed || "";
-
-        const species = petBtn.dataset.species || "Dog";
-        const size = petBtn.dataset.size || "Small";
-        const speciesInput = modal.querySelector(`[name='Species'][value='${species}']`);
-        const sizeInput = modal.querySelector(`[name='Size'][value='${size}']`);
-        if (speciesInput) speciesInput.checked = true;
-        if (sizeInput) sizeInput.checked = true;
-
-        const removeBtn = modal.querySelector("[data-pet-remove]");
-        if (removeBtn) removeBtn.hidden = !isEdit;
-        modal.showModal();
-        return;
-    }
-
-    const detailsBtn = e.target.closest("[data-booking-details]");
-    if (detailsBtn) {
-        const modal = document.getElementById("bookingDetailsModal");
-        if (!modal) return;
-
-        const status = detailsBtn.dataset.status || "";
-        const isRejected = status === "Deposit Proof Rejected";
-
-        modal.querySelector("[data-bd-status]").textContent = status;
-        modal.querySelector("[data-bd-pet]").textContent = detailsBtn.dataset.pet || "";
-        modal.querySelector("[data-bd-meta]").textContent = detailsBtn.dataset.meta || "";
-
-        const box = modal.querySelector("[data-bd-breakdown]");
-        box.innerHTML = "";
-        (detailsBtn.dataset.breakdown || "").split("|").filter(Boolean).forEach((entry) => {
-            const sep = entry.startsWith("sep:");
-            const raw = sep ? entry.slice(4) : entry;
-            const splitAt = raw.lastIndexOf(":");
-            const row = document.createElement("div");
-            row.className = sep ? "ff-modal__row ff-modal__row--sep" : "ff-modal__row";
-            const label = document.createElement("span");
-            label.textContent = raw.slice(0, splitAt);
-            const value = document.createElement("strong");
-            value.textContent = raw.slice(splitAt + 1);
-            row.append(label, value);
-            box.appendChild(row);
-        });
-
-        modal.querySelector("[data-bd-proof-view]").hidden = isRejected;
-        modal.querySelector("[data-bd-close-foot]").hidden = isRejected;
-        modal.querySelector("[data-bd-reject-form]").hidden = !isRejected;
-
-        if (isRejected) {
-            modal.querySelector("[data-bd-id]").value = detailsBtn.dataset.id || "";
-            modal.querySelector("[data-bd-reason]").textContent = detailsBtn.dataset.reason || "";
-            modal.querySelector("#resubmitGcashRef").value = detailsBtn.dataset.ref || "";
-        } else {
-            modal.querySelector("[data-bd-filename]").textContent = detailsBtn.dataset.filename || "";
-            modal.querySelector("[data-bd-ref]").textContent = detailsBtn.dataset.ref
-                ? `GCash reference number: ${detailsBtn.dataset.ref}`
-                : "";
-        }
-
-        modal.showModal();
-        return;
-    }
-
-    const cancelBtn = e.target.closest("[data-cancel-booking]");
-    if (cancelBtn) {
-        const modal = document.getElementById("cancelBookingModal");
-        if (!modal) return;
-        modal.querySelector("[data-cb-id]").value = cancelBtn.dataset.id || "";
-        modal.querySelector("[data-cb-code]").textContent = cancelBtn.dataset.id || "";
-        modal.querySelector("[data-cb-pet]").textContent = cancelBtn.dataset.pet || "";
-        modal.querySelector("[data-cb-schedule]").textContent = cancelBtn.dataset.schedule || "";
-        modal.showModal();
-        return;
-    }
-
-    const reschedBtn = e.target.closest("[data-reschedule-booking]");
-    if (reschedBtn) {
-        const modal = document.getElementById("rescheduleModal");
-        if (!modal) return;
-        modal.querySelector("[data-rs-id]").value = reschedBtn.dataset.id || "";
-        modal.querySelector("[data-rs-pet]").textContent = reschedBtn.dataset.pet || "";
-        modal.querySelector("[data-rs-current]").textContent = reschedBtn.dataset.current || "";
-        modal.showModal();
-    }
-});
-
-(() => {
-    const modal = document.getElementById("rescheduleModal");
-    if (!modal) return;
-    const monthEl = modal.querySelector("[data-rs-month]");
-    const daysEl = modal.querySelector("[data-rs-days]");
-    const hiddenDate = modal.querySelector("[data-rs-date]");
-    if (!monthEl || !daysEl || !hiddenDate) return;
-
-    let viewYear = 2026;
-    let viewMonth = 11;
-    let selectedIso = "2026-12-15";
-    const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-
-    function renderCal() {
-        monthEl.textContent = `${months[viewMonth]} ${viewYear}`;
-        daysEl.innerHTML = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
-            .map((d) => `<span class="ff-cal__dow">${d}</span>`).join("");
-        const first = new Date(viewYear, viewMonth, 1).getDay();
-        const total = new Date(viewYear, viewMonth + 1, 0).getDate();
-        for (let i = 0; i < first; i++) daysEl.appendChild(document.createElement("span"));
-        for (let day = 1; day <= total; day++) {
-            const iso = `${viewYear}-${String(viewMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = `ff-cal__day${iso === selectedIso ? " is-selected" : ""}`;
-            btn.textContent = String(day);
-            btn.onclick = () => { selectedIso = iso; hiddenDate.value = iso; renderCal(); };
-            daysEl.appendChild(btn);
-        }
-    }
-
-    modal.querySelector("[data-rs-prev]")?.addEventListener("click", () => {
-        viewMonth--;
-        if (viewMonth < 0) { viewMonth = 11; viewYear--; }
-        renderCal();
-    });
-    modal.querySelector("[data-rs-next]")?.addEventListener("click", () => {
-        viewMonth++;
-        if (viewMonth > 11) { viewMonth = 0; viewYear++; }
-        renderCal();
-    });
-    renderCal();
-})();
-
-document.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-booking-details]");
-    if (!btn) return;
-
-    const modal = document.getElementById("bookingDetailsModal");
-    if (!modal) return;
-
-    const d = btn.dataset;
-    const set = (sel, val) => {
-        const el = modal.querySelector(sel);
-        if (el) el.textContent = val || "";
+﻿(() => {
+    // Shared modal helpers
+    const dialog = (id = '') => {
+        const el = document.getElementById(id);
+        return el instanceof HTMLDialogElement ? el : null;
     };
 
-    const status = d.status || "Pending Verification";
-    const statusEl = modal.querySelector("[data-bd-status]");
-    if (statusEl) {
-        statusEl.textContent = status;
-        statusEl.className = "ff-modal__status";
-        if (status.toLowerCase().includes("confirm")) statusEl.classList.add("is-confirmed");
-        if (status.toLowerCase().includes("complet")) statusEl.classList.add("is-completed");
-    }
+    /**
+     * @param {Element} root
+     * @param {string} selector
+     * @param {string} [value]
+     */
+    const setText = (root, selector, value = '') => {
+        const el = root.querySelector(selector);
+        if (el) el.textContent = value;
+    };
 
-    set("[data-bd-pet]", d.pet);
-    set("[data-bd-meta]", d.meta);
+    /**
+     * @param {Element} root
+     * @param {string} selector
+     */
+    const setValue = (root, selector, value = '') => {
+        const el = root.querySelector(selector);
 
-    // I-parse ang data-breakdown ("Label:Price|sep:Total Amount:₱775|...")
-    const box = modal.querySelector(".ff-modal__box");
-    if (box && d.breakdown) {
-        box.innerHTML = "";
-        d.breakdown.split("|").forEach((part) => {
-            if (!part) return;
-            let raw = part;
-            if (raw.startsWith("sep:")) {
-                const sep = document.createElement("div");
-                sep.className = "ff-modal__divider";
-                box.appendChild(sep);
-                raw = raw.slice(4);
-            }
-            const idx = raw.lastIndexOf(":");
-            const label = idx >= 0 ? raw.slice(0, idx) : raw;
-            const value = idx >= 0 ? raw.slice(idx + 1) : "";
-
-            const row = document.createElement("div");
-            row.className = "ff-modal__row";
-            const span = document.createElement("span");
-            span.textContent = label.trim();
-            const strong = document.createElement("strong");
-            strong.textContent = value.trim();
-            row.append(span, strong);
-            box.appendChild(row);
-        });
-    }
-
-    // Proof of payment (itago kung walang filename)
-    const proofWrap = modal.querySelector("[data-bd-proof-wrap]");
-    const proofImg = modal.querySelector("[data-bd-proof-img]");
-    if (proofWrap) {
-        if (d.filename) {
-            proofWrap.style.display = "flex";
-            set("[data-bd-proof-file]", d.filename);
-            set("[data-bd-proof-ref]", d.ref ? `GCash reference number: ${d.ref}` : "");
-            if (proofImg) proofImg.src = `/images/${d.filename}`;
-        } else {
-            proofWrap.style.display = "none";
+        if (
+            el instanceof HTMLInputElement ||
+            el instanceof HTMLTextAreaElement ||
+            el instanceof HTMLSelectElement
+        ) {
+            el.value = value;
         }
-    }
+    };
 
-    if (!modal.open) modal.showModal();
-});
+    document.addEventListener('click', e => {
+
+        if (!(e.target instanceof Element)) return;
+
+        const target = e.target;
+
+        // Close modal
+        if (target.closest('[data-close-modal]')) {
+            target.closest('dialog')?.close();
+            return;
+        }
+
+        if (target instanceof HTMLDialogElement && target.open) {
+            target.close();
+            return;
+        }
+
+        // Open modal
+        const opener = target.closest('[data-open-modal]');
+
+        if (opener instanceof HTMLElement) {
+            dialog(opener.dataset.openModal)?.showModal();
+            return;
+        }
+
+        // Pet modal
+        const pet = target.closest('[data-pet-modal]');
+
+        if (pet instanceof HTMLElement) {
+
+            const m = dialog('petFormModal');
+
+            if (!m) return;
+
+            const d = pet.dataset;
+
+            setText(
+                m,
+                '[data-pet-title]',
+                d.id ? 'Edit Pet Details' : 'Add Pet'
+            );
+
+            setText(
+                m,
+                '[data-pet-sub]',
+                d.id
+                    ? 'Update the information FurFresh uses for grooming.'
+                    : 'Create a pet profile to use when booking.'
+            );
+
+            setValue(m, "[name='Id']", d.id);
+            setValue(m, "[name='Name']", d.name);
+            setValue(m, "[name='Breed']", d.breed);
+
+            m.querySelectorAll('input[type=radio]').forEach(input => {
+
+                if (!(input instanceof HTMLInputElement)) return;
+
+                if (input.name === 'Species') {
+                    input.checked =
+                        input.value === (d.species || 'Dog');
+                }
+
+                if (input.name === 'Size') {
+                    input.checked =
+                        input.value === (d.size || 'Small');
+                }
+            });
+
+            const remove = m.querySelector('[data-pet-remove]');
+
+            if (remove instanceof HTMLElement) {
+                remove.hidden = !d.id;
+            }
+
+            m.showModal();
+            return;
+        }
+
+        // Booking details modal
+        const details = target.closest('[data-booking-details]');
+
+        if (details instanceof HTMLElement) {
+
+            const m = dialog('bookingDetailsModal');
+
+            if (!m) return;
+
+            const d = details.dataset;
+
+            setText(
+                m,
+                '[data-bd-status]',
+                d.status || 'Pending Verification'
+            );
+
+            setText(m, '[data-bd-pet]', d.pet);
+            setText(m, '[data-bd-meta]', d.meta);
+
+            // Booking status
+            const status = m.querySelector('[data-bd-status]');
+
+            if (status) {
+
+                status.className = 'ff-modal__status';
+
+                if (d.status === 'Confirmed') {
+                    status.classList.add('is-confirmed');
+                }
+
+                if (d.status === 'Completed') {
+                    status.classList.add('is-completed');
+                }
+            }
+
+            // Payment breakdown
+            const box =
+                m.querySelector('[data-bd-breakdown]') ||
+                m.querySelector('.ff-modal__box');
+
+            if (box) {
+
+                box.replaceChildren();
+
+                (d.breakdown || '')
+                    .split('|')
+                    .filter(Boolean)
+                    .forEach(part => {
+
+                        const sep = part.startsWith('sep:');
+
+                        const raw = sep
+                            ? part.slice(4)
+                            : part;
+
+                        const i = raw.lastIndexOf(':');
+
+                        const row = document.createElement('div');
+
+                        row.className =
+                            'ff-modal__row' +
+                            (sep ? ' ff-modal__row--sep' : '');
+
+                        const label = document.createElement('span');
+
+                        label.textContent =
+                            i < 0 ? raw : raw.slice(0, i);
+
+                        const value = document.createElement('strong');
+
+                        value.textContent =
+                            i < 0 ? '' : raw.slice(i + 1);
+
+                        row.append(label, value);
+                        box.append(row);
+                    });
+            }
+
+            // Payment proof
+            const wrap = m.querySelector('[data-bd-proof-wrap]');
+            const img = m.querySelector('[data-bd-proof-img]');
+
+            if (wrap instanceof HTMLElement) {
+                wrap.hidden = false;
+                wrap.style.display = 'flex';
+            }
+
+            if (img instanceof HTMLImageElement) {
+
+                img.removeAttribute('src');
+                img.hidden = true;
+                img.style.display = 'none';
+
+                if (
+                    d.proofUrl &&
+                    d.proofUrl.startsWith('/Portal/')
+                ) {
+                    img.src = d.proofUrl;
+                    img.hidden = false;
+                    img.style.display = '';
+                }
+            }
+
+            setText(
+                m,
+                '[data-bd-proof-file]',
+                d.proofUrl
+                    ? 'Payment proof submitted'
+                    : 'No payment proof uploaded'
+            );
+
+            setText(
+                m,
+                '[data-bd-proof-ref]',
+                d.ref
+                    ? 'GCash reference number: ' + d.ref
+                    : 'No reference number'
+            );
+
+            if (!m.open) {
+                m.showModal();
+            }
+
+            return;
+        }
+
+        // Cancellation modal
+        const cancel = target.closest('[data-cancel-booking]');
+
+        if (cancel instanceof HTMLElement) {
+
+            const m = dialog('cancelBookingModal');
+
+            if (!m) return;
+
+            const d = cancel.dataset;
+
+            m.querySelector('form')?.reset();
+
+            setValue(m, '[data-cb-id]', d.id);
+
+            setText(
+                m,
+                '[data-cb-code]',
+                d.code || d.id
+            );
+
+            setText(m, '[data-cb-pet]', d.pet);
+            setText(m, '[data-cb-schedule]', d.schedule);
+
+            m.showModal();
+
+            return;
+        }
+
+        // Reschedule modal
+        const reschedule = target.closest('[data-reschedule-booking]');
+
+        if (reschedule instanceof HTMLElement) {
+
+            const m = dialog('rescheduleModal');
+
+            if (!m) return;
+
+            m.querySelector('form')?.reset();
+
+            setValue(
+                m,
+                '[data-rs-id]',
+                reschedule.dataset.id
+            );
+
+            setText(
+                m,
+                '[data-rs-pet]',
+                reschedule.dataset.pet
+            );
+
+            setText(
+                m,
+                '[data-rs-current]',
+                reschedule.dataset.current
+            );
+
+            m.showModal();
+
+            m.dispatchEvent(
+                new Event('ff-reschedule-open')
+            );
+        }
+    });
+
+    // Dynamic rescheduling calendar
+    const m = dialog('rescheduleModal');
+
+    if (!m) return;
+
+    const month = m.querySelector('[data-rs-month]');
+    const days = m.querySelector('[data-rs-days]');
+    const date = m.querySelector('[data-rs-date]');
+
+    if (
+        !month ||
+        !days ||
+        !(date instanceof HTMLInputElement)
+    ) return;
+
+    // Philippine local date
+    const today = () => {
+
+        const parts = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Manila',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+        }).formatToParts(new Date());
+
+        const y = parts.find(p => p.type === 'year')?.value;
+        const mo = parts.find(p => p.type === 'month')?.value;
+        const d = parts.find(p => p.type === 'day')?.value;
+
+        return `${y}-${mo}-${d}`;
+    };
+
+    let selected = today();
+    let year = Number(selected.slice(0, 4));
+    let mon = Number(selected.slice(5, 7)) - 1;
+    let request = 0;
+
+    const radios = () =>
+        Array.from(
+            m.querySelectorAll('input[name="NewTimeSlot"]')
+        ).filter(el => el instanceof HTMLInputElement);
+
+    const submit = m.querySelector('button[type=submit]');
+
+    const message = document.createElement('small');
+
+    message.setAttribute('role', 'status');
+
+    date.after(message);
+
+    // Retrieve available appointment times
+    const refresh = async () => {
+
+        const token = ++request;
+
+        if (submit instanceof HTMLButtonElement) {
+            submit.disabled = true;
+        }
+
+        radios().forEach(r => {
+
+            r.checked = false;
+            r.disabled = true;
+
+            r.closest('label')
+                ?.classList.add('is-unavailable');
+        });
+
+        message.textContent = 'Loading available times...';
+
+        try {
+
+            const response = await fetch(
+                '/Portal/GetAvailableSlots?date=' +
+                encodeURIComponent(selected)
+            );
+
+            if (!response.ok) {
+                throw new Error('Unavailable');
+            }
+
+            const slots = await response.json();
+
+            if (token !== request) return;
+
+            radios().forEach(r => {
+
+                const match = slots.find(
+                    (s = {
+                        value: '',
+                        label: '',
+                        available: false
+                    }) =>
+
+                        s.label
+                            .toUpperCase()
+                            .replace(/^0/, '') ===
+
+                        r.value
+                            .toUpperCase()
+                            .replace(/^0/, '') ||
+
+                        s.value === r.value
+                );
+
+                r.disabled = !match?.available;
+
+                r.closest('label')
+                    ?.classList.toggle(
+                        'is-unavailable',
+                        r.disabled
+                    );
+            });
+
+            message.textContent =
+                radios().some(r => !r.disabled)
+                    ? 'Select an available time.'
+                    : 'No available times for this date.';
+
+        } catch {
+
+            if (token === request) {
+                message.textContent =
+                    'Could not load available times. Please try again.';
+            }
+        }
+    };
+
+    // Render calendar
+    const render = () => {
+
+        month.textContent =
+            new Date(year, mon, 1)
+                .toLocaleDateString('en-US', {
+                    month: 'long',
+                    year: 'numeric'
+                });
+
+        days.replaceChildren();
+
+        // Days of the week
+        [
+            'Sun',
+            'Mon',
+            'Tue',
+            'Wed',
+            'Thu',
+            'Fri',
+            'Sat'
+        ].forEach(d => {
+
+            const el = document.createElement('span');
+
+            el.className = 'ff-cal__dow';
+            el.textContent = d;
+
+            days.append(el);
+        });
+
+        // Empty calendar cells
+        for (
+            let i = 0;
+            i < new Date(year, mon, 1).getDay();
+            i++
+        ) {
+            days.append(document.createElement('span'));
+        }
+
+        // Calendar dates
+        for (
+            let day = 1;
+            day <= new Date(year, mon + 1, 0).getDate();
+            day++
+        ) {
+
+            const iso =
+                `${year}-` +
+                `${String(mon + 1).padStart(2, '0')}-` +
+                `${String(day).padStart(2, '0')}`;
+
+            const b = document.createElement('button');
+
+            b.type = 'button';
+
+            b.className =
+                'ff-cal__day' +
+                (iso === selected ? ' is-selected' : '');
+
+            b.textContent = String(day);
+
+            // Disable past dates
+            b.disabled = iso < today();
+
+            b.onclick = () => {
+
+                selected = iso;
+                date.value = iso;
+
+                render();
+
+                void refresh();
+            };
+
+            days.append(b);
+        }
+    };
+
+    // Previous month
+    m.querySelector('[data-rs-prev]')
+        ?.addEventListener('click', () => {
+
+            if (--mon < 0) {
+                mon = 11;
+                year--;
+            }
+
+            render();
+        });
+
+    // Next month
+    m.querySelector('[data-rs-next]')
+        ?.addEventListener('click', () => {
+
+            if (++mon > 11) {
+                mon = 0;
+                year++;
+            }
+
+            render();
+        });
+
+    // Enable submission when a valid time is selected
+    m.addEventListener('change', () => {
+
+        if (submit instanceof HTMLButtonElement) {
+
+            submit.disabled =
+                !radios().some(r => r.checked && !r.disabled);
+        }
+    });
+
+    // Initialize reschedule modal
+    m.addEventListener('ff-reschedule-open', () => {
+
+        selected = today();
+
+        year = Number(selected.slice(0, 4));
+
+        mon = Number(selected.slice(5, 7)) - 1;
+
+        date.value = selected;
+
+        render();
+
+        void refresh();
+    });
+
+})();

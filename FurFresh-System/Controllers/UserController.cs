@@ -32,22 +32,45 @@ namespace FurFresh_System.Controllers
             return user;
         }
 
-        [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> Index()
+        [HttpGet]
+        [Authorize(Roles = Roles.Admin)]
+        public async Task<IActionResult> Index(
+    string? search,
+    string? status)
         {
-            var users = await _db.Users
-                .Where(u => u.IsActive && u.UserRole == Roles.PetOwner)
-                .ToListAsync();
-            return View(users);
-        }
-        public async Task<IActionResult> Details(int ? id)
-        {
-            var user = await GetAccessibleUser(id ?? CurrentUserId);
-            if (user == null)
+            var query = _db.Users
+                .AsNoTracking()
+                .Where(u => u.UserRole == Roles.PetOwner);
+
+            // Search customers
+            if (!string.IsNullOrWhiteSpace(search))
             {
-                return NotFound();
+                search = search.Trim();
+
+                query = query.Where(u =>
+                    u.FullName.Contains(search) ||
+                    u.Email.Contains(search) ||
+                    u.ContactNumber.Contains(search));
             }
-            return View(user);
+
+            // Filter by account status
+            if (status == "Active")
+            {
+                query = query.Where(u => u.IsActive);
+            }
+            else if (status == "Inactive")
+            {
+                query = query.Where(u => !u.IsActive);
+            }
+
+            ViewBag.Search = search;
+            ViewBag.Status = status;
+
+            var customers = await query
+                .OrderBy(u => u.FullName)
+                .ToListAsync();
+
+            return View(customers);
         }
 
         [HttpGet]
@@ -67,66 +90,152 @@ namespace FurFresh_System.Controllers
             });
         }
         [HttpPost]
+        [Authorize]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit (int Id, UserViewModel vm)
+        public async Task<IActionResult> Edit(
+    int id, UserViewModel vm)
         {
-            if (Id != vm.UserId)
+            if (id != vm.UserId)
             {
                 return BadRequest();
             }
-            var user = await GetAccessibleUser(Id);
+
+            var user = await _db.Users.FindAsync(id);
+
             if (user == null)
             {
                 return NotFound();
             }
-            if (!ModelState.IsValid)
+
+            var currentUserId =
+                User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            bool isAdmin = User.IsInRole(Roles.Admin);
+
+            // Customers can only edit their own profile
+            if (!isAdmin &&
+                currentUserId != user.UserId.ToString())
             {
-                return View(vm);
+                return Forbid();
             }
 
-            var email = vm.Email.Trim().ToLower();
-            bool emailExists = await _db.Users.AnyAsync(u => u.Email == email && u.UserId != Id);
-            if (emailExists)
+            // Administrators can manage customers
+            // but cannot edit other administrator accounts
+            if (isAdmin &&
+                user.UserRole != Roles.PetOwner &&
+                currentUserId != user.UserId.ToString())
             {
-                ModelState.AddModelError("Email", "A user with this email already exists.");
-                return View(vm);
+                return Forbid();
             }
+
+            if (ModelState.IsValid)
+            {
+                var email = vm.Email.Trim();
+
+                bool emailExists = await _db.Users.AnyAsync(u =>
+                    u.Email == email &&
+                    u.UserId != id);
+
+                if (emailExists)
+                {
+                    ModelState.AddModelError(
+                        nameof(vm.Email),
+                        "This email address is already registered.");
+                }
+            }
+
+            if (!ModelState.IsValid)
+            {
+                if (isAdmin)
+                {
+                    return View("Edit", vm);
+                }
+
+                return View(
+                    "~/Views/Portal/Profile.cshtml", vm);
+            }
+
+            // Update permitted information only
             user.FullName = vm.FullName.Trim();
-            user.Email = vm.Email.Trim().ToLower();
+            user.Email = vm.Email.Trim();
             user.ContactNumber = vm.ContactNumber.Trim();
-            _db.Users.Update(user);
+
             await _db.SaveChangesAsync();
-            return RedirectToAction("Details", new { id = user.UserId });
+
+            TempData["Success"] =
+                "Account information updated successfully.";
+
+            if (isAdmin)
+            {
+                return RedirectToAction("Index");
+            }
+
+            return RedirectToAction("Profile", "Portal");
+        }
+
+        [HttpPost]
+        [Authorize(Roles = Roles.Admin)]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Reactivate(int id)
+        {
+            var user = await _db.Users.FindAsync(id);
+
+            if (user == null ||
+                user.UserRole != Roles.PetOwner)
+            {
+                return NotFound();
+            }
+
+            user.IsActive = true;
+
+            await _db.SaveChangesAsync();
+
+            TempData["Success"] =
+                "Customer account reactivated successfully.";
+
+            return RedirectToAction("Index");
         }
 
         [Authorize(Roles = "Admin")]
         [HttpPost]
+        [Authorize(Roles = Roles.Admin)]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)
         {
-            if (id == CurrentUserId)
-            {
-                return BadRequest("You cannot delete your own account.");
+            var user = await _db.Users.FindAsync(id);
 
-            }
-
-            var user = await GetAccessibleUser(id);
-            if (user == null)
+            if (user == null ||
+                user.UserRole != Roles.PetOwner)
             {
                 return NotFound();
-            } 
-
-            user.IsActive = false;
-
-            var pets = await _db.Pets.Where(p => p.UserId == id).ToListAsync();
-            foreach (var pet in pets)
-            {
-                pet.IsArchived = true;
             }
 
-            _db.Users.Update(user);
-            _db.Pets.UpdateRange(pets);
+            // Check for active appointments
+            bool hasActiveAppointments =
+                await _db.Appointments.AnyAsync(a =>
+                    a.UserId == id &&
+                    (
+                        a.BookingStatus == "Pending" ||
+                        a.BookingStatus == "Confirmed" ||
+                        a.BookingStatus == "In Progress"
+                    ));
+
+            if (hasActiveAppointments)
+            {
+                TempData["Error"] =
+                    "Cannot deactivate a customer with active appointments.";
+
+                return RedirectToAction("Index");
+            }
+
+            // Deactivate account without archiving pets
+            user.IsActive = false;
+
             await _db.SaveChangesAsync();
+
+            TempData["Success"] =
+                "Customer account deactivated successfully.";
+
             return RedirectToAction("Index");
         }
     }

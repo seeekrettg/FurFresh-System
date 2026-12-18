@@ -1,7 +1,20 @@
 ﻿@{
-    var morningSlots = new[] { "08:00 AM", "09:00 AM", "10:00 AM", "11:00 AM" };
-    var afternoonSlots = new[] { "01:00 PM", "02:00 PM", "03:00 PM", "04:00 PM", "05:00 PM", "06:00 PM" };
-    var unavailable = new HashSet<string> { "11:00 AM", "05:00 PM" };
+    var morningSlots = new[]
+ {
+    "09:00 AM",
+    "10:00 AM",
+    "11:00 AM"
+};
+
+    var afternoonSlots = new[]
+    {
+    "12:00 PM",
+    "01:00 PM",
+    "02:00 PM",
+    "03:00 PM",
+    "04:00 PM",
+    "05:00 PM"
+};
 }
 
 <dialog id="rescheduleModal" class="ff-modal ff-modal--lg">
@@ -16,7 +29,7 @@
     <form asp-controller="Portal" asp-action="RescheduleBooking" method="post" class="portal-stack">
         @Html.AntiForgeryToken()
         <input type="hidden" name="BookingId" data-rs-id />
-        <input type="hidden" name="NewDate" value="2026-12-15" data-rs-date />
+        <input type="hidden" name="NewDate" value="" data-rs-date />
 
         <div class="ff-modal__mint">
             <strong data-rs-pet>Pepper • Cat / Persian / Small</strong>
@@ -42,9 +55,11 @@
                 <div class="ff-slot-grid">
                     @foreach (var slot in morningSlots)
                     {
-                        var isOff = unavailable.Contains(slot);
-                        <label class="ff-slot @(isOff ? "is-unavailable" : "")">
-                            <input type="radio" name="NewTimeSlot" value="@slot" disabled="@isOff" checked="@(slot == "10:00 AM")" required />
+                        <label class="ff-slot">
+                            <input type="radio"
+                                   name="NewTimeSlot"
+                                   value="@slot"
+                                   required />
                             <span>@slot</span>
                         </label>
                     }
@@ -53,9 +68,11 @@
                 <div class="ff-slot-grid">
                     @foreach (var slot in afternoonSlots)
                     {
-                        var isOff = unavailable.Contains(slot);
-                        <label class="ff-slot @(isOff ? "is-unavailable" : "")">
-                            <input type="radio" name="NewTimeSlot" value="@slot" disabled="@isOff" required />
+                        <label class="ff-slot">
+                            <input type="radio"
+                                   name="NewTimeSlot"
+                                   value="@slot"
+                                   required />
                             <span>@slot</span>
                         </label>
                     }
@@ -65,8 +82,13 @@
 
         <div class="portal-field">
             <label class="portal-label" for="reschedNote">Note (optional)</label>
-            <textarea id="reschedNote" name="Note" rows="2" class="form-control portal-input" placeholder="Anything we should know about the new schedule?"></textarea>
-        </div>
+            <textarea id="reschedNote"
+                      name="Note"
+                      rows="2"
+                      maxlength="500"
+                      class="form-control portal-input"
+                      placeholder="Anything we should know about the new schedule?"></textarea>
+        </div>  
 
         <div class="ff-modal__foot">
             <button type="button" class="btn portal-btn-small" data-close-modal>Keep Current Schedule</button>

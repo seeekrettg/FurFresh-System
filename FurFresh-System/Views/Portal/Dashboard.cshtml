@@ -2,7 +2,7 @@
     Layout = "~/Views/Shared/_PortalLayout.cshtml";
     ViewData["Title"] = "Dashboard";
 
-    var displayName = ViewBag.CustomerName as string ?? "Theresa Gilliam";
+    var displayName = ViewBag.CustomerName as string ?? "Customer";
 
     // Preview toggles: replace with ViewModel properties later.
     var hasData = true;
@@ -24,7 +24,7 @@
 
 <header class="portal-header">
     <div>
-        <h1 class="portal-title">Welcome back, @displayName!</h1>
+        <h1 class="portal-title">Welcome back, @User.Identity?.Name!</h1>   
         <p class="portal-subtitle">Fresh, gentle grooming for your furry friends.</p>
     </div>
     <a class="btn portal-btn" asp-controller="Portal" asp-action="BookAppointment">Book Appointment</a>

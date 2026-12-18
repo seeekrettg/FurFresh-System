@@ -42,16 +42,18 @@ namespace FurFresh_System.Controllers
             bool emailExists = await _db.Users.AnyAsync(u => u.Email == email);
             if (emailExists)
             {
+                ViewData["EmailExists"] = true;
                 ModelState.AddModelError("Email", "Email is already registered.");
                 return View(vm);
             }
 
             var user = new User
             {
-                FullName = vm.FullName.Trim(),
+                FullName = $"{vm.FirstName.Trim()} {vm.LastName.Trim()}",
                 Email = email,
-                ContactNumber = vm.ContactNumber.Trim(),
-                UserRole = Roles.PetOwner
+                ContactNumber = vm.PhoneNumber.Trim(),
+                UserRole = Roles.PetOwner,
+                IsActive = true
             };
 
             user.PasswordHash = _hasher.HashPassword(user, vm.Password);
@@ -59,7 +61,9 @@ namespace FurFresh_System.Controllers
             _db.Users.Add(user);
             await _db.SaveChangesAsync();
 
-            return RedirectToAction("Index", "Home");
+            TempData["Success"] = "Registration successful. Please log in.";
+
+            return RedirectToAction("Login", "Account");
         }
 
         [HttpGet]
@@ -103,11 +107,28 @@ namespace FurFresh_System.Controllers
 
             var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
 
+            var authProperties = new AuthenticationProperties
+            {
+                IsPersistent = vm.RememberMe,
+
+                ExpiresUtc = vm.RememberMe
+                  ? DateTimeOffset.UtcNow.AddDays(7)
+                  : DateTimeOffset.UtcNow.AddHours(2),
+
+                AllowRefresh = true
+            };
+
             await HttpContext.SignInAsync(
                 CookieAuthenticationDefaults.AuthenticationScheme,
-                new ClaimsPrincipal(identity));
+                new ClaimsPrincipal(identity),
+                authProperties);
 
-            return RedirectToAction("Index", "Home");
+            if (user.UserRole == Roles.Admin)
+            {
+                return RedirectToAction("Index", "Admin");
+            }
+
+            return RedirectToAction("Dashboard", "Portal");
         }
 
         [Authorize]

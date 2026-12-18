@@ -8,14 +8,19 @@ namespace FurFresh_System.ViewModels
 
         [Required(ErrorMessage = "Full name is required.")]
         [StringLength(100)]
+        [Display(Name = "Full Name")]
         public string FullName { get; set; } = "";
 
         [Required(ErrorMessage = "Email is required.")]
-        [EmailAddress(ErrorMessage = "Enter a valid email.")]
+        [EmailAddress(ErrorMessage = "Invalid email address.")]
+        [StringLength(150)]
         public string Email { get; set; } = "";
 
-        [Required(ErrorMessage = "Contact number is required.")]
-        [RegularExpression(@"^(09|\+639)\d{9}$", ErrorMessage = "Enter a valid mobile number, like 09171234567 or +639171234567.")]
+        [Required(ErrorMessage = "Phone number is required.")]
+        [RegularExpression(
+            @"^(09|\+639)\d{9}$",
+            ErrorMessage = "Enter a valid Philippine phone number.")]
+        [Display(Name = "Phone Number")]
         public string ContactNumber { get; set; } = "";
     }
 }

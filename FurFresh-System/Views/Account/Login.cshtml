@@ -38,6 +38,12 @@
                 <p class="auth-subtitle">Please enter your details.</p>
 
                 <form class="auth-form" asp-controller="Account" asp-action="Login" method="post" novalidate>
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success" role="alert">
+                            @TempData["Success"]
+                        </div>
+                    }
                     @Html.AntiForgeryToken()
 
                     <div class="auth-alert-slot">
@@ -65,7 +71,7 @@
                             <input class="form-check-input" asp-for="RememberMe" />
                             <label class="form-check-label" asp-for="RememberMe">Remember me</label>
                         </div>
-                        <a class="auth-forgot" asp-controller="Account" asp-action="ForgotPassword">Forgot password?</a>
+                        <a class="auth-forgot" asp-controller="Account" asp-action="ForgotPassword">Forgot password?</a> 
                     </div>
 
                     <button type="submit" class="btn auth-submit">Log in</button>
@@ -82,14 +88,38 @@
         </div>
     </main>
 
+    
     <script>
-        document.querySelectorAll('[data-auth-toggle]').forEach(function(button) {
-            button.addEventListener('click', function() {
-                var input = document.getElementById(button.dataset.authToggle);
+        document.querySelectorAll('[data-auth-toggle]').forEach(function (button) {
+
+            if (!(button instanceof HTMLElement)) {
+                return;
+            }
+
+            button.addEventListener('click', function () {
+
+                var targetId = button.dataset.authToggle;
+
+                if (!targetId) {
+                    return;
+                }
+
+                var input = document.getElementById(targetId);
+
+                if (!(input instanceof HTMLInputElement)) {
+                    return;
+                }
+
                 var show = input.type === 'password';
+
                 input.type = show ? 'text' : 'password';
+
                 button.textContent = show ? 'Hide' : 'Show';
-                button.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+
+                button.setAttribute(
+                    'aria-label',
+                    show ? 'Hide password' : 'Show password'
+                );
             });
         });
     </script>

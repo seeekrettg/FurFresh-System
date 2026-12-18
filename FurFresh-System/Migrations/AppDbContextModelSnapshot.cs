@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261213121904_SetUserIsActiveDefault";
+    public override string LastMigrationId => "20261218021001_AddAppointmentRescheduling";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -38,6 +38,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("AdminRemarks")
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<decimal?>("BookedPrice")
+                    .HasColumnType("decimal(10,2)");
+
                 b.Property<DateTime>("BookingDate")
                     .HasColumnType("datetime2");
 
@@ -49,6 +52,17 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<TimeSpan>("BookingTime")
                     .HasColumnType("time");
 
+                b.Property<string>("CancellationDetails")
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
+
+                b.Property<string>("CancellationReason")
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
+
+                b.Property<DateTime?>("CancelledAt")
+                    .HasColumnType("datetime2");
+
                 b.Property<string>("PaymentProofUrl")
                     .HasColumnType("nvarchar(max)");
 
@@ -59,6 +73,13 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasMaxLength(30)
                     .HasColumnType("nvarchar(30)");
+
+                b.Property<string>("RescheduleNote")
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
+
+                b.Property<DateTime?>("RescheduledAt")
+                    .HasColumnType("datetime2");
 
                 b.Property<int>("ServiceId")
                     .HasColumnType("int");
@@ -75,6 +96,79 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("UserId");
 
                 b.ToTable("Appointments");
+            });
+
+        modelBuilder.Entity("FurFresh_System.Models.AppointmentAddOn", b =>
+            {
+                var appointmentAddOnId = b.Property<int>("AppointmentAddOnId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(appointmentAddOnId);
+
+                b.Property<string>("AddOnName")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
+
+                b.Property<int>("AppointmentId")
+                    .HasColumnType("int");
+
+                b.Property<decimal>("BookedPrice")
+                    .HasColumnType("decimal(10,2)");
+
+                b.Property<int>("ServiceId")
+                    .HasColumnType("int");
+
+                b.HasKey("AppointmentAddOnId");
+
+                b.HasIndex("ServiceId");
+
+                b.HasIndex("AppointmentId", "ServiceId")
+                    .IsUnique();
+
+                b.ToTable("AppointmentAddOns");
+            });
+
+        modelBuilder.Entity("FurFresh_System.Models.GroomingHistory", b =>
+            {
+                var groomingHistoryId = b.Property<int>("GroomingHistoryId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(groomingHistoryId);
+
+                b.Property<int>("AppointmentId")
+                    .HasColumnType("int");
+
+                b.Property<int>("PetId")
+                    .HasColumnType("int");
+
+                b.Property<int>("ServiceId")
+                    .HasColumnType("int");
+
+                b.Property<DateTime>("SessionDate")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("StaffNotes")
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasMaxLength(20)
+                    .HasColumnType("nvarchar(20)");
+
+                b.HasKey("GroomingHistoryId");
+
+                b.HasIndex("AppointmentId")
+                    .IsUnique();
+
+                b.HasIndex("PetId");
+
+                b.HasIndex("ServiceId");
+
+                b.ToTable("GroomingHistories");
             });
 
         modelBuilder.Entity("FurFresh_System.Models.Pet", b =>
@@ -105,6 +199,11 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasMaxLength(100)
                     .HasColumnType("nvarchar(100)");
+
+                b.Property<string>("PetType")
+                    .IsRequired()
+                    .HasMaxLength(10)
+                    .HasColumnType("nvarchar(10)");
 
                 b.Property<int>("UserId")
                     .HasColumnType("int");
@@ -168,6 +267,11 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<bool>("IsActive")
                     .HasColumnType("bit");
 
+                b.Property<string>("PetType")
+                    .IsRequired()
+                    .HasMaxLength(10)
+                    .HasColumnType("nvarchar(10)");
+
                 b.Property<decimal>("ServiceFee")
                     .HasColumnType("decimal(10,2)");
 
@@ -176,9 +280,41 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(100)
                     .HasColumnType("nvarchar(100)");
 
+                b.Property<string>("ServiceType")
+                    .IsRequired()
+                    .HasMaxLength(20)
+                    .HasColumnType("nvarchar(20)");
+
                 b.HasKey("ServiceId");
 
                 b.ToTable("GroomingServices");
+            });
+
+        modelBuilder.Entity("GroomingServicePrice", b =>
+            {
+                var priceId = b.Property<int>("PriceId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(priceId);
+
+                b.Property<string>("PetSize")
+                    .IsRequired()
+                    .HasMaxLength(20)
+                    .HasColumnType("nvarchar(20)");
+
+                b.Property<decimal>("Price")
+                    .HasColumnType("decimal(10,2)");
+
+                b.Property<int>("ServiceId")
+                    .HasColumnType("int");
+
+                b.HasKey("PriceId");
+
+                b.HasIndex("ServiceId", "PetSize")
+                    .IsUnique();
+
+                b.ToTable("GroomingServicePrices");
             });
 
         modelBuilder.Entity("Appointment", b =>
@@ -202,6 +338,50 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
             });
 
+        modelBuilder.Entity("FurFresh_System.Models.AppointmentAddOn", b =>
+            {
+                b.HasOne("Appointment", "Appointment")
+                    .WithMany()
+                    .HasForeignKey("AppointmentId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("GroomingService", "GroomingService")
+                    .WithMany()
+                    .HasForeignKey("ServiceId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Appointment");
+
+                b.Navigation("GroomingService");
+            });
+
+        modelBuilder.Entity("FurFresh_System.Models.GroomingHistory", b =>
+            {
+                b.HasOne("Appointment", null)
+                    .WithMany()
+                    .HasForeignKey("AppointmentId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("FurFresh_System.Models.Pet", "Pet")
+                    .WithMany()
+                    .HasForeignKey("PetId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("GroomingService", "Service")
+                    .WithMany()
+                    .HasForeignKey("ServiceId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Pet");
+
+                b.Navigation("Service");
+            });
+
         modelBuilder.Entity("FurFresh_System.Models.Pet", b =>
             {
                 b.HasOne("FurFresh_System.Models.User", "User")
@@ -213,9 +393,22 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("User");
             });
 
+        modelBuilder.Entity("GroomingServicePrice", b =>
+            {
+                b.HasOne("GroomingService", "GroomingService")
+                    .WithMany("Prices")
+                    .HasForeignKey("ServiceId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("GroomingService");
+            });
+
         modelBuilder.Entity("GroomingService", b =>
             {
                 b.Navigation("Appointments");
+
+                b.Navigation("Prices");
             });
 #pragma warning restore 612, 618
     }

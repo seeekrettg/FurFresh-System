@@ -31,14 +31,47 @@ namespace FurFresh_System.Controllers
             return pet;
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? petName, string? breed, string? size, string? customerName)
         {
-            var pets = await _db.Pets
-                .Where(p => !p.IsArchived && (isAdmin || p.UserId == CurrentUserId))
-                .OrderBy(p => p.PetName)
-                .ToListAsync();
+            var query = _db.Pets
+                .Include(p => p.User)
+                .Where(p => !p.IsArchived);
+
+            // Ownership first: owners only see their own pets
+            if (!isAdmin)
+            {
+                query = query.Where(p => p.UserId == CurrentUserId);
+            }
+
+            if (!string.IsNullOrWhiteSpace(petName))
+            {
+                query = query.Where(p => p.PetName.Contains(petName.Trim()));
+            }
+
+            if (!string.IsNullOrWhiteSpace(breed))
+            {
+                query = query.Where(p => p.Breed.Contains(breed.Trim()));
+            }
+
+            if (!string.IsNullOrWhiteSpace(size))
+            {
+                query = query.Where(p => p.PetSize == size.Trim());
+            }
+
+            if (isAdmin && !string.IsNullOrWhiteSpace(customerName))
+            {
+                query = query.Where(p => p.User!.FullName.Contains(customerName.Trim()));
+            }
+
+            ViewData["PetName"] = petName;
+            ViewData["Breed"] = breed;
+            ViewData["Size"] = size;
+            ViewData["CustomerName"] = customerName;
+
+            var pets = await query.OrderBy(p => p.PetName).ToListAsync();
             return View(pets);
         }
+
         [Authorize(Roles = "PetOwner")]
         [HttpGet]
         public IActionResult Create()
@@ -51,23 +84,34 @@ namespace FurFresh_System.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(PetViewModel vm)
         {
+            // Validate submitted information
             if (!ModelState.IsValid)
             {
-                return View(vm);
+                TempData["Error"] = string.Join(" ",
+                    ModelState.Values
+                        .SelectMany(v => v.Errors)
+                        .Select(e => e.ErrorMessage));
+
+                return RedirectToAction("Pets", "Portal");
             }
 
+            // Create the pet record
             var pet = new Pet
             {
                 UserId = CurrentUserId,
                 PetName = vm.PetName.Trim(),
+                PetType = vm.PetType,
                 Breed = vm.PetBreed.Trim(),
                 PetSize = vm.PetSize.Trim(),
-
                 GroomingNotes = vm.GroomingNotes?.Trim(),
+                IsArchived = false
             };
             await _db.Pets.AddAsync(pet);
             await _db.SaveChangesAsync();
-            return RedirectToAction("Index");
+
+            TempData["Success"] = "Pet registered successfully.";
+
+            return RedirectToAction("Pets", "Portal");
         }
 
         public async Task<IActionResult> Details(int PetId)
@@ -92,12 +136,14 @@ namespace FurFresh_System.Controllers
             {
                 PetId = pet.PetId,
                 PetName = pet.PetName,
+                PetType = pet.PetType,
                 PetBreed = pet.Breed,
                 PetSize = pet.PetSize,
                 GroomingNotes = pet.GroomingNotes
             };
             return View(vm);
         }
+
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -107,38 +153,94 @@ namespace FurFresh_System.Controllers
             {
                 return BadRequest();
             }
+
             var pet = await GetOwnedPet(PetId);
+
             if (pet == null)
             {
                 return NotFound();
             }
+
             if (!ModelState.IsValid)
             {
-                return View(vm);
+                TempData["Error"] = string.Join(" ",
+                    ModelState.Values
+                        .SelectMany(v => v.Errors)
+                        .Select(e => e.ErrorMessage));
+
+                if (User.IsInRole("PetOwner"))
+                {
+                    return RedirectToAction("Pets", "Portal");
+                }
+
+                return RedirectToAction("Index");
             }
+
             pet.PetName = vm.PetName.Trim();
+            pet.PetType = vm.PetType;
             pet.Breed = vm.PetBreed.Trim();
             pet.PetSize = vm.PetSize.Trim();
             pet.GroomingNotes = vm.GroomingNotes?.Trim();
-            _db.Pets.Update(pet);
+
             await _db.SaveChangesAsync();
+
+            TempData["Success"] = "Pet details updated successfully.";
+
+            if (User.IsInRole("PetOwner"))
+            {
+                return RedirectToAction("Pets", "Portal");
+            }
+
             return RedirectToAction("Index");
         }
+
+
 
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int PetId)
         {
             var pet = await GetOwnedPet(PetId);
+
             if (pet == null)
             {
                 return NotFound();
             }
+
+            bool hasActiveAppointments =
+                await _db.Appointments.AnyAsync(a =>
+                    a.PetId == PetId &&
+                    (a.BookingStatus == "Pending" ||
+                     a.BookingStatus == "Confirmed" ||
+                     a.BookingStatus == "In Progress"));
+
+            if (hasActiveAppointments)
+            {
+                TempData["Error"] =
+                    "Cannot archive a pet with active appointments.";
+
+            if (User.IsInRole("PetOwner"))
+                {
+                    return RedirectToAction("Pets", "Portal");
+                }
+
+                return RedirectToAction(nameof(Index));
+            }
+
             pet.IsArchived = true;
-            _db.Pets.Update(pet);
+
             await _db.SaveChangesAsync();
-            return RedirectToAction("Index");
+
+            TempData["Success"] = "Pet archived successfully.";
+
+            if (User.IsInRole("PetOwner"))
+            {
+                return RedirectToAction("Pets", "Portal");
+            }
+
+            return RedirectToAction(nameof(Index));
         }
+
 
     }
 }

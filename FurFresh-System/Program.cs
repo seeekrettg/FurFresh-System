@@ -11,6 +11,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddSingleton<DashboardChanges>();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(
@@ -88,6 +89,21 @@ app.UseRouting();
 
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.Use(async (context, next) =>
+{
+    if (HttpMethods.IsPost(context.Request.Method))
+    {
+        var changes = context.RequestServices.GetRequiredService<DashboardChanges>();
+        context.Response.OnCompleted(() =>
+        {
+            if (context.Response.StatusCode is >= 200 and < 400)
+                changes.Notify();
+            return Task.CompletedTask;
+        });
+    }
+    await next();
+});
 
 app.MapStaticAssets();
 

@@ -14,6 +14,7 @@ namespace FurFresh_System.Data
         public DbSet<User> Users { get; set; }
 
         public DbSet<Pet> Pets { get; set; }
+        public DbSet<Groomer> Groomers { get; set; }
 
         public DbSet<GroomingService> GroomingServices { get; set; }
 
@@ -27,6 +28,9 @@ namespace FurFresh_System.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Groomer>()
+                .HasIndex(g => g.Name).IsUnique().HasFilter("[IsActive] = 1");
 
             // USER
             modelBuilder.Entity<User>()

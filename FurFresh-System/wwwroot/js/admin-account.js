@@ -1,27 +1,19 @@
-﻿(() => {
+(() => {
     const byId = id => document.getElementById(id);
     const dialog = byId('accountDialog');
     const confirmation = byId('accountConfirm');
     const form = byId('accountForm');
-    const fields = [...form.querySelectorAll('input')];
+    const fields = [...form.querySelectorAll('input[required]')];
     const toggles = form.querySelectorAll('[aria-controls]');
     const password = byId('adminPassword');
     const repeat = byId('adminRepeat');
     const error = byId('accountError');
     const confirmButton = byId('confirmSubmit');
-    const previewButton = byId('previewAccount');
-    const previewSuccess = byId('previewSuccess');
-    let noticeTimer;
-
-    previewButton?.addEventListener('click', () => {
-        previewSuccess.hidden = true;
-        dialog.showModal();
-    });
-
-    // Frontend mock only. Replace with the admin API when available.
-    async function mockCreateAdmin(email) {
-        await new Promise(resolve => setTimeout(resolve, 900));
-        return email.toLowerCase() !== 'taken@example.com';
+    async function submitForm(target) {
+        const response = await fetch(target.action, { method: 'POST', body: new FormData(target) });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || 'Please try again.');
+        return result;
     }
 
     function validationMessage(field) {
@@ -112,10 +104,10 @@
         setBusy(true);
         let failure = '';
         try {
-            if (!await mockCreateAdmin(byId('adminEmail').value))
-                failure = 'This email address is already in use. Try another address.';
-        } catch {
-            failure = 'Could not create the account. Please try again.';
+            const result = await submitForm(form);
+            if (!result.success) failure = 'Could not confirm account creation.';
+        } catch (err) {
+            failure = err instanceof SyntaxError ? 'Refresh the page and try again.' : err.message;
         } finally {
             setBusy(false);
             confirmation.close();
@@ -127,15 +119,6 @@
         }
         clearForm();
         dialog.close();
-        const message = 'Preview successful. No admin account was saved.';
-        if (previewSuccess) {
-            clearTimeout(noticeTimer);
-            previewSuccess.hidden = false;
-            previewSuccess.textContent = message;
-            noticeTimer = setTimeout(() => { previewSuccess.hidden = true; }, 3200);
-        } else {
-            byId('toastContainer').setAttribute('role', 'status');
-            showToast(message);
-        }
+        showToast('Admin account created.');
     };
 })();

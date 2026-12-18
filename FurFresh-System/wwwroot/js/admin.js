@@ -196,7 +196,18 @@ const state = {
 };
 
 // DATABASE CONNECTION
-async function loadDashboardData() {
+let dashboardRequest = 0;
+let groomerRecords = [];
+let savingGroomer = false;
+const syncLabel = document.getElementById('dashboardSync');
+function canRefresh() {
+    return !document.hidden && !savingGroomer &&
+        !document.querySelector('dialog[open], [id$="Modal"].position-fixed:not(.d-none), .groomer-row input:not([readonly])') &&
+        !document.getElementById('newGroomerName')?.value;
+}
+
+async function loadDashboardData(background = false) {
+    const request = ++dashboardRequest;
     try {
         const response = await fetch('/Admin/GetDashboardData', {
             cache: 'no-store'
@@ -207,6 +218,12 @@ async function loadDashboardData() {
         }
 
         const data = await response.json();
+        if (request !== dashboardRequest || (background && !canRefresh())) return;
+        const localBookings = state.bookings.filter(b => b.localOnly);
+        const localCustomers = state.customers.filter(c => c.localOnly);
+        groomerRecords = data.groomers;
+        state.groomers = groomerRecords.map(g => g.name);
+        if (!state.groomers.includes(state.calendarGroomer)) state.calendarGroomer = 'All Groomers';
 
         state.bookings = data.bookings.map(b => ({
             ...b,
@@ -219,7 +236,7 @@ async function loadDashboardData() {
                     ? 'Unverified'
                     : 'Not Verified',
 
-            depositAmount: 0,
+            depositAmount: Number.isFinite(b.totalAmount) ? Math.min(150, b.totalAmount) : null,
             depositPaid: 0,
             balancePaid: 0
         }));
@@ -258,12 +275,25 @@ async function loadDashboardData() {
             ).length
         }));
 
-        state.activityLog = [];
+        state.bookings.unshift(...localBookings);
+        state.customers.push(...localCustomers);
+        for (const owner of state.customers.filter(c => !c.localOnly)) {
+            const extraPets = localBookings.filter(b => b.ownerId === owner.id && b.localPet);
+            for (const b of extraPets) {
+                if (!owner.pets.some(p => p.name === b.localPet.name)) owner.pets.push(b.localPet);
+            }
+        }
 
         renderActiveTab();
+        syncLabel.textContent = 'Updated ' + new Date().toLocaleTimeString();
+        refreshPending = false;
 
     } catch (error) {
+        if (request !== dashboardRequest) return;
         console.error(error);
+        syncLabel.textContent = 'Update failed · retrying';
+        refreshPending = true;
+        if (background) return;
 
         document.getElementById('tabContent').textContent =
             'Unable to load database records. Please refresh the page.';
@@ -436,9 +466,7 @@ function renderDashboardView() {
     const completedCount = todayBookings.filter(b => b.status === 'Completed').length;
     const pendingCount = todayBookings.filter(b => b.status === 'Pending').length;
     const estRevenue = todayBookings.reduce((sum, b) => sum + (b.status !== 'Cancelled' ? getBookingTotalAmount(b) : 0), 0);
-    const activeTodayBookings = todayBookings.filter(b => b.status !== 'Cancelled');
-    const paymentsReceived = activeTodayBookings.reduce((sum, b) => sum + getTotalPaidAmount(b), 0);
-    const balanceDue = activeTodayBookings.reduce((sum, b) => sum + getBookingBalanceDue(b), 0);
+    const verifiedToday = todayBookings.filter(b => b.paymentVerified && b.status !== 'Cancelled').length;
     const popularServices = getMonthlyPopularServices();
 
     return `
@@ -477,8 +505,8 @@ function renderDashboardView() {
               </div>
 
               <div class="d-flex flex-wrap align-items-center justify-content-between ff-gap-8 ff-radius-12 ff-bg-slate-50 ff-px-12 ff-py-8 ff-fs-11 ff-text-muted ff-mb-12">
-               <span>Payments received: Not recorded</span><strong class="ff-text-ink">₱${paymentsReceived.toLocaleString()}</strong></span>
-                <span>Balance due: Not recorded</span><strong class="ff-text-ink">₱${balanceDue.toLocaleString()}</strong></span>
+                <span>Today’s appointments with verified deposits</span>
+                <strong class="ff-text-ink">${verifiedToday}</strong>
               </div>
 
               <div class="d-flex align-items-center justify-content-between ff-fs-12 ff-text-muted ff-pt-10 ff-border-top ff-border-line">
@@ -505,7 +533,7 @@ function renderDashboardView() {
                   <div class="d-flex align-items-center justify-content-between ff-gap-12 ff-bg-amber-50-a70 ff-border ff-border-amber-200-a80 ff-radius-12 ff-px-14 ff-py-10">
                     <div class="ff-min-w-0px">
                       <p class="ff-fs-14 ff-weight-semibold ff-text-ink text-truncate">${escapeHTML(b.petName)} <span class="ff-weight-normal ff-text-muted">(${escapeHTML(b.ownerName)})</span></p>
-                      <p class="ff-fs-12 ff-text-muted ff-tabular-nums">${escapeHTML(b.time)} • ₱${b.depositAmount} Ref #${escapeHTML(String(b.receiptRef || '').slice(0, 4))}...</p>
+                      <p class="ff-fs-12 ff-text-muted ff-tabular-nums">${escapeHTML(b.date)} · ${escapeHTML(b.time)} · Ref #${escapeHTML(String(b.receiptRef || '').slice(0, 4))}…</p>
                     </div>
                     <button onclick="openReceiptModal('${b.id}')" class="flex-shrink-0 ff-bg-white ff-hover-bg-amber-100 ff-text-amber-900 ff-border ff-border-amber-300 ff-weight-semibold ff-fs-12 ff-px-14 ff-py-6 ff-radius-999 ff-shadow-xs ff-transition-colors">
                       Verify Receipt
@@ -515,8 +543,7 @@ function renderDashboardView() {
               </div>
 
               <div class="d-flex align-items-center justify-content-between ff-fs-12 ff-text-muted ff-pt-10 ff-border-top ff-border-line">
-                <span>50% deposit policy for slot reservations</span>
-                <span class="ff-weight-semibold ff-text-ink">Admin workspace</span>
+                <span>Includes pending bookings for all dates.</span>
               </div>
             </div>
           </div>
@@ -671,7 +698,8 @@ function renderBookingsView() {
         'Completed',
         'Cancelled'
     ];
-    const baseList = getFilteredBookings();
+    const baseList = getFilteredBookings().filter(b =>
+        !state.historyPet || b.petId === state.historyPet.id);
     const today = getTodayDateKey();
     const weekStart = new Date();
     weekStart.setDate(weekStart.getDate() - weekStart.getDay());
@@ -694,6 +722,11 @@ function renderBookingsView() {
 
     return `
         <div class="ff-space-y-20 fade-in">
+          ${state.historyPet ? `<div class="owner-actions">
+            <strong>Booking history · ${escapeHTML(state.historyPet.name)}</strong>
+            <button type="button" onclick="switchTab('bookings')">Show all bookings</button>
+            <button type="button" onclick="switchTab('customers')">Back to customers</button>
+          </div>` : ''}
           <div class="ff-bg-white ff-radius-16 ff-border ff-border-line ff-p-16 ff-sm-p-20 ff-shadow-xs d-flex flex-column flex-md-row align-items-md-center justify-content-between ff-gap-16">
             <div class="d-flex flex-wrap align-items-center ff-gap-8">
               ${statuses.map(st => {
@@ -1076,7 +1109,6 @@ function renderCustomersView() {
             .filter(b => b.ownerId === selected.id)
             .sort((a, b) => getBookingDateTime(b).localeCompare(getBookingDateTime(a)))
         : [];
-    const primaryPet = selected && Array.isArray(selected.pets) && selected.pets.length > 0 ? selected.pets[0] : null;
     const customerEmptyMessage = state.customers.length === 0
         ? 'No customers yet.'
         : 'No matching pet owners found.';
@@ -1143,18 +1175,20 @@ function renderCustomersView() {
               </div>
             ` : `
               <div class="ff-bg-white ff-radius-16 ff-border ff-border-line ff-p-20 ff-sm-p-24 ff-shadow-xs">
-                <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between ff-gap-12 ff-pb-16 ff-border-bottom ff-border-line">
-                  <div>
+                <div class="d-flex flex-column flex-wrap align-items-sm-center justify-content-between ff-gap-12 ff-pb-16 ff-border-bottom ff-border-line">
+                  <div style="min-width:0;overflow-wrap:anywhere">
                     <span class="ff-fs-11 ff-weight-semibold text-uppercase ff-tracking-0p05em ff-text-primary">Owner Profile • ${escapeHTML(selected.id)}</span>
                     <h3 class="ff-fs-18 ff-weight-bold ff-text-ink">${escapeHTML(selected.name)}</h3>
                     <p class="ff-fs-12 ff-text-muted ff-mt-2 ff-tabular-nums">${escapeHTML(selected.phone || '—')}${selected.email ? ` • ${escapeHTML(selected.email)}` : ''}</p>
                   </div>
-                  <button onclick="openNewBookingModal('01:00 PM', state.groomers[0] || '', '${getTodayDateKey()}', '${escapeHTML(selected.name)}', '${escapeHTML(selected.phone || '')}', '${primaryPet ? escapeHTML(primaryPet.name) : ''}', '${primaryPet ? escapeHTML(primaryPet.breed) : ''}')" class="align-self-start align-self-sm-auto ff-px-16 ff-py-8 ff-radius-999 ff-bg-primary ff-hover-bg-blue-hover ff-text-white ff-fs-12 ff-weight-semibold">
+                  <div class="owner-actions">
+                  <button type="button" class="primary" onclick="bookForOwner('${selected.id}')">
                     + Book
                   </button>
-                  <button type="button" class="btn btn-outline-secondary btn-sm" onclick="changeCustomerStatus('${selected.id}', ${!selected.active})">
+                  <button type="button" class="${selected.active ? 'danger' : ''}" onclick="changeCustomerStatus('${selected.id}', ${!selected.active})">
                     ${selected.active ? 'Deactivate' : 'Reactivate'}
                   </button>
+                  </div>
                 </div>
 
                 <h4 class="ff-fs-11 ff-weight-semibold text-uppercase ff-tracking-0p05em ff-text-muted ff-mt-16 ff-mb-12">Registered Pets (${(selected.pets || []).length})</h4>
@@ -1183,9 +1217,9 @@ function renderCustomersView() {
                         <span class="ff-text-muted ff-weight-medium">Vaccination Status:</span>
                         <span class="ff-px-10 ff-py-2 ff-radius-999 ff-bg-mint ff-text-green ff-weight-semibold ff-fs-11">✓ ${escapeHTML(pet.vaccines)}</span>
                       </div>
-                      <div class="d-flex flex-wrap gap-2 mt-2">
-                        <a href="/GroomingHistory?petId=${pet.id}" class="btn btn-outline-secondary btn-sm">Grooming History</a>
-                        <button type="button" class="btn btn-outline-danger btn-sm" onclick="archiveAdminPet('${pet.id}')">Archive Pet</button>
+                      <div class="owner-actions mt-2">
+                        <button type="button" onclick="showPetBookings('${selected.id}', '${pet.id}')">Grooming History</button>
+                        <button type="button" class="danger" onclick="archiveAdminPet('${pet.id}')">Archive Pet</button>
                       </div>
                     </div>
                   `).join('')}
@@ -1300,9 +1334,9 @@ function renderServicesView() {
         { key: 'XX-Large', label: 'XX-LARGE', weight: '30+KG' }
     ]) : ''}
         ${catServices.length ? renderPackageTable('Cat Grooming', catServices, [
-        { key: 'Small', label: 'SMALL', weight: '≤5KG' },
-        { key: 'Medium', label: 'MEDIUM', weight: '6–11KG' },
-        { key: 'Large', label: 'LARGE', weight: '10KG+' }
+        { key: 'Small', label: 'SMALL', weight: '≤3KG' },
+        { key: 'Medium', label: 'MEDIUM', weight: '>3–6KG' },
+        { key: 'Large', label: 'LARGE', weight: '>6KG' }
     ]) : ''}
       `;
 
@@ -1334,21 +1368,19 @@ function renderServicesView() {
             <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between ff-gap-8 ff-mb-16">
               <div>
                 <h3 class="ff-fs-16 ff-weight-bold ff-text-primary">Groomers</h3>
-                <p class="ff-fs-12 ff-text-muted ff-mt-4">Edit, add, or remove groomers. Past appointment records are kept when a groomer is removed.</p>
+                <p class="ff-fs-12 ff-text-muted ff-mt-4">Saved groomers are available for new bookings and calendar filters.</p>
               </div>
             </div>
             <div class="ff-space-y-10">
               ${state.groomers.length === 0 ? `
                 <p class="ff-fs-13 ff-text-muted">No groomers added yet.</p>
               ` : state.groomers.map((groomer, index) => `
-                <div class="d-flex flex-column flex-sm-row ff-gap-8">
-                  <input id="groomerName-${index}" value="${escapeHTML(groomer)}" maxlength="60" aria-label="Groomer ${index + 1} name"
+                <div class="groomer-row d-flex flex-column flex-sm-row ff-gap-8">
+                  <input readonly id="groomerName-${index}" value="${escapeHTML(groomer)}" maxlength="60" aria-label="Groomer ${index + 1} name"
                     class="ff-flex-fill ff-radius-12 ff-border ff-border-slate-300 ff-px-12 ff-py-8 ff-fs-14 ff-text-ink">
-                  <div class="d-flex ff-gap-8">
-                    <button type="button" onclick="updateGroomerName(${index})"
-                      class="ff-px-16 ff-py-8 ff-radius-12 ff-fs-14 ff-weight-semibold ff-bg-primary ff-hover-bg-blue-hover ff-text-white">Save Name</button>
-                    <button type="button" onclick="requestGroomerRemoval(${index})"
-                      class="ff-px-16 ff-py-8 ff-radius-12 ff-fs-14 ff-weight-semibold ff-border ff-border-slate-300 ff-text-gray ff-hover-bg-slate-100">Remove</button>
+                  <div class="owner-actions">
+                    <button type="button" onclick="editGroomer(this, ${index})">Edit</button>
+                    <button type="button" class="danger" onclick="requestGroomerRemoval(${index})">Remove</button>
                   </div>
                 </div>
               `).join('')}
@@ -1434,7 +1466,27 @@ function renderServicesView() {
       `;
 }
 
-function switchTab(tabName) {
+function showPetBookings(ownerId, petId) {
+    const pet = state.customers.find(c => c.id === ownerId)?.pets.find(p => p.id === petId);
+    if (!pet) return;
+    state.historyPet = pet;
+    state.bookingsFilter = 'All';
+    state.bookingsDateFilter = 'All Dates';
+    switchTab('bookings', true);
+    document.getElementById('tabContent').scrollIntoView({ block: 'start' });
+}
+
+function bookForOwner(id) {
+    const owner = state.customers.find(c => c.id === id);
+    const pet = owner.pets[0];
+    openNewBookingModal('01:00 PM', state.groomers[0] || '', getTodayDateKey(), owner.name, owner.phone || '', pet?.name || '', pet?.breed || '');
+    if (pet && state.groomers.length) setBookingSpecies(pet.species, pet.size);
+}
+
+function switchTab(tabName, keepHistory = false) {
+    if (!keepHistory) state.historyPet = null;
+    state.searchQuery = searchInput.value = '';
+    clearSearchBtn.classList.add('d-none');
     state.activeTab = tabName;
     document.getElementById('sidebar').classList.add('ff-sidebar-offscreen');
     document.getElementById('sidebarBackdrop').classList.add('d-none');
@@ -1556,7 +1608,45 @@ function setServicesCategory(cat) {
     renderActiveTab();
 }
 
-function updateGroomerName(index) {
+function editGroomer(button, index) {
+    const field = document.getElementById(`groomerName-${index}`);
+    const cancel = button.nextElementSibling;
+    field.readOnly = false;
+    button.textContent = 'Save changes';
+    button.classList.add('primary');
+    button.disabled = true;
+    button.onclick = () => updateGroomerName(index);
+    cancel.textContent = 'Cancel';
+    cancel.classList.remove('danger');
+    cancel.onclick = () => renderActiveTab();
+    field.oninput = () => {
+        button.disabled = !field.value.trim() || field.value.trim() === state.groomers[index];
+    };
+    field.select();
+}
+
+async function saveGroomerChange(action, values, button, message) {
+    if (savingGroomer) return false;
+    savingGroomer = true;
+    const label = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Saving…';
+    try {
+        const response = await postAdminForm('/Admin/' + action, values);
+        if (!(await response.json()).success) throw new Error('Save failed.');
+        showToast(message, 'success');
+        return true;
+    } catch (error) {
+        showToast(error.message, 'info');
+        return false;
+    } finally {
+        savingGroomer = false;
+        button.disabled = false;
+        button.textContent = label;
+    }
+}
+
+async function updateGroomerName(index) {
     const input = document.getElementById(`groomerName-${index}`);
     const name = input.value.trim();
     const previousName = state.groomers[index];
@@ -1570,17 +1660,18 @@ function updateGroomerName(index) {
     }
     if (name === previousName) return;
 
-    state.groomers[index] = name;
+    const saved = await saveGroomerChange('SaveGroomer',
+        { id: groomerRecords[index].id, previousName, name },
+        input.closest('.groomer-row').querySelector('button'), 'Groomer name saved.');
+    if (!saved) return;
     state.bookings.forEach(booking => {
         if (booking.groomer === previousName) booking.groomer = name;
     });
     if (state.calendarGroomer === previousName) state.calendarGroomer = name;
-    persistState();
-    renderActiveTab();
-    showToast('Groomer name updated.', 'success');
+    await loadDashboardData();
 }
 
-function addGroomer() {
+async function addGroomer() {
     const input = document.getElementById('newGroomerName');
     const name = input.value.trim();
     if (!name) {
@@ -1591,10 +1682,8 @@ function addGroomer() {
         showToast('A groomer with that name already exists.', 'info');
         return;
     }
-    state.groomers.push(name);
-    persistState();
-    renderActiveTab();
-    showToast('Groomer added to booking and calendar options.', 'success');
+    if (await saveGroomerChange('SaveGroomer', { name }, input.form.querySelector('button'), 'Groomer saved.'))
+        await loadDashboardData();
 }
 
 function getGroomerRemovalError(index) {
@@ -1635,7 +1724,7 @@ document.addEventListener('keydown', event => {
     }
 });
 
-function confirmGroomerRemoval() {
+async function confirmGroomerRemoval() {
     const index = state.activeGroomerRemovalIndex;
     const error = getGroomerRemovalError(index);
     if (error) {
@@ -1645,12 +1734,12 @@ function confirmGroomerRemoval() {
     }
     const name = state.groomers[index];
 
-    state.groomers.splice(index, 1);
+    if (!await saveGroomerChange('RemoveGroomer',
+        { id: groomerRecords[index].id, previousName: name },
+        document.getElementById('confirmRemoveGroomerBtn'), 'Groomer removed.')) return;
     if (state.calendarGroomer === name) state.calendarGroomer = 'All Groomers';
     cancelGroomerRemoval();
-    persistState();
-    renderActiveTab();
-    showToast(`${name} removed. Past appointment records were kept.`, 'success');
+    await loadDashboardData();
 }
 function updateServicePriceFields() {
     const category = document.getElementById('nsCategory').value;
@@ -1811,7 +1900,8 @@ function openReceiptModal(bookingId) {
 
     document.getElementById(
         'receiptAmount'
-    ).textContent = 'See uploaded receipt';
+    ).textContent = Number.isFinite(b.depositAmount) && b.depositAmount > 0
+        ? '₱' + b.depositAmount.toLocaleString() : 'Not recorded';
 
     document.getElementById(
         'receiptServiceTotal'
@@ -2184,7 +2274,14 @@ function openNewBookingModal(prefillTime = '09:00 AM', prefillGroomer = state.gr
     openModal('newBookingModal');
 }
 
-function setBookingSpecies(species) {
+function setBookingSpecies(species, preferredSize = 'Small') {
+    const size = document.getElementById('nbSize');
+    const tiers = species === 'Cat'
+        ? [['Small', '≤3 kg'], ['Medium', '>3–6 kg'], ['Large', '>6 kg']]
+        : [['Small', '≤5 kg'], ['Medium', '6–11 kg'], ['Large', '12–20 kg'], ['X-Large', '20+ kg'], ['XX-Large', '30+ kg']];
+    size.replaceChildren(...tiers.map(([key, weight]) => new Option(key + ' (' + weight + ')', key)));
+    const value = ({ XL: 'X-Large', XXL: 'XX-Large' })[preferredSize] || preferredSize;
+    if (tiers.some(([key]) => key === value)) size.value = value;
     state.bookingSpecies = species;
     document.getElementById('nbSpeciesDog').className = `ff-px-16 ff-py-8 ff-radius-999 ff-fs-12 ff-weight-bold ${species === 'Dog' ? 'ff-bg-primary ff-text-white' : 'ff-bg-slate-100 ff-text-slate-600'}`;
     document.getElementById('nbSpeciesCat').className = `ff-px-16 ff-py-8 ff-radius-999 ff-fs-12 ff-weight-bold ${species === 'Cat' ? 'ff-bg-primary ff-text-white' : 'ff-bg-slate-100 ff-text-slate-600'}`;
@@ -2563,6 +2660,7 @@ document.getElementById('newBookingForm').addEventListener('submit', function (e
     );
     if (!customer) {
         customer = {
+            localOnly: true,
             id: `CUST-${String(state.customers.length + 1).padStart(2, '0')}`,
             name: ownerName,
             email: '',
@@ -2587,6 +2685,8 @@ document.getElementById('newBookingForm').addEventListener('submit', function (e
     }
 
     state.bookings.unshift({
+        localOnly: true,
+        localPet: customer.pets.find(p => p.name === petName && !p.id),
         id: newId,
         date,
         time,
@@ -2871,7 +2971,17 @@ const searchInput = document.getElementById('globalSearchInput');
 const clearSearchBtn = document.getElementById('clearSearchBtn');
 searchInput.addEventListener('input', (e) => {
     state.searchQuery = e.target.value;
-    clearSearchBtn.classList.toggle('d-none', !state.searchQuery);
+    const searching = !!state.searchQuery.trim();
+    clearSearchBtn.classList.toggle('d-none', !searching);
+    if (searching && state.activeTab !== 'bookings') {
+        state.activeTab = 'customers';
+        state.selectedCustomerId = null;
+    }
+    if (searching && state.activeTab === 'bookings') {
+        state.historyPet = null;
+        state.bookingsFilter = 'All';
+        state.bookingsDateFilter = 'All Dates';
+    }
     renderActiveTab();
 });
 clearSearchBtn.addEventListener('click', () => {
@@ -2890,4 +3000,22 @@ document.getElementById('sidebarBackdrop').addEventListener('click', () => {
     document.getElementById('sidebarBackdrop').classList.add('d-none');
 });
 
+let refreshPending = false;
+let refreshTimer;
+function requestRefresh() {
+    refreshPending = true;
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(() => {
+        if (refreshPending && canRefresh()) loadDashboardData(true);
+    }, 250);
+}
 loadDashboardData();
+const updates = new EventSource('/Admin/DashboardEvents');
+updates.onmessage = requestRefresh;
+updates.onerror = () => { syncLabel.textContent = 'Reconnecting…'; };
+document.addEventListener('visibilitychange', requestRefresh);
+// Retry deferred changes after a modal closes. Periodically reconcile external DB edits.
+setInterval(() => {
+    if (refreshPending && canRefresh()) requestRefresh();
+}, 2000);
+setInterval(requestRefresh, 60000);

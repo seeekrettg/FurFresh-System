@@ -108,7 +108,8 @@
                 <div>
                     <h1 class="ff-fs-24 ff-leading-32px ff-weight-bold ff-text-ink ff-tracking-0p01em">
                         Welcome back, @(User.Identity?.Name ?? "Admin")!
-                    </h1>                    <p class="ff-fs-13 ff-text-muted ff-mt-2" id="currentDateLabel">December 09, 2026</p>
+                    </h1>
+                    <p class="ff-fs-13 ff-text-muted ff-mt-2"><span id="currentDateLabel"></span> · <span id="dashboardSync">Updating…</span></p>
                 </div>
 
                 <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center ff-gap-12">
@@ -152,14 +153,15 @@
                 <button onclick="closeModal('receiptModal')" class="ff-w-32px ff-h-32px ff-radius-999 ff-bg-slate-100 ff-hover-bg-slate-200 d-flex align-items-center justify-content-center ff-text-slate-600">✕</button>
             </div>
 
-            <div class="ff-py-16 ff-space-y-16">
+            <div class="receipt-layout">
+                <div class="receipt-summary">
                 <div class="ff-bg-slate-50 ff-radius-16 ff-p-14 ff-border ff-border-slate-200-a80 d-flex align-items-center justify-content-between ff-fs-14">
                     <div>
                         <p class="ff-text-slate-500 ff-fs-12">Owner & Pet</p>
                         <p class="ff-weight-semibold ff-text-slate-900" id="receiptOwnerPet">Camille Reyes • Mochi</p>
                     </div>
                     <div class="text-end">
-                        <p class="ff-text-slate-500 ff-fs-12">Deposit Amount</p>
+                        <p class="ff-text-slate-500 ff-fs-12">Required deposit</p>
                         <p class="ff-weight-bold ff-text-paid-green ff-fs-16" id="receiptAmount">₱150.00</p>
                     </div>
                 </div>
@@ -170,17 +172,13 @@
                     <div><p class="ff-text-slate-500">Balance due</p><strong id="receiptBalanceDue">₱0</strong></div>
                 </div>
 
-                <!-- Simulated Digital Receipt Preview -->
+                </div>
                 <div class="ff-radius-16 ff-border-2 ff-border-dashed ff-border-line-blue ff-bg-pale ff-p-20 text-center position-relative overflow-hidden">
                     <div class="d-inline-flex align-items-center ff-gap-6 ff-px-12 ff-py-4 ff-radius-999 ff-bg-blue-100 ff-text-blue-800 ff-fs-12 ff-weight-bold ff-mb-8">
                         GCash Express Send Receipt
                     </div>
                     <p class="ff-fs-12 ff-text-slate-500">Reference No: <span class="ff-font-mono ff-weight-semibold ff-text-slate-800" id="receiptRefNo">9028 4419 8821</span></p>
-                        <div class="mt-3 mb-3">
-
-                            <p class="fw-semibold mb-2">
-                                Uploaded Payment Proof
-                            </p>
+                        <div class="my-2">
 
                             <p id="receiptProofMissing"
                                class="text-muted small">
@@ -195,7 +193,7 @@
                                 <img id="receiptProofImage"
                                      alt="Customer payment receipt"
                                      class="img-fluid rounded border"
-                                     style="max-height: 250px; object-fit: contain;">
+                                     style="object-fit: contain;">
                             </a>
 
                         </div>

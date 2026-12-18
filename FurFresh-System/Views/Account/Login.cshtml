@@ -50,12 +50,12 @@
                 <h1 class="h2 fw-bold mb-2">Welcome back, Fur Parent!</h1>
                 <p class="text-secondary mb-4">Please enter your details.</p>
 
-                <form asp-controller="Account" asp-action="Login" method="post" novalidate>
+                <form asp-controller="Account" asp-action="Login" method="post" autocomplete="on" novalidate>
                     @Html.AntiForgeryToken()
 
                     @if (hasModelError)
                     {
-                        <div class="alert alert-danger rounded-4" role="alert" asp-validation-summary="ModelOnly"></div>
+                        <div class="alert alert-danger rounded-pill px-4 af-login-error" role="alert" asp-validation-summary="ModelOnly"></div>
                     }
 
                     <div class="mb-3">

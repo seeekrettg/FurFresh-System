@@ -1,10 +1,10 @@
-﻿@model IEnumerable<FurFresh_System.Models.Pet>
+﻿@model FurFresh_System.ViewModels.MyPetsViewModel
 
 @{
     Layout = "~/Views/Shared/_PortalLayout.cshtml";
     ViewData["Title"] = "My Pets";
 
-    var pets = Model.ToList();
+    var pets = Model.Pets;
     var hasData = pets.Any();
 }
 
@@ -278,6 +278,52 @@
         outline-offset: 2px;
     }
 
+    .portal-page .portal-two.pet-cards {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, max(420px, 50% - 12px)), 1fr));
+    }
+
+    .pet-tabs {
+        display: inline-flex;
+        align-self: flex-start;
+        padding: 4px;
+        background: #e4f2ee;
+        border-radius: 2rem;
+        max-width: 100%;
+    }
+
+    .pet-tabs a {
+        padding: .5rem clamp(.55rem, 2vw, 1rem);
+        border-radius: 2rem;
+        text-decoration: none;
+        text-align: center;
+        font-size: .875rem;
+        font-weight: 600;
+        color: var(--auth-primary);
+    }
+
+    .pet-tabs a[aria-current="page"], .pet-tabs a:hover {
+        background: var(--auth-primary);
+        color: white;
+    }
+
+    .portal-page .portal-btn-outline.btn-outline-danger {
+        --auth-primary: var(--bs-danger);
+    }
+
+    .pet-modal-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+
+    .portal-page .pet-modal-actions > .btn {
+        border-radius: 999px;
+        margin: 0;
+        min-height: 40px;
+        padding: 0.5rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
 </style>
 
 <header class="portal-header">
@@ -289,12 +335,7 @@
 </header>
 
 <div class="portal-body">
-    @if (TempData["Success"] != null)
-    {
-        <div class="alert alert-success" role="alert">
-            @TempData["Success"]
-        </div>
-    }
+    <partial name="_PortalSuccessToast" />
 
     @if (TempData["Error"] != null)
     {
@@ -302,18 +343,23 @@
             @TempData["Error"]
         </div>
     }
+    <nav class="pet-tabs mb-3" aria-label="Pet lists">
+        <a asp-action="Pets" asp-route-archived="false" aria-current="@(!Model.Archived ? "page" : null)">Active Pets (@Model.ActiveCount)</a>
+        <a asp-action="Pets" asp-route-archived="true" aria-current="@(Model.Archived ? "page" : null)">Archived Pets (@Model.ArchivedCount)</a>
+    </nav>
     @if (hasData)
     {
-        <div class="portal-section-head">
-            <h2 class="portal-section-title">Saved pets</h2>
-            <span class="portal-status">@pets.Count @(pets.Count == 1 ? "pet" : "pets")</span>
-        </div>
-        <div class="portal-two">
+        @if (Model.Archived)
+        {
+            <p class="small text-secondary">Restore a pet to book again. Only pets without booking or grooming history can be permanently deleted.</p>
+        }
+        <div class="portal-two pet-cards">
             @foreach (var pet in pets)
             {
-                <section class="portal-card portal-panel">
+                <section class="portal-card portal-panel" data-pet-id="@pet.PetId" data-name="@pet.PetName"
+                         data-breed="@pet.Breed" data-type="@pet.PetType" data-size="@pet.PetSize">
 
-                    <div class="portal-card__head portal-divider">
+                    <div class="portal-card__head portal-divider flex-wrap gap-2">
 
                         <div class="portal-pet__name">
                             <h3 class="portal-card__title portal-card__title--dark">
@@ -328,22 +374,28 @@
                             }
                         </div>
 
-                        <div class="d-flex gap-2 ms-auto align-items-center justify-content-end">
-
-                            <button type="button"
-                                    class="btn portal-btn-outline"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#editPetModal-@pet.PetId">
-                                Edit Details
-                            </button>
-
-                            <button type="button"
-                                    class="btn btn-outline-danger"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#archivePetModal-@pet.PetId">
-                                Archive
-                            </button>
-
+                        <div class="d-flex flex-wrap gap-2 ms-auto align-items-center justify-content-end">
+                            @if (Model.Archived)
+                            {
+                                <form asp-action="RestorePet" method="post" class="m-0">
+                                    <input type="hidden" name="petId" value="@pet.PetId" />
+                                    <button type="submit" class="btn portal-btn-outline">Restore</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn portal-btn-outline"
+                                        data-bs-toggle="modal" data-bs-target="#editPetModal-@pet.PetId">
+                                    Edit Details
+                                </button>
+                            }
+                            @if (!Model.Archived || Model.DeletableIds.Contains(pet.PetId))
+                            {
+                                <button type="button" class="btn portal-btn-outline btn-outline-danger"
+                                        data-bs-toggle="modal" data-bs-target="#archivePetModal-@pet.PetId">
+                                    @(Model.Archived ? "Delete Permanently" : "Archive")
+                                </button>
+                            }
                         </div>
                     </div>
 
@@ -383,11 +435,18 @@
             }
         </div>
     }
+    else if (Model.Archived)
+    {
+        <section class="portal-card portal-blank">
+            <h2 class="portal-empty__title">No archived pets</h2>
+            <p class="text-secondary small mb-0">Pets you archive will appear here.</p>
+        </section>
+    }
     else
     {
         <section class="portal-card portal-blank">
-            <h2 class="portal-empty__title">No pets added yet</h2>
-            <p class="portal-muted">Add your first pet</p>
+            <h2 class="portal-empty__title">No active pets</h2>
+            <p class="portal-muted">@(Model.ArchivedCount > 0 ? "Restore an archived pet or add a new one." : "Add your first pet")</p>
             <button type="button" class="btn portal-btn" data-bs-toggle="modal" data-bs-target="#addPetModal">+ Add pet</button>
         </section>
     }
@@ -469,7 +528,7 @@
 </div>
 
 <!-- Edit Pet Modal -->
-@foreach (var pet in pets)
+@foreach (var pet in pets.Where(p => !p.IsArchived))
 {
     <div class="modal fade"
          id="editPetModal-@pet.PetId"
@@ -592,15 +651,16 @@
                                   rows="3">@pet.GroomingNotes</textarea>
                     </div>
 
-                    <button type="submit" class="btn portal-btn">
-                        Save Changes
-                    </button>
-
-                    <button type="button"
-                            class="btn portal-btn-outline"
-                            data-bs-dismiss="modal">
-                        Cancel
-                    </button>
+                    <div class="pet-modal-actions">
+                        <button type="submit" class="btn portal-btn">
+                            Save Changes
+                        </button>
+                        <button type="button"
+                                class="btn portal-btn-outline"
+                                data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+                    </div>
 
                 </form>
             </div>
@@ -608,8 +668,8 @@
     </div>
 }
 
-<!-- Archive Pet Modal -->
-@foreach (var pet in pets)
+<!-- Archive or permanently delete a pet -->
+@foreach (var pet in pets.Where(p => !p.IsArchived || Model.DeletableIds.Contains(p.PetId)))
 {
     <div class="modal fade"
          id="archivePetModal-@pet.PetId"
@@ -620,8 +680,8 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content portal-modal">
 
-                <form asp-controller="Pet"
-                      asp-action="Delete"
+                <form asp-controller="@(Model.Archived ? "Portal" : "Pet")"
+                      asp-action="@(Model.Archived ? "DeletePetPermanently" : "Delete")"
                       method="post"
                       class="d-flex flex-column gap-3">
 
@@ -635,7 +695,7 @@
 
                         <h2 class="portal-card__title portal-card__title--dark"
                             id="archivePetTitle-@pet.PetId">
-                            Archive Pet
+                            @(Model.Archived ? "Delete Pet Permanently" : "Archive Pet")
                         </h2>
 
                         <button type="button"
@@ -647,25 +707,26 @@
                     </div>
 
                     <p>
-                        Are you sure you want to archive
+                        Are you sure you want to @(Model.Archived ? "permanently delete" : "archive")
                         <strong>@pet.PetName</strong>?
                     </p>
 
-                    <p class="portal-muted">
-                        This pet will no longer appear in your active
-                        pet list, but its previous records will be retained.
+                    <p class="text-secondary">
+                        @(Model.Archived
+                            ? "This removes the pet profile and grooming notes permanently. You cannot undo this action."
+                            : "You can restore this pet from Archived Pets. Previous records will be retained.")
                     </p>
 
-                    <button type="submit"
-                            class="btn btn-danger">
-                        Confirm Archive
-                    </button>
-
-                    <button type="button"
-                            class="btn portal-btn-outline"
-                            data-bs-dismiss="modal">
-                        Cancel
-                    </button>
+                    <div class="pet-modal-actions">
+                        <button type="submit" class="btn btn-danger">
+                            @(Model.Archived ? "Delete Permanently" : "Confirm Archive")
+                        </button>
+                        <button type="button"
+                                class="btn portal-btn-outline"
+                                data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+                    </div>
 
                 </form>
 

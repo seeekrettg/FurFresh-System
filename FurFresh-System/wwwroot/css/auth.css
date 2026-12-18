@@ -132,6 +132,23 @@
         box-shadow: 0 0 0 4px rgba(50,94,138,.15)
     }
 
+.af-login-error {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding-block: 0.5rem;
+    font-size: 15px;
+    background-color: #fff3f3;
+    border-color: #efbaba;
+    color: #922828;
+}
+
+.af-login-error ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
 .af-input--error, .input-validation-error {
     border-color: #dc2626;
     background: var(--ff-white)
@@ -168,7 +185,12 @@
 }
 
     .af-password .af-input {
-        padding-right: 56px
+        padding-right: 56px !important; /* Override Bootstrap's px-4 for the toggle. */
+    }
+
+    /* Keep only the custom reveal button in Edge. */
+    .af-password input[type="password"]::-ms-reveal {
+        display: none;
     }
 
 .af-toggle {

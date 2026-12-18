@@ -28,6 +28,77 @@ namespace FurFresh_System.Controllers
             _hasher = hasher;
         }
 
+        [HttpGet]
+        public async Task DashboardEvents([FromServices] DashboardChanges changes, CancellationToken cancellation)
+        {
+            Response.ContentType = "text/event-stream";
+            Response.Headers.CacheControl = "no-cache, no-store";
+            Response.Headers["X-Accel-Buffering"] = "no";
+            var pending = changes.Next;
+            await Response.WriteAsync("data: ready\n\n", cancellation);
+            await Response.Body.FlushAsync(cancellation);
+            while (!cancellation.IsCancellationRequested)
+            {
+                try
+                {
+                    await pending.WaitAsync(TimeSpan.FromSeconds(20), cancellation);
+                    pending = changes.Next;
+                    await Response.WriteAsync("data: changed\n\n", cancellation);
+                }
+                catch (TimeoutException)
+                {
+                    await Response.WriteAsync(": keepalive\n\n", cancellation);
+                }
+                await Response.Body.FlushAsync(cancellation);
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SaveGroomer(int? id, string? name, string? previousName)
+        {
+            name = name?.Trim();
+            if (string.IsNullOrEmpty(name) || name.Length > 60)
+                return BadRequest(new { message = "Enter a groomer name of up to 60 characters." });
+            try
+            {
+                if (id.HasValue)
+                {
+                    var updated = await _db.Groomers
+                        .Where(g => g.GroomerId == id && g.IsActive && g.Name == previousName)
+                        .ExecuteUpdateAsync(update => update.SetProperty(g => g.Name, name));
+                    if (updated == 0)
+                        return Conflict(new { message = "This groomer changed. Refresh and try again." });
+                }
+                else
+                {
+                    _db.Groomers.Add(new Groomer { Name = name });
+                    await _db.SaveChangesAsync();
+                }
+            }
+            catch (Exception ex) when (ex.GetBaseException() is Microsoft.Data.SqlClient.SqlException { Number: 2601 or 2627 })
+            {
+                return Conflict(new { message = "A groomer with this name already exists." });
+            }
+            return Json(new { success = true });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> RemoveGroomer(int id, string previousName)
+        {
+            await using var tx = await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
+            var active = _db.Groomers.Where(g => g.IsActive);
+            if (await active.CountAsync() <= 1)
+                return Conflict(new { message = "Keep at least one groomer available." });
+            var removed = await active.Where(g => g.GroomerId == id && g.Name == previousName)
+                .ExecuteUpdateAsync(update => update.SetProperty(g => g.IsActive, false));
+            if (removed == 0)
+                return Conflict(new { message = "This groomer changed. Refresh and try again." });
+            await tx.CommitAsync();
+            return Json(new { success = true });
+        }
+
         // ADMIN INDEX
         [HttpGet]
         public IActionResult Index()
@@ -541,6 +612,8 @@ namespace FurFresh_System.Controllers
 
             return Json(new
             {
+                groomers = await _db.Groomers.AsNoTracking().Where(g => g.IsActive)
+                    .OrderBy(g => g.GroomerId).Select(g => new { id = g.GroomerId, name = g.Name }).ToListAsync(),
                 bookings = bookings.Select(a => new
                 {
                     id = a.AppointmentId.ToString(),

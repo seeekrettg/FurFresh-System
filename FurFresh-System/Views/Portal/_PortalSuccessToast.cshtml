@@ -1,0 +1,47 @@
+@if (TempData["Success"] != null)
+    {
+        <div class="toast portal-success" role="status" aria-live="polite" aria-atomic="true">
+            <div class="toast-body d-flex align-items-center gap-2">
+                <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12l4 4L19 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>@TempData["Success"]</span>
+                <button type="button" class="btn-close ms-2" data-bs-dismiss="toast" aria-label="Dismiss notification"></button>
+            </div>
+        </div>
+
+    <style>
+    .toast.portal-success {
+        position: fixed;
+        bottom: 1.25rem;
+        right: 1rem;
+        z-index: 1080;
+        width: fit-content;
+        max-width: min(24rem, 100vw - 2rem);
+        background: white;
+        color: #243143;
+        border: 1px solid #cee7db;
+        border-radius: 1rem;
+        box-shadow: 0 6px 24px rgba(25, 56, 70, .14);
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .portal-success svg {
+        flex-shrink: 0;
+        color: #197553;
+        background: #e2f5ec;
+        border-radius: 50%;
+        padding: 5px;
+    }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toast = document.querySelector(".portal-success");
+            if (toast) {
+                document.body.appendChild(toast);
+                new bootstrap.Toast(toast, { delay: 5000 }).show();
+            }
+        });
+    </script>
+}

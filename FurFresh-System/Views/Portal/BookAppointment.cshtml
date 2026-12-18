@@ -112,6 +112,14 @@
 
     @if (step == 1)
     {
+        var preview = prices
+            .Where(p => p.PetSize == "Small" && (p.PetType == "Dog" || p.PetType == "Both") && p.Price > 0)
+            .OrderBy(p => p.ServiceId);
+        var previewPackages = preview.Where(p => p.ServiceType == "Package").OrderBy(p => p.Price)
+            .Select(p => new { serviceId = p.ServiceId, serviceName = p.Name, price = p.Price });
+        var previewAddons = preview.Where(p => p.ServiceType == "AddOn")
+            .Select(p => new { addOnId = p.ServiceId, addOnName = p.Name, price = p.Price });
+        <form id="quickPetForm" asp-controller="Pet" asp-action="Create" method="post" hidden></form>
         <form class="portal-wizard" method="get" asp-controller="Portal" asp-action="BookAppointment">
             <input type="hidden" name="step" value="2" />
             <input type="hidden" name="year" value="@year" />
@@ -119,21 +127,18 @@
             <input type="hidden" name="day" value="@day" />
             <input type="hidden" name="time" value="@time" />
 
-            <div class="portal-book-grid">
+            <div class="portal-book-grid" id="bookingChoices">
                 <div class="portal-stack">
-                    <a class="btn portal-btn-outline align-self-start" asp-controller="Portal" asp-action="Pets">+ Add a new pet</a>
-                    @if (!pets.Any())
-                    {
-                        <p>Please register a dog or cat in My Pets first.</p>
-                    }
+                    <partial name="_QuickPet" />
                     <h2 class="portal-section-title">My Pet (Select Pet to Book)</h2>
                     @if (!hasPets)
                     {
-                        <section class="portal-card portal-panel">
+                        <section id="noBookingPets" class="portal-card portal-panel">
                             <p class="portal-muted mb-0">No pets added yet.</p>
                         </section>
                     }
 
+                    <div class="portal-stack" id="bookingPets">
                     @foreach (var p in pets)
                     {
                         <label class="portal-option">
@@ -145,6 +150,7 @@
                         </label>
                     }
 
+                    </div>
                     <label class="portal-section-title" for="SpecialNote">
                         Special Note (Optional)
                     </label>
@@ -193,8 +199,7 @@
 
                     <div class="portal-section-head portal-sizes">
                         <h2 class="portal-section-title">Select Package</h2>
-                        <span class="portal-muted">Booking size:</span>
-                        <strong id="bookingSize">Select a pet</strong>
+                        <span class="portal-muted" id="bookingSize" role="status">Small dog preview · Select a pet for exact prices.</span>
                     </div>
 
                     <div id="packageOptions" class="portal-stack"></div>
@@ -269,12 +274,18 @@
                     packageBox.replaceChildren(); addonBox.replaceChildren(); error.textContent = '';
                     calculate();
                     const pet = document.querySelector('input[name="pet"]:checked');
-                    if (!(pet instanceof HTMLInputElement)) return;
-                    size.textContent = pet.dataset.size || '';
+                    const previewOnly = !pet;
+                    size.textContent = previewOnly
+                        ? 'Small dog preview · Select a pet for exact prices.'
+                        : 'Booking size: ' + pet.dataset.size;
                     try {
-                        const responses = await Promise.all([fetch(packageUrl + '?petId=' + encodeURIComponent(pet.value)), fetch(addonUrl + '?petId=' + encodeURIComponent(pet.value))]);
-                        if (responses.some(r => !r.ok)) throw new Error('Request failed');
-                        const [packages, addons] = await Promise.all(responses.map(r => r.json()));
+                        let packages = @Json.Serialize(previewPackages);
+                        let addons = @Json.Serialize(previewAddons);
+                        if (pet) {
+                            const responses = await Promise.all([fetch(packageUrl + '?petId=' + encodeURIComponent(pet.value)), fetch(addonUrl + '?petId=' + encodeURIComponent(pet.value))]);
+                            if (responses.some(r => !r.ok)) throw new Error('Request failed');
+                            [packages, addons] = await Promise.all(responses.map(r => r.json()));
+                        }
                         if (version !== request) return;
                         for (const [items, isAddon] of [[packages, false], [addons, true]]) {
                             const box = isAddon ? addonBox : packageBox;
@@ -283,7 +294,8 @@
                                 const name = isAddon ? item.addOnName : item.serviceName;
                                 const label = document.createElement('label'); label.className = 'portal-option';
                                 const input = document.createElement('input'); input.type = isAddon ? 'checkbox' : 'radio'; input.name = isAddon ? 'addon' : 'package'; input.value = String(id); input.dataset.price = String(item.price);
-                                input.checked = restore && (isAddon ? initialAddons.includes(id) : initialPackage === id);
+                                input.disabled = previewOnly;
+                                input.checked = !previewOnly && restore && (isAddon ? initialAddons.includes(id) : initialPackage === id);
                                 const body = document.createElement('span');
                                 body.className = 'portal-option__body';
 
@@ -305,7 +317,7 @@
                         calculate();
                     } catch { if (version === request) { packageBox.replaceChildren(); addonBox.replaceChildren(); error.textContent = 'Unable to load services. Please select your pet again or refresh.'; calculate(); } }
                 };
-                document.querySelectorAll('input[name="pet"]').forEach(el => el.addEventListener('change', () => load(false)));
+                document.getElementById('bookingPets').addEventListener('change', () => load(false));
                 packageBox.addEventListener('change', calculate); addonBox.addEventListener('change', calculate);
                 load(true);
             })();
@@ -498,6 +510,19 @@
     }
 </div>
 <style>
+    /* Keep the selection form consistent across the existing booking overrides. */
+    #bookingChoices, #bookingChoices :is(label, input, select, option, textarea, button, span, small, strong, h2, p, .portal-option__body, .portal-option, .small) {
+        font-size: 0.875rem !important;
+    }
+
+    #bookingChoices .portal-sizes {
+        flex-wrap: wrap !important;
+    }
+
+    #bookingChoices #bookingSize {
+        white-space: normal !important;
+    }
+
     .booking-policy-box {
         background: #eaf5ed;
         border: 1px solid #c8dfcf;

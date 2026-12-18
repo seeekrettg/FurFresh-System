@@ -120,18 +120,54 @@ namespace FurFresh_System.Controllers
             return View();
         }
 
+        private IQueryable<Pet> ArchivedPets() =>
+            _db.Pets.Where(p => p.UserId == CurrentUserId && p.IsArchived);
+
+        private IQueryable<Pet> DeletablePets() =>
+            ArchivedPets().Where(p =>
+                !_db.Appointments.Any(a => a.PetId == p.PetId) &&
+                !_db.GroomingHistories.Any(h => h.PetId == p.PetId));
+
         [HttpGet]
-        public async Task<IActionResult> Pets()
+        public async Task<IActionResult> Pets(bool archived = false)
         {
-            var pets = await _db.Pets
-                .AsNoTracking()
-                .Where(p =>
-                    p.UserId == CurrentUserId &&
-                    !p.IsArchived)
+            var owned = _db.Pets.AsNoTracking().Where(p => p.UserId == CurrentUserId);
+            var pets = await owned.Where(p => p.IsArchived == archived)
                 .OrderBy(p => p.PetName)
                 .ToListAsync();
 
-            return View(pets);
+            var otherCount = await owned.CountAsync(p => p.IsArchived != archived);
+            var deletable = archived
+                ? await DeletablePets().Select(p => p.PetId).ToHashSetAsync()
+                : new HashSet<int>();
+            return View(new MyPetsViewModel(pets, archived, otherCount, deletable));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> RestorePet(int petId)
+        {
+            var restored = await ArchivedPets().Where(p => p.PetId == petId)
+                .ExecuteUpdateAsync(update => update.SetProperty(p => p.IsArchived, false));
+            if (restored == 0) return NotFound();
+
+            TempData["Success"] = "Pet restored to your active pets.";
+            return RedirectToAction(nameof(Pets));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeletePetPermanently(int petId)
+        {
+            // Check ownership, archive state and all history in the DELETE itself.
+            var deleted = await DeletablePets().Where(p => p.PetId == petId)
+                .ExecuteDeleteAsync();
+            if (deleted == 1)
+                TempData["Success"] = "Pet permanently deleted.";
+            else
+                TempData["Error"] = "Only archived pets without booking or grooming history can be deleted.";
+
+            return RedirectToAction(nameof(Pets), new { archived = true });
         }
 
         [HttpGet]

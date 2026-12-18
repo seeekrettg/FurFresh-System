@@ -53,12 +53,16 @@
             break;
 
         case "pending":
-            <div class="portal-banner portal-banner--pending"
-                 role="status">
-                <span>
-                    <strong>Deposit pending verification.</strong>
-                    Your appointment is awaiting admin verification.                    Upload your proof of payment to confirm your slot.
-                </span>
+            <div class="d-flex align-items-center flex-wrap gap-2 bg-white rounded-4 shadow-sm p-3" style="font-size: .875rem" role="status">
+                <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+                    <circle cx="16" cy="16" r="16" fill="#fff1cd"/>
+                    <path d="M16 8a8 8 0 1 0 0 16a8 8 0 1 0 0-16M16 11v5l4 2" stroke="#906013" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+                </svg>
+                <div class="me-auto">
+                    <strong>Deposit pending verification</strong>
+                    <div class="text-secondary">Your booking will be confirmed once your deposit is verified.</div>
+                </div>
+                <a class="btn portal-btn mt-0 rounded-pill px-3 py-1" style="font-size: inherit; min-height: 32px" asp-action="Bookings">View bookings</a>
             </div>
             break;
 

@@ -25,11 +25,14 @@
     </a>
 </header>
 
-@if (TempData["Success"] != null)
+@if (TempData["Success"] is string message && message.StartsWith("Appointment submitted successfully!") &&
+     bookings.MaxBy(b => b.AppointmentId) is { BookingStatus: "Pending" } submitted)
 {
-    <div class="alert alert-success">
-        @TempData["Success"]
-    </div>
+    <partial name="_BookingSubmitted" model="submitted" />
+}
+else
+{
+    <partial name="_PortalSuccessToast" />
 }
 
 @if (TempData["Error"] != null)
@@ -193,7 +196,7 @@
                                                 data-meta="@bookingId · @schedule"
                                                 data-breakdown="@breakdown"
                                                 data-ref="@b.ReferenceNumber"
-                                                data-proof-url="@(b.HasPaymentProof ? Url.Action("GetPaymentProof", "Portal", new { appointmentId = b.AppointmentId }) : "")">
+                                                data-proof-url="@b.PaymentProofUrl">
                                             View Receipt
                                         </button>
 

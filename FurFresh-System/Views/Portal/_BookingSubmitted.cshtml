@@ -1,0 +1,59 @@
+@model FurFresh_System.ViewModels.AppointmentListViewModel
+@{
+    var deposit = Math.Min(150m, Model.TotalPrice ?? 0m);
+}
+<dialog id="bookingSubmitted" class="border-0 rounded-4 shadow p-4 text-center" aria-labelledby="submittedTitle">
+    <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="24" fill="#e3f6ee"/>
+        <path d="M14 24l7 7 13-15" fill="none" stroke="#247755" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <h2 class="h5 fw-bold mt-3 mb-2" id="submittedTitle">Appointment request submitted!</h2>
+    <span class="badge rounded-pill px-3 py-2" style="background:#fff1cd;color:#80540b">Deposit pending verification</span>
+    <p class="my-3 text-secondary">Booking @Model.BookingCode · Your appointment is awaiting review.</p>
+    <div class="bg-light rounded-4 p-3 text-start">
+        <strong>Appointment details</strong>
+        <dl class="mt-2 mb-0">
+            <dt>Pet</dt><dd>@Model.PetName (@Model.PetType · @Model.PetBreed · @Model.PetSize)</dd>
+            <dt>Service</dt><dd>@Model.ServiceName</dd>
+            @if (Model.AddOns.Any())
+            {
+                <dt>Add-ons</dt><dd>@string.Join(", ", Model.AddOns.Select(a => a.AddOnName))</dd>
+            }
+            <dt>Schedule</dt><dd>@Model.BookingDate.Add(Model.BookingTime).ToString("MMM d, yyyy · h:mm tt")</dd>
+            <dt>Reference no.</dt><dd>@Model.ReferenceNumber</dd>
+            @if (Model.TotalPrice is decimal total)
+            {
+                <dt>Total</dt><dd>₱@total.ToString("N2")</dd>
+                <dt>Required deposit</dt><dd>₱@deposit.ToString("N2")</dd>
+                <dt>Balance after verification</dt><dd>₱@((total - deposit).ToString("N2"))</dd>
+            }
+        </dl>
+    </div>
+    <p class="rounded-3 p-2 my-3" style="background:#e6f5ee;color:#245943">Bring your pet’s updated vaccination records or pet book. A 15-minute grace period applies.</p>
+    <form method="dialog" class="d-grid gap-2 mx-auto">
+        <button class="btn portal-btn">View My Bookings</button>
+        <a class="btn portal-btn-outline" asp-action="Dashboard">Go to Dashboard</a>
+    </form>
+</dialog>
+<style>
+    #bookingSubmitted { width: min(34rem, 94vw); max-height: 92vh; color: #243143; font-size: .875rem; }
+    #bookingSubmitted::backdrop { background: rgb(24 43 61 / 40%); }
+    #bookingSubmitted dl { display: grid; grid-template-columns: auto 1fr; gap: .45rem 1rem; }
+    #bookingSubmitted dt { font-weight: 400; color: #58687e; }
+    #bookingSubmitted dd { text-align: right; margin: 0; overflow-wrap: anywhere; }
+    #bookingSubmitted form { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 23rem; }
+    #bookingSubmitted .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        margin: 0;
+        padding: .5rem;
+        border-radius: 999px;
+        font-size: inherit;
+        font-weight: 600;
+        box-shadow: none;
+    }
+    #bookingSubmitted .btn:focus-visible { outline: 2px solid var(--auth-primary); outline-offset: 2px; }
+</style>
+<script>document.getElementById('bookingSubmitted').showModal();</script>

@@ -1,13 +1,13 @@
 <dialog id="accountDialog" aria-labelledby="accountTitle" class="account-modal ff-radius-16 ff-p-20 ff-sm-p-24 ff-shadow-lg ff-text-ink ff-fs-14">
-    <form id="accountForm" novalidate class="d-flex flex-column gap-2">
+    <form id="accountForm" asp-controller="AdminRegistration" asp-action="Create" method="post" novalidate class="d-flex flex-column gap-2">
         <div>
             <h2 id="accountTitle" class="ff-fs-24 ff-weight-bold">Create Admin Account</h2>
-            <p class="ff-fs-14 ff-text-muted ff-mt-4 mb-2">Preview only. No admin account will be saved.</p>
+            <p class="ff-fs-14 ff-text-muted ff-mt-4 mb-2">Set up access for an authorized team member.</p>
         </div>
         <div>
             <label class="d-block ff-fs-14 ff-weight-semibold" for="adminName">Full Name</label>
             <div class="position-relative">
-                <input id="adminName" placeholder="Enter your full name" type="text" autocomplete="off" required
+                <input id="adminName" name="FullName" maxlength="100" placeholder="Enter your full name" type="text" autocomplete="name" required
                        aria-describedby="adminNameError" class="w-100 rounded-pill px-4" />
             </div>
             <p id="adminNameError" class="ff-fs-12 text-danger" aria-live="polite"></p>
@@ -15,7 +15,7 @@
         <div>
             <label class="d-block ff-fs-14 ff-weight-semibold" for="adminEmail">Email Address</label>
             <div class="position-relative">
-                <input id="adminEmail" placeholder="Enter your email address" type="email" autocomplete="off" required
+                <input id="adminEmail" name="Email" maxlength="254" placeholder="Enter your email address" type="email" autocomplete="email" required
                        aria-describedby="adminEmailError" class="w-100 rounded-pill px-4" />
             </div>
             <p id="adminEmailError" class="ff-fs-12 text-danger" aria-live="polite"></p>
@@ -23,7 +23,7 @@
         <div>
             <label class="d-block ff-fs-14 ff-weight-semibold" for="adminPhone">Phone Number</label>
             <div class="position-relative">
-                <input id="adminPhone" placeholder="09171234567 or +639171234567" type="tel" autocomplete="off" required
+                <input id="adminPhone" name="PhoneNumber" placeholder="09171234567 or +639171234567" type="tel" autocomplete="tel" required
                        aria-describedby="adminPhoneError" class="w-100 rounded-pill px-4" />
             </div>
             <p id="adminPhoneError" class="ff-fs-12 text-danger" aria-live="polite"></p>
@@ -31,7 +31,7 @@
         <div>
             <label class="d-block ff-fs-14 ff-weight-semibold" for="adminPassword">Password</label>
             <div class="position-relative">
-                <input id="adminPassword" placeholder="At least 8 characters" type="password" autocomplete="new-password" required
+                <input id="adminPassword" name="Password" maxlength="256" placeholder="At least 8 characters" type="password" autocomplete="new-password" required
                        aria-describedby="adminPasswordError passwordHelp" class="w-100 rounded-pill px-4 pe-5" />
                 <button type="button" aria-controls="adminPassword" aria-label="Show password" aria-pressed="false"
                         class="position-absolute end-0 top-0 h-100 ff-px-12 ff-text-muted ff-hover-text-ink ff-radius-12">
@@ -47,7 +47,7 @@
         <div>
             <label class="d-block ff-fs-14 ff-weight-semibold" for="adminRepeat">Confirm Password</label>
             <div class="position-relative">
-                <input id="adminRepeat" placeholder="Re-enter your password" type="password" autocomplete="new-password" required
+                <input id="adminRepeat" name="ConfirmPassword" maxlength="256" placeholder="Re-enter your password" type="password" autocomplete="new-password" required
                        aria-describedby="adminRepeatError" class="w-100 rounded-pill px-4 pe-5" />
                 <button type="button" aria-controls="adminRepeat" aria-label="Show confirm password" aria-pressed="false"
                         class="position-absolute end-0 top-0 h-100 ff-px-12 ff-text-muted ff-hover-text-ink ff-radius-12">

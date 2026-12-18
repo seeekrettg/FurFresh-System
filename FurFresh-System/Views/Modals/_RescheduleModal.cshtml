@@ -17,17 +17,20 @@
 };
 }
 
+<!-- RESCHEDULE APPOINTMENT MODAL -->
 <dialog id="rescheduleModal" class="ff-modal ff-modal--lg">
+
     <div class="ff-modal__head">
         <div>
             <h3 class="ff-modal__title">Reschedule Appointment</h3>
-            <p class="ff-modal__sub">Choose a new date and time for this appointment.</p>
+            <p class="ff-modal__sub">Choose a new date and time for this appointment. Free rescheduling is up to 24 hours before your slot.</p>
         </div>
         <button type="button" class="ff-modal__close" data-close-modal aria-label="Close">&times;</button>
     </div>
 
     <form asp-controller="Portal" asp-action="RescheduleBooking" method="post" class="portal-stack">
         @Html.AntiForgeryToken()
+
         <input type="hidden" name="BookingId" data-rs-id />
         <input type="hidden" name="NewDate" value="" data-rs-date />
 
@@ -37,21 +40,29 @@
         </div>
 
         <div class="ff-rs-grid">
+
+            <!-- CALENDAR -->
             <div class="ff-rs-panel">
                 <span class="portal-label">Select Date</span>
+
                 <div class="ff-cal__head">
                     <strong data-rs-month>December 2026</strong>
+
                     <div class="ff-cal__nav">
                         <button type="button" data-rs-prev aria-label="Previous month">&lsaquo;</button>
                         <button type="button" data-rs-next aria-label="Next month">&rsaquo;</button>
                     </div>
                 </div>
+
                 <div class="ff-cal__grid" data-rs-days></div>
             </div>
 
+            <!-- TIME SLOTS -->
             <div class="ff-rs-panel">
                 <span class="portal-label">Select Time Slot</span>
+
                 <small class="ff-rs-group">Morning</small>
+
                 <div class="ff-slot-grid">
                     @foreach (var slot in morningSlots)
                     {
@@ -64,7 +75,9 @@
                         </label>
                     }
                 </div>
+
                 <small class="ff-rs-group">Afternoon</small>
+
                 <div class="ff-slot-grid">
                     @foreach (var slot in afternoonSlots)
                     {
@@ -78,8 +91,10 @@
                     }
                 </div>
             </div>
+
         </div>
 
+        <!-- OPTIONAL NOTE -->
         <div class="portal-field">
             <label class="portal-label" for="reschedNote">Note (optional)</label>
             <textarea id="reschedNote"
@@ -90,9 +105,121 @@
                       placeholder="Anything we should know about the new schedule?"></textarea>
         </div>  
 
+        <!-- ACTION BUTTONS -->
         <div class="ff-modal__foot">
-            <button type="button" class="btn portal-btn-small" data-close-modal>Keep Current Schedule</button>
-            <button type="submit" class="btn portal-btn">Confirm Reschedule</button>
+            <button type="button" class="btn portal-btn-small" data-close-modal>
+                Keep Current Schedule
+            </button>
+
+            <button type="submit" class="btn portal-btn">
+                Confirm Reschedule
+            </button>
         </div>
+
     </form>
 </dialog>
+
+
+<!-- RESCHEDULE SUCCESS MODAL -->
+<dialog id="rescheduleSuccessModal" class="ff-modal">
+
+    <div class="ff-modal__head">
+        <button type="button"
+                class="ff-modal__close"
+                data-close-modal
+                aria-label="Close">
+            &times;
+        </button>
+    </div>
+
+    <div class="ff-reschedule-success">
+
+        <!-- SUCCESS ICON -->
+        <div class="ff-success-icon">
+            <i class="fas fa-check"></i>
+        </div>
+
+        <h3 class="ff-modal__title">Reschedule Successful!</h3>
+
+        <p class="ff-modal__sub">
+            Your appointment has been successfully rescheduled.
+        </p>
+
+        <!-- UPDATED APPOINTMENT DETAILS -->
+        <div class="ff-success-details">
+
+            <h4>Updated Appointment Details</h4>
+
+            <div class="ff-success-row">
+                <span>Booking ID</span>
+                <strong data-success-booking-id></strong>
+            </div>
+
+            <div class="ff-success-row">
+                <span>Pet Name</span>
+                <strong data-success-pet></strong>
+            </div>
+
+            <div class="ff-success-divider"></div>
+
+            <div class="ff-success-row">
+                <span>New Date</span>
+                <strong data-success-date></strong>
+            </div>
+
+            <div class="ff-success-row">
+                <span>New Time</span>
+                <strong data-success-time></strong>
+            </div>
+
+            <div class="ff-success-row">
+                <span>Status</span>
+                <strong class="ff-success-status">Confirmed</strong>
+            </div>
+
+        </div>
+
+        <p class="ff-success-note">
+            Your updated appointment is now reflected in your bookings.
+        </p>
+
+        <button type="button"
+                class="btn portal-btn"
+                data-back-to-bookings>
+            Back to Bookings
+        </button>
+
+    </div>
+
+</dialog>
+<style>
+    #rescheduleModal {
+        max-height: 90vh;
+        overflow-y: auto;
+        box-sizing: border-box;
+    }
+
+        #rescheduleModal .ff-rs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            align-items: start;
+        }
+
+        #rescheduleModal .ff-rs-panel {
+            min-width: 0;
+        }
+
+        #rescheduleModal .ff-modal__foot {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+    @@media (max-width: 600px) {
+        #rescheduleModal .ff-rs-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

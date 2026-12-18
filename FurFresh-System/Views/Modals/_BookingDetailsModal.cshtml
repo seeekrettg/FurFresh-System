@@ -15,16 +15,271 @@
     <div class="ff-modal__box"></div>
 
     <div class="ff-modal__proof" data-bd-proof-wrap>
-        <img alt="Proof of payment"
-             class="ff-modal__proof-img" data-bd-proof-img hidden />
+
+        <button type="button"
+                class="ff-proof-thumb"
+                data-open-receipt
+                aria-label="View proof of payment"
+                hidden>
+
+            <img alt="Proof of payment"
+                 class="ff-modal__proof-img"
+                 data-bd-proof-img
+                 hidden />
+        </button>
+
+        <div class="ff-proof-missing"
+             data-bd-proof-missing>
+            <span aria-hidden="true">—</span>
+            <small>Receipt not available</small>
+        </div>
+
         <div class="ff-modal__proof-meta">
             <strong>Proof of payment</strong>
             <span data-bd-proof-file></span>
             <span data-bd-proof-ref></span>
-        </div>
-    </div>
 
-    <div class="ff-modal__foot">
-        <button type="button" data-close-modal>Close</button>
+            <small class="ff-proof-hint"
+                   data-bd-proof-hint
+                   hidden>
+                Click the image to enlarge
+            </small>
+        </div>
+
     </div>
 </dialog>
+
+<!-- RECEIPT LIGHTBOX -->
+<dialog id="receiptLightbox" class="ff-lightbox">
+    <button type="button" class="ff-lightbox__close" data-close-lightbox aria-label="Close">&times;</button>
+    <img alt="Proof of payment (enlarged)"
+         class="ff-lightbox__img"
+         data-lightbox-img />
+</dialog>
+
+<style>
+    .ff-modal__proof {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+        .ff-modal__proof[hidden] {
+            display: none;
+        }
+
+    .ff-proof-thumb {
+        flex: 0 0 auto;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: zoom-in;
+        line-height: 0;
+        border-radius: 12px;
+    }
+
+        .ff-proof-thumb .ff-modal__proof-img {
+            display: block;
+            width: 72px;
+            height: 72px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid #dfe7ee;
+            background: #f1f5f9;
+            transition: opacity .15s ease;
+        }
+
+        .ff-proof-thumb:hover .ff-modal__proof-img {
+            opacity: .85;
+        }
+
+        .ff-proof-thumb:focus-visible {
+            outline: 2px solid #2c7a4b;
+            outline-offset: 2px;
+        }
+
+    .ff-proof-missing {
+        flex: 0 0 auto;
+        width: 72px;
+        height: 72px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: .15rem;
+        text-align: center;
+        border: 1px dashed #c9d5df;
+        border-radius: 12px;
+        background: #f6f9fb;
+        font-size: 1.3rem;
+        line-height: 1;
+    }
+
+        .ff-proof-missing[hidden] {
+            display: none;
+        }
+
+        .ff-proof-missing small {
+            font-size: .62rem;
+            line-height: 1.15;
+            opacity: .7;
+            padding: 0 .25rem;
+        }
+
+    .ff-proof-hint {
+        display: block;
+        margin-top: .25rem;
+        opacity: .65;
+    }
+
+    /* Lightbox */
+    .ff-lightbox {
+        border: 0;
+        padding: 0;
+        background: transparent;
+        max-width: 92vw;
+        max-height: 92vh;
+        overflow: visible;
+    }
+
+        .ff-lightbox::backdrop {
+            background: rgba(0, 0, 0, .75);
+        }
+
+    .ff-lightbox__img {
+        display: block;
+        max-width: 92vw;
+        max-height: 88vh;
+        border-radius: 12px;
+        background: #fff;
+    }
+
+    .ff-lightbox__close {
+        position: absolute;
+        top: -14px;
+        right: -14px;
+        width: 34px;
+        height: 34px;
+        border: 0;
+        border-radius: 50%;
+        background: #fff;
+        font-size: 1.4rem;
+        line-height: 1;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+    }
+
+    .ff-proof-thumb[hidden],
+    .ff-proof-hint[hidden],
+    .ff-modal__proof-img[hidden] {
+        display: none !important;
+    }
+</style>
+
+<script>
+    (() => {
+
+        const details = document.getElementById('bookingDetailsModal');
+        const box = document.getElementById('receiptLightbox');
+
+        if (!(details instanceof HTMLDialogElement) ||
+            !(box instanceof HTMLDialogElement)) {
+            return;
+        }
+
+        const thumbBtn = details.querySelector('[data-open-receipt]');
+        const thumb = details.querySelector('[data-bd-proof-img]');
+        const missing = details.querySelector('[data-bd-proof-missing]');
+        const hint = details.querySelector('[data-bd-proof-hint]');
+        const bigImg = box.querySelector('[data-lightbox-img]');
+        const closeBtn = box.querySelector('[data-close-lightbox]');
+
+        if (!(thumbBtn instanceof HTMLButtonElement) ||
+            !(thumb instanceof HTMLImageElement) ||
+            !(missing instanceof HTMLElement) ||
+            !(hint instanceof HTMLElement) ||
+            !(bigImg instanceof HTMLImageElement) ||
+            !(closeBtn instanceof HTMLButtonElement)) {
+            return;
+        }
+
+        const showImage = () => {
+
+            thumbBtn.hidden = false;
+            thumb.hidden = false;
+            missing.hidden = true;
+            hint.hidden = false;
+
+        };
+
+        const showMissing = () => {
+
+            thumbBtn.hidden = true;
+            thumb.hidden = true;
+            missing.hidden = false;
+            hint.hidden = true;
+
+        };
+
+        const refresh = () => {
+
+            if (thumb.getAttribute('src') &&
+                thumb.complete &&
+                thumb.naturalWidth > 0) {
+
+                showImage();
+
+            } else {
+
+                showMissing();
+
+            }
+        };
+
+        thumb.addEventListener('load', showImage);
+        thumb.addEventListener('error', showMissing);
+
+        new MutationObserver(refresh).observe(thumb, {
+            attributes: true,
+            attributeFilter: ['src']
+        });
+
+        thumbBtn.addEventListener('click', () => {
+
+            if (!thumb.getAttribute('src') ||
+                thumb.naturalWidth === 0) {
+                return;
+            }
+
+            bigImg.src = thumb.src;
+
+            if (!box.open) {
+                box.showModal();
+            }
+
+        });
+
+        closeBtn.addEventListener('click', () => {
+
+            if (box.open) {
+                box.close();
+            }
+
+        });
+
+        box.addEventListener('click', e => {
+
+            if (e.target === box && box.open) {
+                box.close();
+            }
+
+        });
+
+        box.addEventListener('close', () => {
+            bigImg.removeAttribute('src');
+        });
+
+        refresh();
+
+    })();
+</script>

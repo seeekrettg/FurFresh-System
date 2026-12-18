@@ -24,5 +24,10 @@ namespace FurFresh_System.ViewModels
         public string ReferenceNumber { get; set; } = "";
 
         public IFormFile? PaymentProof { get; set; }
+
+        [StringLength(500, ErrorMessage = "Special notes cannot exceed 500 characters.")]
+        public string? SpecialNote { get; set; }
+
+        public bool AgreeToPolicies { get; set; }
     }
 }

@@ -47,19 +47,6 @@
 
             <div class="table-responsive">
 
-                    @if (TempData["Success"] != null)
-                    {
-                        <div class="alert alert-success">
-                            @TempData["Success"]
-                        </div>
-                    }
-
-                    @if (TempData["Error"] != null)
-                    {
-                        <div class="alert alert-danger">
-                            @TempData["Error"]
-                        </div>
-                    }
 
                 <table class="table portal-table">
 
@@ -284,4 +271,86 @@
 
     <partial name="~/Views/Modals/_RescheduleModal.cshtml" />
 
-</div>
+        @* Success modal pagkatapos ng Confirm Cancellation (galing sa CancelBooking action). *@
+        <dialog id="cancelSuccessModal" class="ff-modal">
+            <div class="ff-modal__head">
+                <button type="button" class="ff-modal__close" data-close-modal aria-label="Close">&times;</button>
+            </div>
+            <div class="ff-reschedule-success">
+                <div class="ff-success-icon"><i class="fas fa-check"></i></div>
+                <h3 class="ff-modal__title">Booking Cancelled</h3>
+                <p class="ff-modal__sub">Your appointment has been cancelled.</p>
+                <div class="ff-success-details">
+                    <div class="ff-success-row"><span>Booking ID</span><strong data-cx-id></strong></div>
+                    <div class="ff-success-row"><span>Status</span><strong>Cancelled</strong></div>
+                </div>
+                <p class="ff-success-note">Your deposit is subject to FurFresh’s cancellation policy.</p>
+                <button type="button" class="btn portal-btn" data-close-modal>Back to Bookings</button>
+            </div>
+        </dialog>
+
+      @if (TempData["CxId"] is string cxId)
+{
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const m = document.getElementById('cancelSuccessModal');
+
+            if (!(m instanceof HTMLDialogElement)) return;
+
+            const bookingId = m.querySelector('[data-cx-id]');
+
+            if (bookingId) {
+                bookingId.textContent = String(@Json.Serialize(cxId));
+            }
+
+            m.showModal();
+        });
+    </script>
+}
+        @* Success modal pagkatapos ng Confirm Reschedule (galing sa RescheduleBooking action). *@
+        @if (TempData["RsId"] is string rsId)
+{
+    var rsBooking = bookings.FirstOrDefault(x =>
+        x.BookingCode == rsId ||
+        x.AppointmentId.ToString() == rsId);
+
+    var rsPet = rsBooking?.PetName ?? "";
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const m = document.getElementById('rescheduleSuccessModal');
+
+            if (!(m instanceof HTMLDialogElement)) return;
+
+            const bookingId = m.querySelector('[data-success-booking-id]');
+            const pet = m.querySelector('[data-success-pet]');
+            const date = m.querySelector('[data-success-date]');
+            const time = m.querySelector('[data-success-time]');
+
+            if (bookingId) {
+                bookingId.textContent = String(@Json.Serialize(rsId));
+            }
+
+            if (pet) {
+                pet.textContent = String(@Json.Serialize(rsPet));
+            }
+
+            if (date) {
+                    date.textContent = '@(TempData["RsDate"]?.ToString() ?? "")';
+                }
+
+            if (time) {
+                    time.textContent = '@(TempData["RsTime"]?.ToString() ?? "")';
+                }
+
+            m.querySelector('[data-back-to-bookings]')
+                ?.addEventListener('click', () => m.close());
+
+            m.showModal();
+        });
+    </script>
+}
+    </div>
+

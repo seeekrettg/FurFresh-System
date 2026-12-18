@@ -1,0 +1,529 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "Admin Dashboard";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FurFresh</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght%40400;500;600;700;800&amp;display=swap" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body class="ff-admin ff-bg-surface-mint ff-text-ink ff-font-sans ff-antialiased ff-selection-bg-primary ff-selection-text-white ff-overflow-x-hidden">
+
+    <!-- App Container -->
+    <div class="min-vh-100 d-flex flex-column flex-lg-row position-relative">
+
+        <!-- Mobile Header Bar -->
+        <div class="d-lg-none ff-bg-white ff-border-bottom ff-border-line ff-px-16 ff-py-12 d-flex align-items-center justify-content-between position-sticky ff-top-0px ff-z-30">
+            <div class="d-flex align-items-center ff-gap-8">
+                <span class="ff-weight-extrabold ff-fs-20 ff-tracking-0p02em ff-text-ink">FURFRESH</span>
+                <span class="ff-bg-mint ff-text-green ff-fs-12 ff-weight-semibold ff-px-10 ff-py-2 ff-radius-999">Admin</span>
+            </div>
+            <button id="mobileMenuBtn" class="ff-p-8 ff-radius-12 ff-bg-slate-100 ff-text-slate-700 ff-hover-bg-slate-200 ff-focus-outline-none">
+                <svg class="ff-w-24px ff-h-24px" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Sidebar Backdrop for Mobile -->
+        <div id="sidebarBackdrop" class="position-fixed ff-inset-0 ff-bg-slate-900-a40 ff-z-30 d-none d-lg-none ff-blur-xs"></div>
+
+        <!-- Left Navigation Sidebar (240px fixed) -->
+        <aside id="sidebar" class="position-fixed ff-lg-sticky ff-top-0px ff-left-0px ff-z-40 ff-viewport-height ff-w-240px ff-bg-white ff-border-end ff-border-line d-flex flex-column justify-content-between ff-p-20 ff-transition-transform ff-duration-200 ff-sidebar-offscreen ff-lg-translate-x-0 flex-shrink-0 ff-shadow-sm ff-lg-shadow-none">
+            <div>
+                <!-- Brand Header -->
+                <div class="d-flex align-items-center ff-gap-10 ff-px-8 ff-pt-4 ff-pb-32">
+                    <span class="ff-weight-extrabold ff-fs-20 ff-leading-28px ff-tracking-0p02em ff-text-ink">FURFRESH</span>
+                    <span class="ff-bg-mint ff-text-green ff-fs-12 ff-weight-semibold ff-px-12 ff-py-4 ff-radius-999">Admin</span>
+                </div>
+
+                <!-- Navigation Menu -->
+                <nav class="ff-space-y-8" id="navMenu">
+                    <button data-tab="dashboard" class="nav-btn w-100 d-flex align-items-center justify-content-between ff-px-16 ff-py-12 ff-radius-12 ff-fs-14 ff-leading-20px ff-weight-semibold ff-transition-all ff-bg-active-mint ff-text-green">
+                        <span class="d-flex align-items-center ff-gap-12">
+                            <svg class="ff-w-16px ff-h-16px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+                            Dashboard
+                        </span>
+                    </button>
+
+                    <button data-tab="bookings" class="nav-btn w-100 d-flex align-items-center justify-content-between ff-px-16 ff-py-12 ff-radius-12 ff-fs-14 ff-leading-20px ff-weight-medium ff-text-muted ff-hover-bg-slate-50 ff-hover-text-ink ff-transition-all">
+                        <span class="d-flex align-items-center ff-gap-12">
+                            <svg class="ff-w-16px ff-h-16px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+                            Bookings
+                        </span>
+                        <span id="sidebarPendingBadge" class="ff-bg-amber-100 ff-text-amber-800 ff-fs-11 ff-weight-bold ff-px-8 ff-py-2 ff-radius-999 ff-tabular-nums">2</span>
+                    </button>
+
+                    <button data-tab="calendar" class="nav-btn w-100 d-flex align-items-center justify-content-between ff-px-16 ff-py-12 ff-radius-12 ff-fs-14 ff-leading-20px ff-weight-medium ff-text-muted ff-hover-bg-slate-50 ff-hover-text-ink ff-transition-all">
+                        <span class="d-flex align-items-center ff-gap-12">
+                            <svg class="ff-w-16px ff-h-16px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                            Calendar
+                        </span>
+                    </button>
+
+                    <button data-tab="customers" class="nav-btn w-100 d-flex align-items-center justify-content-between ff-px-16 ff-py-12 ff-radius-12 ff-fs-14 ff-leading-20px ff-weight-medium ff-text-muted ff-hover-bg-slate-50 ff-hover-text-ink ff-transition-all">
+                        <span class="d-flex align-items-center ff-gap-12">
+                            <svg class="ff-w-16px ff-h-16px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                            Customers and pets
+                        </span>
+                    </button>
+
+                    <button data-tab="services" class="nav-btn w-100 d-flex align-items-center justify-content-between ff-px-16 ff-py-12 ff-radius-12 ff-fs-14 ff-leading-20px ff-weight-medium ff-text-muted ff-hover-bg-slate-50 ff-hover-text-ink ff-transition-all">
+                        <span class="d-flex align-items-center ff-gap-12">
+                            <svg class="ff-w-16px ff-h-16px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z" /></svg>
+                            Services
+                        </span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Bottom Log Out Button -->
+            <div class="ff-pt-16">
+                <form asp-controller="Account"
+                      asp-action="Logout"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit"
+                            class="w-100 ff-py-12 ff-px-16 ff-radius-999 ff-bg-mint ff-hover-bg-mint-soft ff-text-green ff-weight-semibold ff-fs-14">
+                        Log out
+                    </button>
+
+                </form>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Area -->
+        <main class="ff-flex-fill d-flex flex-column ff-min-w-0px position-relative ff-z-10 ff-pb-112">
+            <!-- Top Header Bar -->
+            <header class="position-sticky ff-top-56px ff-lg-top-0px ff-z-20 ff-bg-surface-mint-a95 ff-blur-sm ff-border-bottom ff-border-line-a80 ff-shadow-sm ff-px-20 ff-sm-px-32 ff-pt-20 ff-lg-pt-28 ff-pb-16 ff-lg-pb-24 d-flex flex-column flex-md-row align-items-md-center justify-content-between ff-gap-16">
+                <div>
+                    <h1 class="ff-fs-24 ff-leading-32px ff-weight-bold ff-text-ink ff-tracking-0p01em">
+                        Welcome back, @(User.Identity?.Name ?? "Admin")!
+                    </h1>                    <p class="ff-fs-13 ff-text-muted ff-mt-2" id="currentDateLabel">December 09, 2026</p>
+                </div>
+
+                <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center ff-gap-12">
+                    <!-- Global Search Customer or Pet -->
+                    <div class="position-relative ff-flex-fill ff-sm-w-280px">
+                        <svg class="ff-w-16px ff-h-16px ff-text-muted position-absolute ff-left-16px ff-top-50 ff-translate-y-half ff-pointer-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input id="globalSearchInput"
+                               type="text"
+                               placeholder="Search Customer or Pet"
+                               class="w-100 ff-bg-white ff-border ff-border-line ff-focus-border-primary ff-focus-ring-2 ff-focus-ring-primary-a15 ff-radius-999 ff-pl-40 ff-pr-32 ff-py-10 ff-fs-14 ff-text-ink ff-placeholder-text-muted ff-outline-none ff-transition-all ff-shadow-xs" />
+                        <button id="clearSearchBtn" class="d-none position-absolute ff-right-14px ff-top-50 ff-translate-y-half ff-text-slate-400 ff-hover-text-slate-600 ff-fs-12 ff-weight-bold">✕</button>
+                    </div>
+
+                    <!-- + New Booking Primary Navy Pill Button -->
+                    <button onclick="openNewBookingModal()"
+                            class="ff-bg-primary ff-hover-bg-blue-hover ff-active-scale-99 ff-text-white ff-weight-semibold ff-fs-14 ff-leading-20px ff-px-20 ff-py-10 ff-radius-999 ff-shadow-sm ff-transition-all d-flex align-items-center justify-content-center ff-gap-6 flex-shrink-0 ff-cursor-pointer">
+                        <span class="ff-fs-16 ff-leading-tight">+</span> New Booking
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dynamic Tab Content Container -->
+            <div id="tabContent" class="ff-px-20 ff-sm-px-32 ff-flex-fill">
+                <!-- Rendered by JS -->
+            </div>
+        </main>
+
+    </div>
+
+    <!-- ==================== MODALS & POPOVERS ==================== -->
+    <!-- 1. Deposit Receipt Verification Modal -->
+    <div id="receiptModal" class="position-fixed ff-inset-0 ff-z-50 d-none align-items-center justify-content-center ff-bg-slate-900-a50 ff-blur-xs ff-p-16">
+        <div class="ff-bg-white ff-radius-24 ff-max-w-448px w-100 ff-p-24 ff-shadow-xl ff-border ff-border-slate-100 fade-in">
+            <div class="d-flex align-items-center justify-content-between ff-pb-16 ff-border-bottom ff-border-slate-100">
+                <div>
+                    <span class="ff-fs-12 ff-weight-bold text-uppercase ff-tracking-wide ff-text-blue">Deposit Verification</span>
+                    <h3 class="ff-fs-18 ff-weight-bold ff-text-slate-900" id="receiptModalTitle">Booking #FF-1042</h3>
+                </div>
+                <button onclick="closeModal('receiptModal')" class="ff-w-32px ff-h-32px ff-radius-999 ff-bg-slate-100 ff-hover-bg-slate-200 d-flex align-items-center justify-content-center ff-text-slate-600">✕</button>
+            </div>
+
+            <div class="ff-py-16 ff-space-y-16">
+                <div class="ff-bg-slate-50 ff-radius-16 ff-p-14 ff-border ff-border-slate-200-a80 d-flex align-items-center justify-content-between ff-fs-14">
+                    <div>
+                        <p class="ff-text-slate-500 ff-fs-12">Owner & Pet</p>
+                        <p class="ff-weight-semibold ff-text-slate-900" id="receiptOwnerPet">Camille Reyes • Mochi</p>
+                    </div>
+                    <div class="text-end">
+                        <p class="ff-text-slate-500 ff-fs-12">Deposit Amount</p>
+                        <p class="ff-weight-bold ff-text-paid-green ff-fs-16" id="receiptAmount">₱150.00</p>
+                    </div>
+                </div>
+                <div class="d-grid ff-grid-cols-2 ff-gap-8 ff-radius-12 ff-bg-slate-50 ff-p-12 text-center ff-fs-11">
+                    <div><p class="ff-text-slate-500">Service total</p><strong id="receiptServiceTotal">₱0</strong></div>
+                    <div><p class="ff-text-slate-500">Deposit paid</p><strong id="receiptDepositPaid">₱0</strong></div>
+                    <div><p class="ff-text-slate-500">Balance paid</p><strong id="receiptBalancePaid">₱0</strong></div>
+                    <div><p class="ff-text-slate-500">Balance due</p><strong id="receiptBalanceDue">₱0</strong></div>
+                </div>
+
+                <!-- Simulated Digital Receipt Preview -->
+                <div class="ff-radius-16 ff-border-2 ff-border-dashed ff-border-line-blue ff-bg-pale ff-p-20 text-center position-relative overflow-hidden">
+                    <div class="d-inline-flex align-items-center ff-gap-6 ff-px-12 ff-py-4 ff-radius-999 ff-bg-blue-100 ff-text-blue-800 ff-fs-12 ff-weight-bold ff-mb-8">
+                        GCash Express Send Receipt
+                    </div>
+                    <p class="ff-fs-12 ff-text-slate-500">Reference No: <span class="ff-font-mono ff-weight-semibold ff-text-slate-800" id="receiptRefNo">9028 4419 8821</span></p>
+                        <div class="mt-3 mb-3">
+
+                            <p class="fw-semibold mb-2">
+                                Uploaded Payment Proof
+                            </p>
+
+                            <p id="receiptProofMissing"
+                               class="text-muted small">
+                                No payment proof uploaded.
+                            </p>
+
+                            <a id="receiptProofLink"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="d-none">
+
+                                <img id="receiptProofImage"
+                                     alt="Customer payment receipt"
+                                     class="img-fluid rounded border"
+                                     style="max-height: 250px; object-fit: contain;">
+                            </a>
+
+                        </div>
+                    <p class="ff-fs-12 ff-text-slate-500 ff-mt-4">Sent to: <span class="ff-weight-semibold ff-text-slate-700">FURFRESH PET GROOMING</span></p>
+                    <div class="ff-mt-12 ff-pt-12 ff-border-top ff-border-slate-200-a70 d-flex justify-content-between ff-fs-12 ff-text-slate-600">
+                        <span>Status: <strong id="receiptVerifyState" class="ff-text-amber-600">Awaiting Verification</strong></span>
+                        <span id="receiptTimestamp">Today, 09:14 AM</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-end ff-gap-10 ff-pt-8">
+                <button onclick="closeModal('receiptModal')" class="ff-px-16 ff-py-10 ff-radius-12 ff-fs-14 ff-weight-semibold ff-text-slate-600 ff-hover-bg-slate-100">Close</button>
+                <button id="recordBalanceBtn" onclick="recordBalancePayment()" class="d-none ff-px-16 ff-py-10 ff-radius-12 ff-fs-14 ff-weight-semibold ff-bg-primary ff-hover-bg-blue-hover ff-text-white ff-shadow-sm">
+                    Record Balance Paid
+                </button>
+                <button id="approveDepositBtn" onclick="approveCurrentDeposit()" class="ff-px-20 ff-py-10 ff-radius-12 ff-fs-14 ff-weight-semibold ff-bg-paid-green ff-hover-bg-deep-green ff-text-white ff-shadow-sm d-flex align-items-center ff-gap-6">
+                    <span>✓</span> Approve Deposit
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Admin Remarks & Status Update Modal -->
+    <div id="remarksModal" class="position-fixed ff-inset-0 ff-z-50 d-none align-items-center justify-content-center ff-bg-slate-900-a50 ff-blur-xs ff-p-16">
+        <div class="ff-bg-white ff-radius-24 ff-max-w-448px w-100 ff-p-24 ff-shadow-xl ff-border ff-border-slate-100 fade-in">
+            <div class="d-flex align-items-center justify-content-between ff-pb-16 ff-border-bottom ff-border-slate-100">
+                <div>
+                    <span class="ff-fs-12 ff-weight-bold text-uppercase ff-tracking-wide ff-text-blue">Owner Notification & Remarks</span>
+                    <h3 class="ff-fs-18 ff-weight-bold ff-text-slate-900" id="remarksModalTitle">Update Booking #FF-1042</h3>
+                </div>
+                <button onclick="closeModal('remarksModal')" class="ff-w-32px ff-h-32px ff-radius-999 ff-bg-slate-100 ff-hover-bg-slate-200 d-flex align-items-center justify-content-center ff-text-slate-600">✕</button>
+            </div>
+
+            <form id="remarksForm" class="ff-py-16 ff-space-y-16">
+                <div>
+                    <label class="d-block ff-fs-12 ff-weight-semibold ff-text-slate-700 ff-mb-6">Appointment Status</label>
+                    <select id="remarksStatusSelect" class="w-100 ff-radius-12 ff-border ff-border-slate-300 ff-px-14 ff-py-10 ff-fs-14 ff-weight-medium ff-text-slate-800 ff-focus-border-blue ff-outline-none">
+                            <option value="Pending">Pending</option>
+                            <option value="Confirmed">Confirmed</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <div>
+                    <div class="d-flex align-items-center justify-content-between ff-mb-6">
+                        <label class="d-block ff-fs-12 ff-weight-semibold ff-text-slate-700">Admin Remarks (Visible to Pet Owner)</label>
+                    </div>
+                        <textarea maxlength="500" id="remarksTextarea"
+                              rows="3"
+                              placeholder="e.g., Deposit verified via GCash. Mochi is scheduled with Groomer Bea..."
+                              class="w-100 ff-radius-12 ff-border ff-border-slate-300 ff-px-14 ff-py-10 ff-fs-14 ff-text-slate-800 ff-focus-border-blue ff-outline-none"></textarea>
+                    <!-- Quick Remark Chips -->
+                    <div class="d-flex flex-wrap ff-gap-6 ff-mt-8">
+                        <button type="button" onclick="appendRemarkChip('Deposit verified. Slot confirmed!')" class="ff-fs-11 ff-bg-slate-100 ff-hover-bg-slate-200 ff-text-slate-700 ff-px-10 ff-py-4 ff-radius-999">+ Deposit verified</button>
+                        <button type="button" onclick="appendRemarkChip('Grooming completed — ready for pickup!')" class="ff-fs-11 ff-bg-slate-100 ff-hover-bg-slate-200 ff-text-slate-700 ff-px-10 ff-py-4 ff-radius-999">+ Ready for pickup</button>
+                        <button type="button" onclick="appendRemarkChip('Cancelled per owner request.')" class="ff-fs-11 ff-bg-slate-100 ff-hover-bg-slate-200 ff-text-slate-700 ff-px-10 ff-py-4 ff-radius-999">+ Owner requested cancel</button>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center justify-content-end ff-gap-10 ff-pt-8">
+                    <button type="button" onclick="closeModal('remarksModal')" class="ff-px-16 ff-py-10 ff-radius-12 ff-fs-14 ff-weight-semibold ff-text-slate-600 ff-hover-bg-slate-100">Cancel</button>
+                    <button type="submit" class="ff-px-20 ff-py-10 ff-radius-12 ff-fs-14 ff-weight-semibold ff-bg-blue ff-hover-bg-blue-dark ff-text-white ff-shadow-sm">
+                        Save & Notify Owner
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. + New Booking Modal -->
+    <div id="newBookingModal" class="position-fixed ff-inset-0 ff-z-50 d-none align-items-center justify-content-center ff-bg-slate-900-a50 ff-blur-xs ff-p-16">
+        <div class="ff-bg-white ff-radius-24 ff-max-w-1024px w-100 ff-shadow-xl ff-border ff-border-slate-100 fade-in ff-max-h-92vh ff-overflow-y-auto">
+            <div class="d-flex align-items-center justify-content-between ff-pb-16 ff-border-bottom ff-border-slate-100">
+                <div class="ff-p-24 ff-pb-16">
+                    <h3 class="ff-fs-20 ff-weight-bold ff-text-slate-900">Book an Appointment</h3>
+                    <p class="ff-fs-12 ff-text-slate-500 ff-mt-4">Select the pet, grooming package, schedule, and confirm.</p>
+                </div>
+                <button onclick="closeModal('newBookingModal')" class="ff-mr-24 ff-w-32px ff-h-32px ff-radius-999 ff-bg-slate-100 ff-hover-bg-slate-200 d-flex align-items-center justify-content-center ff-text-slate-600">✕</button>
+            </div>
+
+            <form id="newBookingForm" class="ff-px-24 ff-pb-24">
+                <div class="d-grid ff-grid-cols-3 ff-gap-8 ff-py-20">
+                    <div id="bookingStepIndicator1" class="d-flex align-items-center ff-gap-8 ff-radius-12 ff-bg-primary ff-text-white ff-px-12 ff-py-10 ff-fs-12 ff-weight-bold"><span class="ff-w-28px ff-h-28px ff-radius-999 ff-bg-white-a20 d-flex align-items-center justify-content-center">01</span> Service & Pet</div>
+                    <div id="bookingStepIndicator2" class="d-flex align-items-center ff-gap-8 ff-radius-12 ff-bg-slate-100 ff-text-muted ff-px-12 ff-py-10 ff-fs-12 ff-weight-bold"><span class="ff-w-28px ff-h-28px ff-radius-999 ff-bg-white ff-text-primary d-flex align-items-center justify-content-center">02</span> Date & Time</div>
+                    <div id="bookingStepIndicator3" class="d-flex align-items-center ff-gap-8 ff-radius-12 ff-bg-slate-100 ff-text-muted ff-px-12 ff-py-10 ff-fs-12 ff-weight-bold"><span class="ff-w-28px ff-h-28px ff-radius-999 ff-bg-white ff-text-primary d-flex align-items-center justify-content-center">03</span> Final Summary</div>
+                </div>
+
+                <section id="bookingStep1" class="d-grid ff-grid-cols-1 ff-md-grid-cols-2 ff-gap-16">
+                    <div class="ff-radius-16 ff-border ff-border-slate-200 ff-p-16 ff-space-y-12">
+                        <h4 class="ff-weight-bold ff-text-slate-900">Add Pet</h4>
+                        <div class="d-grid ff-grid-cols-1 ff-sm-grid-cols-2 ff-gap-12">
+                            <div><label class="d-block ff-fs-12 ff-weight-semibold ff-text-slate-700 ff-mb-4">Pet Owner *</label><input required id="nbOwner" type="text" placeholder="Owner name" class="w-100 ff-radius-12 ff-border ff-border-slate-300 ff-px-12 ff-py-8 ff-fs-14"></div>
+                            <div><label class="d-block ff-fs-12 ff-weight-semibold ff-text-slate-700 ff-mb-4">Contact Number *</label><input required id="nbPhone" type="tel" placeholder="0917-555-0192" class="w-100 ff-radius-12 ff-border ff-border-slate-300 ff-px-12 ff-py-8 ff-fs-14"></div>
+                            <div><label class="d-block ff-fs-12 ff-weight-semibold ff-text-slate-700 ff-mb-4">Pet Name *</label><input required id="nbPet" type="text" placeholder="Pet name" class="w-100 ff-radius-12 ff-border ff-border-slate-300 ff-px-12 ff-py-8 ff-fs-14"></div>
+                            <div><label class="d-block ff-fs-12 ff-weight-semibold ff-text-slate-700 ff-mb-4">Breed</label><input id="nbBreed" type="text" placeholder="Breed" class="w-100 ff-radius-12 ff-border ff-border-slate-300 ff-px-12 ff-py-8 ff-fs-14"></div>
+                        </div>
+                        <div>
+                            <label class="d-block ff-fs-12 ff-weight-semibold ff-text-slate-700 ff-mb-4">Pet Type</label>
+                            <div class="d-flex ff-gap-8">
+                                <button type="button" id="nbSpeciesDog" onclick="setBookingSpecies('Dog')" class="ff-px-16 ff-py-8 ff-radius-999 ff-fs-12 ff-weight-bold ff-bg-primary ff-text-white">Dog</button>
+                                <button type="button" id="nbSpeciesCat" onclick="setBookingSpecies('Cat')" class="ff-px-16 ff-py-8 ff-radius-999 ff-fs-12 ff-weight-bold ff-bg-slate-100 ff-text-slate-600">Cat</button>
+                            </div>
+                        </div>
+                        <div><label class="d-block ff-fs-12 ff-weight-semibold ff-text-slate-700 ff-mb-4">Size Tier</label><select id="nbSize" onchange="renderBookingCatalog()" class="w-100 ff-radius-12 ff-border ff-border-slate-300 ff-px-12 ff-py-8 ff-fs-14"><option value="Small">Small (≤5kg)</option><option value="Medium">Medium (6–11kg)</option><option value="Large">Large (12–20kg)</option><option value="X-Large">X-Large (20+kg)</option><option value="XX-Large">XX-Large (30+kg)</option></select></div>
+                        <div><label class="d-block ff-fs-12 ff-weight-semibold ff-text-slate-700 ff-mb-4">Special Note</label><textarea id="nbRemarks" rows="2" placeholder="Optional grooming notes" class="w-100 ff-radius-12 ff-border ff-border-slate-300 ff-px-12 ff-py-8 ff-fs-14"></textarea></div>
+                    </div>
+                    <div class="ff-space-y-12">
+                        <h4 class="ff-weight-bold ff-text-slate-900">Select Package</h4>
+                        <div id="bookingPackageCatalog" class="ff-space-y-8"></div>
+                        <h4 class="ff-weight-bold ff-text-slate-900 ff-pt-8">Add-ons (Optional)</h4>
+                        <div id="bookingAddonCatalog" class="d-grid ff-grid-cols-1 ff-sm-grid-cols-2 ff-gap-8"></div>
+                    </div>
+                </section>
+
+                <section id="bookingStep2" class="d-none d-grid ff-grid-cols-1 ff-md-grid-cols-2 ff-gap-16">
+                    <div class="ff-radius-16 ff-border ff-border-slate-200 ff-p-16">
+                        <h4 class="ff-weight-bold ff-text-slate-900 ff-mb-12">Select Date</h4>
+                        <div class="d-flex align-items-center justify-content-between ff-mb-8">
+                            <button type="button" onclick="navigateBookingCalendar(-1)" class="ff-w-32px ff-h-32px ff-radius-999 ff-hover-bg-slate-100 ff-text-slate-500">&lt;</button>
+                            <strong id="bookingCalendarTitle" class="ff-fs-14 ff-text-slate-800"></strong>
+                            <button type="button" onclick="navigateBookingCalendar(1)" class="ff-w-32px ff-h-32px ff-radius-999 ff-hover-bg-slate-100 ff-text-slate-500">&gt;</button>
+                        </div>
+                        <div id="bookingCalendarGrid" class="text-center"></div>
+                        <input required id="nbDate" type="hidden" value="">
+                    </div>
+                    <div class="ff-radius-16 ff-border ff-border-slate-200 ff-p-20 ff-bg-slate-50">
+                        <h4 class="ff-weight-bold ff-text-slate-900 ff-mb-12">Select Time Slot</h4>
+                        <div class="ff-mb-12">
+                            <label class="d-block ff-fs-12 ff-weight-semibold ff-text-slate-700 ff-mb-4">Assigned Groomer</label>
+                            <select id="nbGroomer" onchange="refreshBookingTimeSlots()" class="w-100 ff-radius-12 ff-border ff-border-slate-300 ff-px-12 ff-py-8 ff-fs-14 ff-bg-white"></select>
+                        </div>
+                        <div class="ff-fs-11 ff-weight-semibold ff-text-slate-500 ff-mb-8">Available appointment times</div>
+                        <div class="d-grid ff-grid-cols-2 ff-sm-grid-cols-3 ff-gap-10">
+                            <button type="button" data-booking-time="09:00 AM" onclick="selectBookingTime('09:00 AM')" class="booking-time-btn ff-radius-999 ff-border ff-border-primary ff-bg-primary ff-px-12 ff-py-8 ff-fs-12 ff-weight-semibold ff-text-white">09:00 AM</button>
+                            <button type="button" data-booking-time="10:30 AM" onclick="selectBookingTime('10:30 AM')" class="booking-time-btn ff-radius-999 ff-border ff-border-slate-300 ff-bg-white ff-px-12 ff-py-8 ff-fs-12 ff-weight-semibold ff-text-slate-700">10:30 AM</button>
+                            <button type="button" data-booking-time="01:00 PM" onclick="selectBookingTime('01:00 PM')" class="booking-time-btn ff-radius-999 ff-border ff-border-slate-300 ff-bg-white ff-px-12 ff-py-8 ff-fs-12 ff-weight-semibold ff-text-slate-700">01:00 PM</button>
+                            <button type="button" data-booking-time="02:30 PM" onclick="selectBookingTime('02:30 PM')" class="booking-time-btn ff-radius-999 ff-border ff-border-slate-300 ff-bg-white ff-px-12 ff-py-8 ff-fs-12 ff-weight-semibold ff-text-slate-700">02:30 PM</button>
+                            <button type="button" data-booking-time="04:00 PM" onclick="selectBookingTime('04:00 PM')" class="booking-time-btn ff-radius-999 ff-border ff-border-slate-300 ff-bg-white ff-px-12 ff-py-8 ff-fs-12 ff-weight-semibold ff-text-slate-700">04:00 PM</button>
+                            <button type="button" data-booking-time="05:00 PM" onclick="selectBookingTime('05:00 PM')" class="booking-time-btn ff-radius-999 ff-border ff-border-slate-300 ff-bg-white ff-px-12 ff-py-8 ff-fs-12 ff-weight-semibold ff-text-slate-700">05:00 PM</button>
+                        </div>
+                        <input type="hidden" id="nbTime" value="09:00 AM">
+                        <div class="ff-border-top ff-border-slate-200 ff-mt-20 ff-pt-16">
+                            <h4 class="ff-weight-bold ff-text-slate-900 ff-mb-8">Appointment Summary</h4>
+                            <div id="bookingSummaryPreview" class="ff-fs-12 ff-space-y-8 ff-text-slate-700"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="bookingStep3" class="d-none">
+                    <div class="ff-radius-16 ff-border ff-border-slate-200 ff-p-20">
+                        <h4 class="ff-fs-18 ff-weight-bold ff-text-slate-900 ff-mb-16">Final Booking Summary</h4>
+                        <div id="bookingFinalSummary" class="d-grid ff-grid-cols-1 ff-md-grid-cols-2 ff-gap-16 ff-fs-14"></div>
+                        <div class="ff-mt-16 ff-radius-12 ff-bg-mint-strong ff-text-success-green ff-p-12 ff-fs-14 ff-weight-semibold">No deposit is required for admin-created bookings.</div>
+                    </div>
+                </section>
+
+                <div class="d-flex align-items-center justify-content-end ff-gap-10 ff-pt-16 ff-mt-16 ff-border-top ff-border-slate-100">
+                    <button type="button" onclick="closeModal('newBookingModal')" class="ff-px-16 ff-py-10 ff-radius-12 ff-fs-14 ff-weight-semibold ff-text-slate-600 ff-hover-bg-slate-100">Cancel</button>
+                    <button type="button" id="bookingBackBtn" onclick="changeBookingStep(-1)" class="d-none ff-px-16 ff-py-10 ff-radius-12 ff-fs-14 ff-weight-semibold ff-border ff-border-slate-300 ff-text-slate-600">Back</button>
+                    <button type="button" id="bookingNextBtn" onclick="changeBookingStep(1)" class="ff-px-20 ff-py-10 ff-radius-12 ff-fs-14 ff-weight-semibold ff-bg-primary ff-text-white">Next</button>
+                    <button type="submit" id="bookingConfirmBtn" class="d-none ff-px-20 ff-py-10 ff-radius-12 ff-fs-14 ff-weight-semibold ff-bg-green ff-text-white">Confirm Booking</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. + Add New Service Modal -->
+    <div id="newServiceModal" class="position-fixed ff-inset-0 ff-z-50 d-none align-items-center justify-content-center ff-bg-slate-900-a50 ff-blur-xs ff-p-16">
+        <div class="ff-bg-white ff-radius-24 ff-max-w-448px w-100 ff-p-24 ff-shadow-xl ff-border ff-border-slate-100 fade-in">
+            <div class="d-flex align-items-center justify-content-between ff-pb-16 ff-border-bottom ff-border-slate-100">
+                <div>
+                    <span class="ff-fs-12 ff-weight-bold text-uppercase ff-tracking-wide ff-text-blue">Catalog Management</span>
+                    <h3 class="ff-fs-18 ff-weight-bold ff-text-slate-900">Add Grooming Service</h3>
+                </div>
+                <button onclick="closeModal('newServiceModal')" class="ff-w-32px ff-h-32px ff-radius-999 ff-bg-slate-100 ff-hover-bg-slate-200 d-flex align-items-center justify-content-center ff-text-slate-600">✕</button>
+            </div>
+
+            <form id="newServiceForm" class="ff-py-16 ff-space-y-14" >
+                <input type="hidden" id="nsServiceId" value="0">
+                <div>
+                    <label class="d-block ff-fs-12 ff-weight-semibold ff-text-slate-700 ff-mb-4">Service Name *</label>
+                    <input required id="nsName" type="text" placeholder="e.g., De-Shedding Spa Treatment" class="w-100 ff-radius-12 ff-border ff-border-slate-300 ff-px-14 ff-py-8 ff-fs-14 ff-outline-none ff-focus-border-blue" />
+                </div>
+
+                <div class="d-grid ff-grid-cols-2 ff-gap-12">
+                    <div>
+                        <label class="d-block ff-fs-12 ff-weight-semibold ff-text-slate-700 ff-mb-4">Category</label>
+                        <select id="nsCategory" class="w-100 ff-radius-12 ff-border ff-border-slate-300 ff-px-12 ff-py-8 ff-fs-14 ff-outline-none ff-focus-border-blue">
+                            <option value="Dog Grooming">Dog Grooming Package</option>
+                            <option value="Cat Grooming">Cat Grooming Package</option>
+                            <option value="Other Services">Add-on — Dogs and Cats</option>
+                            <option value="Dog AddOn">Add-on — Dogs Only</option>
+                            <option value="Cat AddOn">Add-on — Cats Only</option>
+                            <p class="small text-muted mt-2">
+    Leave a price blank if the service is unavailable
+    for that pet size.
+</p>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="d-block ff-fs-12 ff-weight-semibold ff-text-slate-700 ff-mb-4">Duration (mins)</label>
+                        <input required id="nsDuration" type="number" value="60" min="15" step="15" class="w-100 ff-radius-12 ff-border ff-border-slate-300 ff-px-12 ff-py-8 ff-fs-14 ff-outline-none ff-focus-border-blue" />
+                    </div>
+                </div>
+
+                <div>
+                    <label class="d-block ff-fs-12 ff-weight-semibold ff-text-slate-700 ff-mb-4">Description *</label>
+                    <textarea required id="nsDesc" rows="2" placeholder="Describe included treatments..." class="w-100 ff-radius-12 ff-border ff-border-slate-300 ff-px-14 ff-py-8 ff-fs-14 ff-outline-none ff-focus-border-blue"></textarea>
+                </div>
+
+                <div class="d-grid ff-grid-cols-2 ff-sm-grid-cols-3 ff-lg-grid-cols-5 ff-gap-10">
+                    <div>
+                        <label class="d-block ff-fs-11 ff-weight-semibold ff-text-slate-700 ff-mb-4">Small (₱)</label>
+                        <input required id="nsPriceS" type="number" value="425" class="w-100 ff-radius-12 ff-border ff-border-slate-300 ff-px-12 ff-py-8 ff-fs-14 ff-outline-none ff-focus-border-blue" />
+                    </div>
+                    <div>
+                        <label class="d-block ff-fs-11 ff-weight-semibold ff-text-slate-700 ff-mb-4">Medium (₱)</label>
+                        <input required id="nsPriceM" type="number" value="550" class="w-100 ff-radius-12 ff-border ff-border-slate-300 ff-px-12 ff-py-8 ff-fs-14 ff-outline-none ff-focus-border-blue" />
+                    </div>
+                    <div>
+                        <label class="d-block ff-fs-11 ff-weight-semibold ff-text-slate-700 ff-mb-4">Large (₱)</label>
+                        <input required id="nsPriceL" type="number" value="720" class="w-100 ff-radius-12 ff-border ff-border-slate-300 ff-px-12 ff-py-8 ff-fs-14 ff-outline-none ff-focus-border-blue" />
+                    </div>
+                    <div>
+                        <label class="d-block ff-fs-11 ff-weight-semibold ff-text-slate-700 ff-mb-4">X-Large (₱)</label>
+                        <input required id="nsPriceXL" type="number" value="935" class="w-100 ff-radius-12 ff-border ff-border-slate-300 ff-px-12 ff-py-8 ff-fs-14 ff-outline-none ff-focus-border-blue" />
+                    </div>
+                    <div>
+                        <label class="d-block ff-fs-11 ff-weight-semibold ff-text-slate-700 ff-mb-4">XX-Large (₱)</label>
+                        <input required id="nsPriceXXL" type="number" value="1105" class="w-100 ff-radius-12 ff-border ff-border-slate-300 ff-px-12 ff-py-8 ff-fs-14 ff-outline-none ff-focus-border-blue" />
+                    </div>
+                </div>
+
+                <div>
+                    <label class="d-block ff-fs-12 ff-weight-semibold ff-text-slate-700 ff-mb-4">Required Deposit Rule</label>
+                    <input required id="nsDepositRule" type="text" value="₱150 to reserve the slot" class="w-100 ff-radius-12 ff-border ff-border-slate-300 ff-px-14 ff-py-8 ff-fs-14 ff-outline-none ff-focus-border-blue" />
+                </div>
+
+                <div class="d-flex align-items-center justify-content-end ff-gap-10 ff-pt-12 ff-border-top ff-border-slate-100">
+                    <button type="button" onclick="closeModal('newServiceModal')" class="ff-px-16 ff-py-10 ff-radius-12 ff-fs-14 ff-weight-semibold ff-text-slate-600 ff-hover-bg-slate-100">Cancel</button>
+                    <button type="submit" class="ff-px-20 ff-py-10 ff-radius-12 ff-fs-14 ff-weight-semibold ff-bg-blue ff-hover-bg-blue-dark ff-text-white ff-shadow-sm">
+                        Save Service
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. Calendar Appointment Quick-Preview Popover Modal -->
+    <div id="calendarEventModal" class="position-fixed ff-inset-0 ff-z-50 d-none align-items-center justify-content-center ff-bg-slate-900-a40 ff-blur-xs ff-p-16">
+        <div class="ff-bg-white ff-radius-24 ff-max-w-384px w-100 ff-p-20 ff-shadow-xl ff-border ff-border-slate-100 fade-in">
+            <div class="d-flex align-items-start justify-content-between ff-gap-8 ff-pb-12 ff-border-bottom ff-border-slate-100">
+                <div>
+                    <span id="calEvBadge" class="d-inline-block ff-fs-11 ff-weight-bold ff-px-10 ff-py-2 ff-radius-999 ff-bg-blue-100 ff-text-blue-800 ff-mb-4">Confirmed</span>
+                    <h4 class="ff-fs-16 ff-weight-bold ff-text-slate-900" id="calEvPetOwner">Mochi (Camille Reyes)</h4>
+                    <p class="ff-fs-12 ff-text-slate-500" id="calEvTimeGroomer">09:00 AM • Groomer Bea</p>
+                </div>
+                <button onclick="closeModal('calendarEventModal')" class="ff-w-28px ff-h-28px ff-radius-999 ff-bg-slate-100 ff-hover-bg-slate-200 d-flex align-items-center justify-content-center ff-text-slate-600 ff-fs-12">✕</button>
+            </div>
+
+            <div class="ff-py-14 ff-space-y-8 ff-fs-12">
+                <div class="d-flex justify-content-between">
+                    <span class="ff-text-slate-500">Service:</span>
+                    <span class="ff-weight-semibold ff-text-slate-800" id="calEvService">Dog Complete Care</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span class="ff-text-slate-500">Deposit Status:</span>
+                    <span class="ff-weight-semibold" id="calEvDeposit">Verified (₱150)</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span class="ff-text-slate-500">Service total / balance due:</span>
+                    <span class="ff-weight-semibold" id="calEvBalance">₱0 / ₱0</span>
+                </div>
+                <div class="ff-bg-slate-50 ff-p-10 ff-radius-12 ff-border ff-border-slate-200-a70 ff-text-slate-600 ff-mt-8">
+                    <span class="ff-weight-semibold ff-text-slate-700 d-block ff-mb-2">Latest Remark:</span>
+                    <span id="calEvRemarks">Deposit verified via GCash.</span>
+                </div>
+            </div>
+
+            <div class="d-grid ff-grid-cols-2 ff-gap-8 ff-pt-8">
+                <button id="calQuickConfirmBtn" class="ff-py-8 ff-px-12 ff-radius-12 ff-bg-mint-verified ff-hover-bg-mint-hover ff-text-deep-green ff-weight-semibold ff-fs-12">✓ Mark Confirmed</button>
+                <button id="calQuickCompleteBtn" class="ff-py-8 ff-px-12 ff-radius-12 ff-bg-blue-50 ff-hover-bg-blue-100 ff-text-blue ff-weight-semibold ff-fs-12">★ Mark Completed</button>
+                <button id="calQuickRemarksBtn" class="ff-col-span-2 ff-py-8 ff-px-12 ff-radius-12 ff-border ff-border-slate-200 ff-hover-bg-slate-50 ff-text-slate-700 ff-weight-semibold ff-fs-12">✎ Edit Remarks & Status</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="removeGroomerModal" role="dialog" aria-modal="true" aria-labelledby="removeGroomerTitle" aria-describedby="removeGroomerDescription"
+         class="position-fixed ff-inset-0 ff-z-60 d-none align-items-center justify-content-center ff-bg-slate-900-a50 ff-blur-xs ff-p-16">
+        <div class="ff-bg-white ff-radius-24 ff-max-w-384px w-100 ff-p-24 ff-shadow-xl ff-border ff-border-slate-100 fade-in">
+            <div class="ff-w-48px ff-h-48px ff-radius-999 ff-bg-rose-50 ff-text-rose-700 d-flex align-items-center justify-content-center ff-mb-16">
+                <svg class="ff-w-24px ff-h-24px" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 7h12m-10 0 .7 13h6.6L16 7M9 7V4h6v3m-4 4v5m2-5v5" />
+                </svg>
+            </div>
+            <h3 id="removeGroomerTitle" class="ff-fs-18 ff-weight-bold ff-text-ink">Remove this groomer?</h3>
+            <p id="removeGroomerDescription" class="ff-fs-14 ff-text-muted ff-mt-8">
+                <span id="removeGroomerName" class="ff-weight-semibold ff-text-ink"></span> will no longer be available for new bookings.
+                Past appointment history will be kept.
+            </p>
+            <div class="d-flex justify-content-end ff-gap-8 ff-mt-24">
+                <button id="cancelRemoveGroomerBtn" type="button" onclick="cancelGroomerRemoval()"
+                        class="ff-px-16 ff-py-10 ff-radius-12 ff-fs-14 ff-weight-semibold ff-text-slate-600 ff-hover-bg-slate-100">
+                    Cancel
+                </button>
+                <button id="confirmRemoveGroomerBtn" type="button" onclick="confirmGroomerRemoval()"
+                        class="ff-px-16 ff-py-10 ff-radius-12 ff-fs-14 ff-weight-semibold ff-bg-rose-700 ff-hover-bg-rose-800 ff-text-white">
+                    Remove Groomer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <partial name="_CreateAdminAccount" />
+
+    <!-- Toast Notification -->
+    <div id="toastContainer" class="position-fixed ff-bottom-20px ff-right-20px ff-z-50 d-flex flex-column ff-gap-8 ff-pointer-none"></div>
+
+    <div id="adminSecurityToken" hidden>
+        @Html.AntiForgeryToken()
+    </div>
+
+    <!-- ==================== APPLICATION LOGIC & STATE ==================== -->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/admin.js" asp-append-version="true"></script>
+    <script src="~/js/admin-account.js" asp-append-version="true"></script>
+</body>
+</html>

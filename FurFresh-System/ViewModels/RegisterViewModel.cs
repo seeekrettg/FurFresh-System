@@ -4,13 +4,9 @@ namespace FurFresh_System.ViewModels
 {
     public class RegisterViewModel
     {
-        [Required(ErrorMessage = "First name is required.")]
+        [Required(ErrorMessage = "Full name is required.")]
         [StringLength(100)]
-        public string FirstName { get; set; } = "";
-
-        [Required(ErrorMessage = "Last name is required.")]
-        [StringLength(100)]
-        public string LastName { get; set; } = "";
+        public string FullName { get; set; } = string.Empty;
 
 
         [Required(ErrorMessage = "Email is required.")]

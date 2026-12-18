@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261218021001_AddAppointmentRescheduling";
+    public override string LastMigrationId => "20261218060939_Phase5PaymentVerificationUpdate";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -37,6 +37,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("AdminRemarks")
                     .HasColumnType("nvarchar(max)");
+
+                b.Property<bool>("AgreedToPolicies")
+                    .HasColumnType("bit");
 
                 b.Property<decimal?>("BookedPrice")
                     .HasColumnType("decimal(10,2)");
@@ -66,8 +69,17 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("PaymentProofUrl")
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<DateTime?>("PaymentVerifiedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<int?>("PaymentVerifiedBy")
+                    .HasColumnType("int");
+
                 b.Property<int>("PetId")
                     .HasColumnType("int");
+
+                b.Property<DateTime?>("PoliciesAcceptedAt")
+                    .HasColumnType("datetime2");
 
                 b.Property<string>("ReferenceNumber")
                     .IsRequired()
@@ -83,6 +95,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<int>("ServiceId")
                     .HasColumnType("int");
+
+                b.Property<string>("SpecialNote")
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
 
                 b.Property<int>("UserId")
                     .HasColumnType("int");

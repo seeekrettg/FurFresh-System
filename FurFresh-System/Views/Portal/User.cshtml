@@ -1,0 +1,38 @@
+﻿@{
+    Layout = "~/Views/Shared/_PortalLayout.cshtml";
+    ViewData["Title"] = "Profile";
+}
+
+<header class="portal-header">
+    <div>
+        <h1 class="portal-title">Profile</h1>
+        <p class="portal-subtitle">Review your account details and contact information.</p>
+    </div>
+</header>
+
+<div class="portal-body">
+    <div class="portal-two">
+        <section class="portal-card portal-panel">
+            <div class="portal-card__head portal-divider">
+                <h2 class="portal-card__title portal-card__title--dark">Account Information</h2>
+                <button type="button" class="btn portal-btn-small" data-open-modal="editProfileModal">Edit</button>
+            </div>
+            <dl class="portal-fields">
+                <div><dt>Full Name</dt><dd>Not provided</dd></div>
+                <div><dt>Email</dt><dd>Not provided</dd></div>
+                <div><dt>Phone Number</dt><dd>Not provided</dd></div>
+            </dl>
+        </section>
+
+        <section class="portal-card portal-panel">
+            <h2 class="portal-card__title portal-card__title--dark portal-divider">Security</h2>
+            <p class="portal-muted">Keep your account protected by updating your password periodically.</p>
+            <div class="portal-actions justify-content-start">
+                <button type="button" class="btn portal-btn-outline" data-open-modal="forgotPasswordModal">Change Password</button>
+            </div>
+        </section>
+    </div>
+
+    <partial name="~/Views/Modals/_EditProfileModal.cshtml" />
+    <partial name="~/Views/Modals/_ForgotPasswordModal.cshtml" />
+</div>

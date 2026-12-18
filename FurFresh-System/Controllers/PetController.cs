@@ -241,6 +241,46 @@ namespace FurFresh_System.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = "Admin")]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ArchivePet(int petId)
+        {
+            var pet = await _db.Pets.FindAsync(petId);
+
+            if (pet == null || pet.IsArchived)
+            {
+                return NotFound(new
+                {
+                    message = "Pet not found."
+                });
+            }
+
+            bool hasActiveBookings = await _db.Appointments
+                .AnyAsync(a =>
+                    a.PetId == petId &&
+                    (a.BookingStatus == "Pending" ||
+                     a.BookingStatus == "Confirmed" ||
+                     a.BookingStatus == "In Progress"));
+
+            if (hasActiveBookings)
+            {
+                return BadRequest(new
+                {
+                    message = "This pet has active appointments."
+                });
+            }
+
+            pet.IsArchived = true;
+
+            await _db.SaveChangesAsync();
+
+            return Json(new
+            {
+                success = true,
+                message = "Pet archived successfully."
+            });
+        }
 
     }
 }

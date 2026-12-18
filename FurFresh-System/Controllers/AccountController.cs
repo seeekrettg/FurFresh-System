@@ -49,7 +49,7 @@ namespace FurFresh_System.Controllers
 
             var user = new User
             {
-                FullName = $"{vm.FirstName.Trim()} {vm.LastName.Trim()}",
+                FullName = vm.FullName.Trim(),
                 Email = email,
                 ContactNumber = vm.PhoneNumber.Trim(),
                 UserRole = Roles.PetOwner,
@@ -144,5 +144,7 @@ namespace FurFresh_System.Controllers
         {
             return Content("Access denied. You do not have permission to view this page.");
         }
+
+
     }
 }

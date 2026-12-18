@@ -8,6 +8,278 @@
     var hasData = pets.Any();
 }
 
+<style>
+    #addPetModal,
+    #editPetModal {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+        #addPetModal .modal-dialog,
+        #editPetModal .modal-dialog {
+            box-sizing: border-box;
+            width: calc(100% - 2.5rem) !important;
+            max-width: 860px !important;
+            margin: 1.25rem auto !important;
+            min-height: calc(100% - 2.5rem);
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        #addPetModal .modal-content.portal-modal,
+        #editPetModal .modal-content.portal-modal {
+            /* Override the shared narrow .portal-modal width, not just the dialog. */
+            box-sizing: border-box;
+            width: 100% !important;
+            max-width: none !important;
+            min-width: 0 !important;
+            margin: 0 auto !important;
+            height: auto !important;
+            min-height: 0 !important;
+            display: flex;
+            flex-direction: column;
+            padding: 1.2rem 1.5rem;
+            gap: 0.65rem;
+            border-radius: 18px;
+            max-height: none !important;
+            overflow: visible !important;
+        }
+
+        #addPetModal .portal-field,
+        #editPetModal .portal-field {
+            margin-bottom: 0;
+        }
+
+        #addPetModal .portal-label,
+        #editPetModal .portal-label {
+            font-size: 0.86rem;
+            margin-bottom: 0.25rem;
+        }
+
+        #addPetModal .portal-input,
+        #editPetModal .portal-input {
+            padding: 0.42rem 0.72rem;
+            font-size: 0.88rem;
+        }
+
+        #addPetModal .portal-chips,
+        #editPetModal .portal-chips {
+            gap: 0.4rem;
+        }
+
+        #addPetModal .portal-chip span,
+        #editPetModal .portal-chip span {
+            padding: 0.3rem 0.78rem;
+            font-size: 0.84rem;
+        }
+
+        #addPetModal .portal-btn,
+        #editPetModal .portal-btn {
+            padding: 0.55rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        #addPetModal .pet-form-grid,
+        #editPetModal .pet-form-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            column-gap: 1rem;
+            row-gap: 0.6rem;
+            align-items: start;
+        }
+
+    .pet-form-grid .portal-field {
+        grid-column: span 2;
+        min-width: 0;
+    }
+
+    .pet-form-grid .pet-field-half {
+        grid-column: span 3;
+    }
+
+    .pet-form-grid .pet-field-wide {
+        grid-column: 1 / -1;
+    }
+
+    /* Size uses the whole row unless the female-specific field is visible. */
+    .pet-form-grid .pet-size-field {
+        grid-column: 1 / -1;
+    }
+
+    .pet-form-grid:has(.pet-conditional-box:not([style*="display: none"])) .pet-size-field {
+        grid-column: span 3;
+    }
+
+    .pet-form-grid .portal-input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .pet-form-grid .portal-chips {
+        flex-wrap: wrap;
+    }
+
+    .pet-form-grid textarea.portal-input {
+        min-height: 56px;
+        resize: vertical;
+    }
+
+    #addPetModal .pet-modal-submit,
+    #editPetModal .pet-modal-submit {
+        align-self: flex-end;
+        min-width: 170px;
+    }
+
+    /* Short/narrow screens can still scroll rather than clipping the actions. */
+    @@media (max-width: 640px) {
+        #addPetModal .modal-dialog,
+        #editPetModal .modal-dialog {
+            width: calc(100% - 1rem) !important;
+            margin: 0.5rem auto !important;
+            min-height: calc(100% - 1rem);
+        }
+
+        #addPetModal .modal-content.portal-modal,
+        #editPetModal .modal-content.portal-modal {
+            padding: 1rem;
+        }
+
+        #addPetModal .pet-form-grid,
+        #editPetModal .pet-form-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+            #addPetModal .pet-form-grid .portal-field,
+            #editPetModal .pet-form-grid .portal-field {
+                grid-column: 1 / -1;
+            }
+
+        #addPetModal .pet-modal-submit,
+        #editPetModal .pet-modal-submit {
+            align-self: stretch;
+        }
+    }
+
+    .pet-conditional-box {
+        background: #f7f9fb;
+        border: 1px solid #d8e2ec;
+        border-radius: 12px;
+        padding: 0.65rem 0.8rem;
+    }
+
+    .pet-age-warning {
+        color: #b91c1c;
+        font-size: 0.76rem;
+        margin-top: 0.2rem;
+        display: none;
+    }
+
+    .pet-age-ok {
+        color: #266e52;
+        font-size: 0.76rem;
+        margin-top: 0.2rem;
+        display: none;
+    }
+
+    .portal-two .pet-empty-card {
+        box-sizing: border-box;
+        width: 100% !important;
+        max-width: 520px !important;
+        min-height: 180px;
+        justify-self: start;
+        align-self: start;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 8px;
+    }
+
+    .pet-empty-card h3,
+    .pet-empty-card p {
+        margin: 0;
+    }
+
+
+    /* Pet-only feedback; keeps the other portal pages unchanged. */
+    .pet-notice {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+        padding: 0.65rem 0.85rem;
+        border: 1px solid;
+        border-radius: 10px;
+        font-size: 0.86rem;
+        line-height: 1.4;
+    }
+
+        .pet-notice[hidden] {
+            display: none !important;
+        }
+
+    .pet-notice--success {
+        background: #e9f6ef;
+        color: #266e52;
+        border-color: #bbddcb;
+    }
+
+    .pet-notice--error {
+        background: #fff1f1;
+        color: #9f2929;
+        border-color: #efc6c6;
+    }
+
+    .pet-notice--info {
+        background: #eef5fb;
+        color: #305b83;
+        border-color: #ccddeb;
+    }
+
+    .pet-page-notice {
+        margin-bottom: 1rem;
+    }
+
+    .pet-notice__text {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .pet-notice__close {
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font-size: 1.2rem;
+        line-height: 1;
+        padding: 0.1rem 0.25rem;
+        flex-shrink: 0;
+        cursor: pointer;
+    }
+
+    .pet-form-grid .portal-input[aria-invalid="true"] {
+        border-color: #c24141 !important;
+    }
+
+    .pet-form-grid .pet-field-error {
+        color: #a92929;
+        font-size: 0.76rem;
+        margin-top: 0.2rem;
+        display: block;
+    }
+
+    .pet-form-grid .pet-invalid-group .portal-chip span {
+        border-color: #c24141;
+    }
+
+    .pet-form-grid input[type="checkbox"][aria-invalid="true"] {
+        outline: 1px solid #c24141;
+        outline-offset: 2px;
+    }
+
+</style>
+
 <header class="portal-header">
     <div>
         <h1 class="portal-title">My Pets</h1>
@@ -87,15 +359,27 @@
                             <dd>@pet.PetSize</dd>
                         </div>
 
-                        <div>
-                            <dt>Grooming Notes</dt>
-                            <dd>
-                                @(string.IsNullOrWhiteSpace(pet.GroomingNotes) ? "None" : pet.GroomingNotes)
-                            </dd>
+                        
+                            <div>
+                                <dt>Grooming Notes</dt>
+                                <dd>
+                                    @(string.IsNullOrWhiteSpace(pet.GroomingNotes) ? "None" : pet.GroomingNotes)
+                                </dd>
+                            </div>
+
+                        </dl>
+
+                        <!-- GROOMING HISTORY BUTTON -->
+                        <div class="d-flex justify-content-end mt-3">
+                            <a asp-controller="GroomingHistory"
+                               asp-action="Index"
+                               asp-route-petId="@pet.PetId"
+                               class="btn portal-btn-outline">
+                                Grooming History
+                            </a>
                         </div>
 
-                    </dl>
-                </section>
+                    </section>
             }
         </div>
     }
@@ -109,6 +393,7 @@
     }
 </div>
 
+<!-- ADD PET MODAL -->
 <div class="modal fade" id="addPetModal" tabindex="-1" aria-labelledby="addPetTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content portal-modal">

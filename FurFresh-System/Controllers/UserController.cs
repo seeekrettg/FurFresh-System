@@ -128,6 +128,13 @@ namespace FurFresh_System.Controllers
                 return Forbid();
             }
 
+            // Customers cannot change their email through this form
+            if (!isAdmin)
+            {
+                vm.Email = user.Email;
+                ModelState.Remove(nameof(vm.Email));
+            }
+
             if (ModelState.IsValid)
             {
                 var email = vm.Email.Trim();
@@ -237,6 +244,57 @@ namespace FurFresh_System.Controllers
                 "Customer account deactivated successfully.";
 
             return RedirectToAction("Index");
+
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SetCustomerStatus(
+    int userId, bool isActive)
+        {
+            var customer = await _db.Users
+                .FirstOrDefaultAsync(u =>
+                    u.UserId == userId &&
+                    u.UserRole == Roles.PetOwner);
+
+            if (customer == null)
+            {
+                return NotFound(new
+                {
+                    message = "Customer not found."
+                });
+            }
+
+            if (!isActive)
+            {
+                bool hasActiveBookings = await _db.Appointments
+                    .AnyAsync(a =>
+                        a.UserId == userId &&
+                        (a.BookingStatus == "Pending" ||
+                         a.BookingStatus == "Confirmed" ||
+                         a.BookingStatus == "In Progress"));
+
+                if (hasActiveBookings)
+                {
+                    return BadRequest(new
+                    {
+                        message = "Customer has active appointments."
+                    });
+                }
+            }
+
+            customer.IsActive = isActive;
+
+            await _db.SaveChangesAsync();
+
+            return Json(new
+            {
+                success = true,
+                message = isActive
+                    ? "Customer reactivated successfully."
+                    : "Customer deactivated successfully."
+            });
         }
     }
 }

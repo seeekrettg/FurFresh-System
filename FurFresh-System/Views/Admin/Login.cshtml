@@ -1,0 +1,147 @@
+﻿@model FurFresh_System.ViewModels.LoginViewModel
+@{
+    Layout = null;
+    var showAccountPreview = false;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Login - FurFresh</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght%40400;500;600;700;800&amp;display=swap" />
+    @if (showAccountPreview)
+    {
+        <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+    }
+    <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
+</head>
+<body class="af-page af-admin-login">
+    <div class="af-mobile-bar d-lg-none">
+        <span class="af-wordmark">FURFRESH</span>
+    </div>
+
+    <main class="row g-0 af-row">
+        <aside class="col-lg-5 af-brand d-none d-lg-flex flex-column justify-content-between p-5">
+            <div>
+                <span class="af-wordmark">FURFRESH</span>
+            </div>
+
+            <div class="af-brand__copy">
+                <h2>Manage with care.</h2>
+                <p>Manage grooming appointments, customers, pets, and services in one place.</p>
+            </div>
+
+            <p class="af-brand__foot">FurFresh Administration</p>
+        </aside>
+
+        <section class="col-12 col-lg-7 af-panel d-flex flex-column justify-content-center px-4 px-md-5 py-4">
+            <div class="af-form-wrap w-100 mx-auto">
+                <a class="af-back d-inline-flex align-items-center gap-2 mb-4" asp-controller="Home" asp-action="Index">
+                    <svg width="23" height="10" viewBox="0 0 23 10" fill="none" stroke="currentColor" aria-hidden="true">
+                        <path d="M23 5H1M5 1L1 5l4 4" />
+                    </svg>
+                    Back to Home
+                </a>
+
+                <h1 class="h2 fw-bold mb-2">Admin Login</h1>
+                <p class="text-secondary mb-4">Sign in with your authorized admin account.</p>
+
+                <form method="post" action="@Url.Content("~/Admin/Login")">
+                    @Html.AntiForgeryToken()
+
+                    @if (ViewData.ModelState[string.Empty]?.Errors.Count > 0)
+                    {
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-4" role="alert"></div>
+                    }
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">Email</label>
+                        <input asp-for="Email" class="form-control rounded-pill px-4 af-input" type="email" placeholder="Enter your email" autocomplete="username" required />
+                        <span asp-validation-for="Email" class="text-danger small d-block ps-3"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label">Password</label>
+                        <div class="af-password">
+                            <input asp-for="Password" class="form-control rounded-pill px-4 af-input" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+                            <button type="button" class="af-toggle d-flex align-items-center justify-content-center" data-admin-toggle="true" aria-controls="Password" aria-label="Show password">
+                                <svg class="af-eye" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                                <svg class="af-eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5.5 19 2 12 2 12a18 18 0 0 1 4.1-5M9.9 5.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-2.2 3.2M2 2l20 20" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span asp-validation-for="Password" class="text-danger small d-block ps-3"></span>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label asp-for="RememberMe" class="form-check-label">Remember me</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary rounded-pill w-100">Log in</button>
+                </form>
+
+                @if (showAccountPreview)
+                {
+                    <div class="text-center mt-4">
+                        <button type="button" id="previewAccount" aria-haspopup="dialog" aria-controls="accountDialog"
+                                class="af-link bg-transparent border-0 p-0">Create Account</button>
+                        <p class="text-secondary small mt-1 mb-0">For authorized FurFresh team members only.</p>
+                    </div>
+                }
+
+                <p class="text-center text-secondary small mt-4 mb-0">Not an admin? <a asp-controller="Account" asp-action="Login" class="af-link">Customer Login</a></p>
+            </div>
+        </section>
+    </main>
+
+    @if (showAccountPreview)
+    {
+        <div class="ff-admin ff-font-sans">
+            <partial name="_CreateAdminAccount" />
+            <div id="previewSuccess" role="status" hidden="hidden" class="position-fixed ff-bottom-20px ff-right-20px ff-z-50 ff-bg-deep-green ff-text-white ff-px-16 ff-py-12 ff-radius-16 ff-shadow-lg ff-fs-12 ff-weight-semibold"></div>
+        </div>
+        <script src="~/js/admin-account.js" asp-append-version="true"></script>
+    }
+    <script>
+        document.querySelectorAll('[data-admin-toggle]').forEach(function (button) {
+
+            button.addEventListener('click', function () {
+
+                const targetId = button.getAttribute('aria-controls');
+
+                if (!targetId) {
+                    return;
+                }
+
+                const input = document.getElementById(targetId);
+
+                if (!(input instanceof HTMLInputElement)) {
+                    return;
+                }
+
+                const show = input.type === 'password';
+
+                input.type = show ? 'text' : 'password';
+
+                button.classList.toggle('af-toggle--on', show);
+
+                button.setAttribute(
+                    'aria-label',
+                    show ? 'Hide password' : 'Show password'
+                );
+
+            });
+
+        });
+    </script>
+</body>
+</html>

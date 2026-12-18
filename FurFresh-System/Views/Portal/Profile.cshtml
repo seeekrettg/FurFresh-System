@@ -8,43 +8,170 @@
 <header class="portal-header">
     <div>
         <h1 class="portal-title">Profile</h1>
-        <p class="portal-subtitle">Review your account details and contact information.</p>
+        <p class="portal-subtitle">
+            Review your account details and contact information.
+        </p>
     </div>
 </header>
 
 <div class="portal-body">
-    @if (TempData["Success"] != null){<div class="alert alert-success" role="alert">@TempData["Success"]
- </div> }
-    <section class="portal-card portal-panel">
-        <div class="portal-card__head portal-divider">
-            <h2 class="portal-card__title portal-card__title--dark">Account Information</h2>
-            <button type="button" class="btn portal-btn-small" data-bs-toggle="collapse" data-bs-target="#editProfilePanel" aria-expanded="false" aria-controls="editProfilePanel">Edit</button>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success" role="alert">
+            @TempData["Success"]
         </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger" role="alert">
+            @TempData["Error"]
+        </div>
+    }
+
+    <!-- ACCOUNT INFORMATION -->
+
+    <section class="portal-card portal-panel">
+
+        <div class="portal-card__head portal-divider">
+
+            <h2 class="portal-card__title portal-card__title--dark">
+                Account Information
+            </h2>
+
+            <button type="button"
+                    class="btn portal-btn-small"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#editProfilePanel"
+                    aria-expanded="@(!ViewData.ModelState.IsValid ? "true" : "false")"
+                    aria-controls="editProfilePanel">
+                Edit
+            </button>
+
+        </div>
+
         <dl class="portal-fields">
-            <div><dt>Full Name</dt><dd>@Model.FullName</dd></div>
-            <div><dt>Email</dt><dd>@Model.Email</dd></div>
-            <div><dt>Phone Number</dt><dd>@Model.ContactNumber</dd></div>
-            <div><dt>Preferred Branch</dt><dd>FurFresh Main Salon</dd></div>
+
+            <div>
+                <dt>Full Name</dt>
+                <dd>@Model.FullName</dd>
+            </div>
+
+            <div>
+                <dt>Email</dt>
+                <dd>@Model.Email</dd>
+            </div>
+
+            <div>
+                <dt>Phone Number</dt>
+                <dd>@Model.ContactNumber</dd>
+            </div>
+
+            <div>
+                <dt>Preferred Branch</dt>
+                <dd>FurFresh Main Salon</dd>
+            </div>
+
         </dl>
+
     </section>
 
-    <div class="collapse mt-4" id="editProfilePanel">
+    <!-- UPDATE PROFILE -->
+
+    <div class="collapse mt-4 @(!ViewData.ModelState.IsValid ? "show" : "")"
+         id="editProfilePanel">
+
         <section class="portal-card portal-panel">
-            <h2 class="portal-card__title portal-card__title--dark">Update Profile</h2>
-            <div class="portal-fields">
-                <div class="portal-field">
-                    <label class="portal-label" for="profileName">Full Name</label>
-                    <input class="form-control portal-input" id="profileName" type="text" value="@Model.FullName" />
+
+            <h2 class="portal-card__title portal-card__title--dark">
+                Update Profile
+            </h2>
+
+            <form asp-controller="User"
+                  asp-action="Edit"
+                  asp-route-id="@Model.UserId"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="UserId" />
+
+                <input type="hidden" asp-for="Email" />
+
+                <div asp-validation-summary="All"
+                     class="text-danger small mb-3">
                 </div>
-                <div class="portal-field">
-                    <label class="portal-label" for="profilePhone">Phone Number</label>
-                    <input class="form-control portal-input" id="profilePhone" type="tel" value="@Model.ContactNumber" />
+
+                <div class="portal-fields">
+
+                    <!-- FULL NAME -->
+
+                    <div class="portal-field">
+
+                        <label asp-for="FullName"
+                               class="portal-label">
+                            Full Name
+                        </label>
+
+                        <input asp-for="FullName"
+                               class="form-control portal-input"
+                               type="text"
+                               maxlength="100"
+                               required />
+
+                        <span asp-validation-for="FullName"
+                              class="text-danger small">
+                        </span>
+
+                    </div>
+
+                    <!-- PHONE NUMBER -->
+
+                    <div class="portal-field">
+
+                        <label asp-for="ContactNumber"
+                               class="portal-label">
+                            Phone Number
+                        </label>
+
+                        <input asp-for="ContactNumber"
+                               class="form-control portal-input"
+                               type="tel"
+                               pattern="(09|\+639)[0-9]{9}"
+                               title="Use 09171234567 or +639171234567"
+                               required />
+
+                        <span asp-validation-for="ContactNumber"
+                              class="text-danger small">
+                        </span>
+
+                    </div>
+
                 </div>
-            </div>
-            <div class="portal-actions">
-                <button type="button" class="btn portal-btn-outline" data-bs-toggle="collapse" data-bs-target="#editProfilePanel">Cancel</button>
-                <button type="button" class="btn portal-btn">Save Changes</button>
-            </div>
+
+                <!-- ACTION BUTTONS -->
+
+                <div class="portal-actions">
+
+                    <button type="button"
+                            class="btn portal-btn-outline"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#editProfilePanel">
+                        Cancel
+                    </button>
+
+                    <button type="submit"
+                            class="btn portal-btn">
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
         </section>
+
     </div>
+
 </div>

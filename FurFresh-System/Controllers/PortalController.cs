@@ -5,7 +5,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
-using System.Data;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Hosting;
 using System.Globalization;
@@ -44,8 +43,80 @@ namespace FurFresh_System.Controllers
             return RedirectToAction(nameof(Dashboard));
         }
 
-        public IActionResult Dashboard()
+        [HttpGet]
+        public async Task<IActionResult> Dashboard()
         {
+            var userId = CurrentUserId;
+
+            ViewBag.CustomerName = User.Identity?.Name;
+
+            var pets = await _db.Pets
+                .AsNoTracking()
+                .Where(p => p.UserId == userId &&
+                            !p.IsArchived)
+                .OrderBy(p => p.PetName)
+                .ToListAsync();
+
+            var bookings = await (
+                from a in _db.Appointments.AsNoTracking()
+                join p in _db.Pets
+                    on a.PetId equals p.PetId
+                join s in _db.GroomingServices
+                    on a.ServiceId equals s.ServiceId
+
+                where a.UserId == userId
+
+                select new
+                {
+                    p.PetName,
+                    p.PetType,
+                    s.ServiceName,
+                    a.BookingDate,
+                    a.BookingTime,
+                    a.BookingStatus
+                }
+            ).ToListAsync();
+
+            var now = PhilippineNow;
+
+            var upcoming = bookings
+                .Where(a =>
+                    a.BookingDate.Date.Add(a.BookingTime) > now &&
+                    (a.BookingStatus == "Pending" ||
+                     a.BookingStatus == "Confirmed"))
+                .OrderBy(a => a.BookingDate)
+                .ThenBy(a => a.BookingTime)
+                .ToList();
+
+            ViewBag.DashboardPets = pets.Select(p => (
+                Name: p.PetName,
+                Species: p.PetType,
+                Details: $"{p.Breed} • {p.PetSize}"
+            )).ToArray();
+
+            ViewBag.RecentBookings = bookings
+                .OrderByDescending(a => a.BookingDate)
+                .ThenByDescending(a => a.BookingTime)
+                .Take(5)
+                .Select(a => (
+                    Date: a.BookingDate.ToString("MMM dd, yyyy"),
+                    Service: $"{a.PetName} • {a.ServiceName}",
+                    Status: a.BookingStatus
+                )).ToArray();
+
+            ViewBag.UpcomingAppointments = upcoming
+                .Select(a => (
+                    Species: a.PetType,
+                    Service: $"{a.PetName} • {a.ServiceName}",
+                    Date: a.BookingDate.Date
+                        .Add(a.BookingTime)
+                        .ToString("MMM dd, yyyy • h:mm tt"),
+                    Status: a.BookingStatus
+                )).ToArray();
+
+            ViewBag.BannerState = upcoming.FirstOrDefault()
+                ?.BookingStatus.ToLowerInvariant() ?? "none";
+
             return View();
         }
 
@@ -163,9 +234,9 @@ namespace FurFresh_System.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CancelBooking(
-    int BookingId,
-    string? Reason,
-    string? Details)
+            int BookingId,
+            string? Reason,
+            string? Details)
         {
             var allowedReasons = new[]
             {
@@ -447,7 +518,16 @@ namespace FurFresh_System.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ConfirmBooking(
     AppointmentViewModel vm)
+
         {
+            if (!vm.AgreeToPolicies)
+            {
+                TempData["Error"] =
+                    "You must agree to the Grooming Pawlicies before booking an appointment.";
+
+                return RedirectToAction(nameof(BookAppointment));
+            }
+
             IActionResult BookingError(string message)
             {
                 TempData["Error"] = message;
@@ -677,8 +757,11 @@ namespace FurFresh_System.Controllers
                 }
 
                 // 11. Create appointment
-                var appointment = new Appointment
+                var appointment = new Appointment   
                 {
+                    AgreedToPolicies = vm.AgreeToPolicies,
+                    PoliciesAcceptedAt = DateTime.UtcNow,
+
                     UserId = CurrentUserId,
                     PetId = pet.PetId,
                     ServiceId = package.ServiceId,
@@ -690,7 +773,9 @@ namespace FurFresh_System.Controllers
                     BookingStatus = "Pending",
 
                     ReferenceNumber = reference,
-                    PaymentProofUrl = fileName
+                    PaymentProofUrl = fileName,
+
+                    SpecialNote = vm.SpecialNote?.Trim(),
                 };
 
                 _db.Appointments.Add(appointment);
@@ -901,5 +986,11 @@ namespace FurFresh_System.Controllers
 
             return Json(slots);
         }
+
+        public IActionResult UserPage()
+        {
+            return View();
+        }
+
     }
 }

@@ -1,10 +1,9 @@
-﻿
-using FurFresh_System.Data;
-using FurFresh_System.Models;
+﻿using FurFresh_System.Data;
 using FurFresh_System.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Data;
 
 namespace FurFresh_System.Controllers
 {
@@ -18,136 +17,236 @@ namespace FurFresh_System.Controllers
             _db = db;
         }
 
-        // DISPLAY SERVICES
         [HttpGet]
-        public async Task<IActionResult> Index()
+        public IActionResult Index()
         {
-            var services = await _db.GroomingServices
-                .AsNoTracking()
-                .OrderBy(s => s.ServiceName)
-                .ToListAsync();
-
-            return View(services);
+            return RedirectToAction("Dashboard", "Admin");
         }
 
-        // ADD SERVICE
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(
-            GroomingServiceViewModel vm)
+        public async Task<IActionResult> Save(
+            ServiceManagementViewModel vm)
         {
             if (!ModelState.IsValid)
             {
-                TempData["Error"] = string.Join(" ",
-                    ModelState.Values
-                        .SelectMany(v => v.Errors)
-                        .Select(e => e.ErrorMessage));
-
-                return RedirectToAction("Index");
+                return BadRequest(new
+                {
+                    message = "Please provide valid service information."
+                });
             }
 
-            var name = vm.ServiceName.Trim();
+            vm.ServiceName = vm.ServiceName.Trim();
 
-            bool exists = await _db.GroomingServices
-                .AnyAsync(s => s.ServiceName == name);
-
-            if (exists)
+            if (string.IsNullOrWhiteSpace(vm.ServiceName))
             {
-                TempData["Error"] =
-                    "A grooming service with this name already exists.";
-
-                return RedirectToAction("Index");
+                return BadRequest(new
+                {
+                    message = "Service name is required."
+                });
             }
 
-            var service = new GroomingService
+            if (vm.ServiceType == "Package" &&
+                vm.PetType == "Both")
             {
-                ServiceName = name,
-                ServiceFee = vm.ServiceFee,
-                IsActive = true
+                return BadRequest(new
+                {
+                    message = "Select Dog or Cat for grooming packages."
+                });
+            }
+
+            if (vm.PetType == "Cat" &&
+                (vm.XLPrice.HasValue || vm.XXLPrice.HasValue))
+            {
+                return BadRequest(new
+                {
+                    message = "Cat services cannot have XL or XXL prices."
+                });
+            }
+
+            var prices = new Dictionary<string, decimal?>
+            {
+                ["Small"] = vm.SmallPrice,
+                ["Medium"] = vm.MediumPrice,
+                ["Large"] = vm.LargePrice,
+                ["XL"] = vm.XLPrice,
+                ["XXL"] = vm.XXLPrice
             };
 
-            _db.GroomingServices.Add(service);
-            await _db.SaveChangesAsync();
+            var validPrices = prices
+                .Where(p => p.Value.HasValue)
+                .ToDictionary(p => p.Key, p => p.Value!.Value);
 
-            TempData["Success"] =
-                "Grooming service added successfully.";
+            if (validPrices.Count == 0)
+            {
+                return BadRequest(new
+                {
+                    message = "Enter at least one service price."
+                });
+            }
 
-            return RedirectToAction("Index");
+            if (validPrices.Values.Any(p =>
+                p <= 0 ||
+                p > 99999999.99m ||
+                decimal.Round(p, 2) != p))
+            {
+                return BadRequest(new
+                {
+                    message = "Prices must be positive and have at most two decimal places."
+                });
+            }
+
+            await using var transaction =
+                await _db.Database.BeginTransactionAsync(
+                    IsolationLevel.Serializable);
+
+            try
+            {
+                bool duplicate = await _db.GroomingServices
+                    .AnyAsync(s =>
+                        s.ServiceId != vm.ServiceId &&
+                        s.ServiceName == vm.ServiceName &&
+                        s.ServiceType == vm.ServiceType &&
+                        s.PetType == vm.PetType);
+
+                if (duplicate)
+                {
+                    return BadRequest(new
+                    {
+                        message = "This service already exists."
+                    });
+                }
+
+                GroomingService service;
+
+                if (vm.ServiceId == 0)
+                {
+                    service = new GroomingService
+                    {
+                        ServiceName = vm.ServiceName,
+                        ServiceType = vm.ServiceType,
+                        PetType = vm.PetType,
+                        ServiceFee = validPrices.Values.Min(),
+                        IsActive = true
+                    };
+
+                    _db.GroomingServices.Add(service);
+
+                    await _db.SaveChangesAsync();
+                }
+                else
+                {
+                    var existing = await _db.GroomingServices
+                        .FindAsync(vm.ServiceId);
+
+                    if (existing == null)
+                    {
+                        return NotFound(new
+                        {
+                            message = "Service not found."
+                        });
+                    }
+
+                    service = existing;
+
+                    if (service.ServiceType != vm.ServiceType ||
+                        service.PetType != vm.PetType)
+                    {
+                        return BadRequest(new
+                        {
+                            message = "Service type and pet type cannot be changed. Create a new service instead."
+                        });
+                    }
+
+                    service.ServiceName = vm.ServiceName;
+                    service.ServiceFee = validPrices.Values.Min();
+                }
+
+                var existingPrices =
+                    await _db.GroomingServicePrices
+                        .Where(p => p.ServiceId == service.ServiceId)
+                        .ToListAsync();
+
+                foreach (var price in existingPrices)
+                {
+                    if (validPrices.TryGetValue(
+                        price.PetSize, out decimal amount))
+                    {
+                        price.Price = amount;
+                    }
+                    else
+                    {
+                        _db.GroomingServicePrices.Remove(price);
+                    }
+                }
+
+                foreach (var price in validPrices)
+                {
+                    bool exists = existingPrices.Any(p =>
+                        p.PetSize == price.Key);
+
+                    if (!exists)
+                    {
+                        _db.GroomingServicePrices.Add(
+                            new GroomingServicePrice
+                            {
+                                ServiceId = service.ServiceId,
+                                PetSize = price.Key,
+                                Price = price.Value
+                            });
+                    }
+                }
+
+                await _db.SaveChangesAsync();
+                await transaction.CommitAsync();
+
+                return Json(new
+                {
+                    success = true,
+                    message = vm.ServiceId == 0
+                        ? "Service created successfully."
+                        : "Service updated successfully."
+                });
+            }
+            catch (Exception)
+            {
+                await transaction.RollbackAsync();
+
+                return StatusCode(500, new
+                {
+                    message = "Unable to save the service."
+                });
+            }
         }
 
-        // EDIT SERVICE
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(
-            GroomingServiceViewModel vm)
-        {
-            var service = await _db.GroomingServices
-                .FindAsync(vm.ServiceId);
-
-            if (service == null)
-            {
-                return NotFound();
-            }
-
-            if (!ModelState.IsValid)
-            {
-                TempData["Error"] = string.Join(" ",
-                    ModelState.Values
-                        .SelectMany(v => v.Errors)
-                        .Select(e => e.ErrorMessage));
-
-                return RedirectToAction("Index");
-            }
-
-            var name = vm.ServiceName.Trim();
-
-            bool exists = await _db.GroomingServices
-                .AnyAsync(s =>
-                    s.ServiceName == name &&
-                    s.ServiceId != vm.ServiceId);
-
-            if (exists)
-            {
-                TempData["Error"] =
-                    "A grooming service with this name already exists.";
-
-                return RedirectToAction("Index");
-            }
-
-            service.ServiceName = name;
-            service.ServiceFee = vm.ServiceFee;
-
-            await _db.SaveChangesAsync();
-
-            TempData["Success"] =
-                "Grooming service updated successfully.";
-
-            return RedirectToAction("Index");
-        }
-
-        // ACTIVATE OR DEACTIVATE SERVICE
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> SetAvailability(
-            int ServiceId, bool IsActive)
+            int serviceId,
+            bool isActive)
         {
             var service = await _db.GroomingServices
-                .FindAsync(ServiceId);
+                .FindAsync(serviceId);
 
             if (service == null)
             {
-                return NotFound();
+                return NotFound(new
+                {
+                    message = "Service not found."
+                });
             }
 
-            service.IsActive = IsActive;
+            service.IsActive = isActive;
 
             await _db.SaveChangesAsync();
 
-            TempData["Success"] = IsActive
-                ? "Grooming service activated successfully."
-                : "Grooming service deactivated successfully.";
-
-            return RedirectToAction("Index");
+            return Json(new
+            {
+                success = true,
+                message = isActive
+                    ? "Service activated successfully."
+                    : "Service deactivated successfully."
+            });
         }
     }
 }

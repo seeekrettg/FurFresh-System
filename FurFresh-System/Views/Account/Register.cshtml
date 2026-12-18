@@ -1,7 +1,6 @@
 ﻿@model FurFresh_System.ViewModels.RegisterViewModel
 @{
     Layout = null;
-    // The controller sets ViewData["EmailExists"] = true when the email is already registered.
     var emailExists = ViewData["EmailExists"] as bool? == true;
     var hasModelError = ViewData.ModelState[string.Empty]?.Errors.Count > 0;
 }
@@ -14,134 +13,145 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
 </head>
-<body class="auth-page auth-page--register">
-    <div class="portal-bubbles" aria-hidden="true">
-        <img src="~/images/portal-bubble.png" alt="" />
-        <img src="~/images/portal-bubble.png" alt="" />
-        <img src="~/images/portal-bubble.png" alt="" />
-        <img src="~/images/portal-bubble.png" alt="" />
-        <img src="~/images/portal-bubble.png" alt="" />
-        <img src="~/images/portal-bubble.png" alt="" />
-        <img src="~/images/portal-bubble.png" alt="" />
-        <img src="~/images/portal-bubble.png" alt="" />
-    </div>
+<body class="af-page">
+    <div class="af-mobile-bar d-lg-none"><span class="af-wordmark">FURFRESH</span></div>
+    <main class="row g-0 af-row">
+        <aside class="col-lg-5 af-brand d-none d-lg-flex flex-column justify-content-between p-5">
+            <span class="af-bubble af-bubble--b1" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--b2" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--b3" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--b4" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--b5" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--b6" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--b7" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--b8" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--b9" aria-hidden="true"></span>
+            <div>
+                @* To use your real logo: <img class="af-brand__logo" src="~/images/YOUR-LOGO.png" alt="FurFresh" /> *@
+                <span class="af-wordmark">FURFRESH</span>
+            </div>
+            <div class="af-brand__copy">
+                <h2>Join the<br />fur-parent club.</h2>
+                <p>Set up your profile in seconds and give your fur babies the fresh start they deserve.</p>
+            </div>
+            <p class="af-brand__foot">Made with love for fur parents</p>
+        </aside>
 
-    <svg class="auth-wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
-        <path class="auth-wave__back" d="M0 42 C40 33 90 31 150 35 C270 44 360 66 470 64 C620 60 720 9 870 9 C1020 10 1100 50 1220 66 C1320 80 1380 84 1440 86 V160 H0 Z" />
-        <path class="auth-wave__front" d="M0 63 C45 50 90 48 140 51 C230 57 300 77 380 77 C480 77 530 40 650 39 C780 38 870 48 960 76 C1040 100 1120 98 1200 97 C1290 95 1370 80 1440 56 V160 H0 Z" />
-    </svg>
+        <section class="col-12 col-lg-7 af-panel d-flex flex-column justify-content-center px-4 px-md-5 py-4">
+            <span class="af-bubble af-bubble--f1" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--f2" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--f3" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--f4" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--f5" aria-hidden="true"></span>
+            <div class="af-form-wrap w-100 mx-auto">
+                <a class="af-back d-inline-flex align-items-center gap-2 mb-4" asp-controller="Home" asp-action="Index"><svg width="23" height="10" viewBox="0 0 23 10" fill="none" stroke="currentColor" aria-hidden="true"><path d="M23 5H1M5 1L1 5l4 4" /></svg> Back to Home</a>
 
-    <a class="auth-back" asp-controller="Home" asp-action="Index"><svg width="23" height="10" viewBox="0 0 23 10" fill="none" stroke="currentColor" aria-hidden="true"><path d="M23 5H1M5 1L1 5l4 4" /></svg> Back to Home</a>
+                <h1 class="h2 fw-bold mb-2">Create your account</h1>
+                <p class="text-secondary mb-4">Set up your fur-parent profile in seconds.</p>
 
-    <main class="auth-shell">
-        <div class="auth-card">
-            <aside class="auth-image-panel">
-                <span class="auth-wordmark">FURFRESH</span>
-                @* Replace the text with <img class="auth-image" src="~/images/your-image.jpg" alt="..." /> *@
-                <div class="auth-image-slot">image</div>
-            </aside>
-
-            <section class="auth-form-panel">
-                <h1 class="auth-title">Welcome to FurFresh!</h1>
-
-                <form class="auth-form" asp-controller="Account" asp-action="Register" method="post" novalidate>
+                <form asp-controller="Account" asp-action="Register" method="post" novalidate>
                     @Html.AntiForgeryToken()
                     <div asp-validation-summary="All"
                          class="text-danger"
                          role="alert"></div>
 
-                    <div class="auth-alert-slot">
-                        @if (emailExists)
-                        {
-                            <div class="auth-alert" role="alert">An account with this email already exists. Try logging in instead.</div>
-                        }
-                        else if (hasModelError)
-                        {
-                            <div class="auth-alert" role="alert" asp-validation-summary="ModelOnly"></div>
-                        }
-                    </div>
+                    @if (emailExists)
+                    {
+                        <div class="alert alert-danger rounded-4" role="alert">An account with this email already exists. Try logging in instead.</div>
+                    }
+                    else if (hasModelError)
+                    {
+                        <div class="alert alert-danger rounded-4" role="alert" asp-validation-summary="ModelOnly"></div>
+                    }
 
-                    <h2 class="auth-section-title">Create your account</h2>
-                    <p class="auth-section-subtitle">Set up your fur-parent profile in seconds.</p>
+                    <div class="mb-3" role="group" aria-labelledby="fullNameLabel">
+                        <span class="form-label d-block" id="fullNameLabel">Full Name</span>
+                        <div class="row g-2">
+                            <div class="col-12 col-sm-6">
+                                <div class="mb-3">
+                                    <label asp-for="FullName" class="form-label">
+                                        Full Name
+                                    </label>
 
-                    <span class="auth-label">Full Name</span>
-                    <div class="row auth-name-row">
-                        <div class="col-6">
-                            <input class="form-control auth-input" asp-for="FirstName" type="text" placeholder="First Name" aria-label="First Name" autocomplete="given-name" />
-                            <span class="auth-error" asp-validation-for="FirstName"></span>
-                        </div>
-                        <div class="col-6">
-                            <input class="form-control auth-input" asp-for="LastName" type="text" placeholder="Last Name" aria-label="Last Name" autocomplete="family-name" />
-                            <span class="auth-error" asp-validation-for="LastName"></span>
-                        </div>
-                    </div>
+                                    <input asp-for="FullName"
+                                           class="form-control"
+                                           placeholder="Enter your full name"
+                                           autocomplete="name" />
 
-                    <label class="auth-label" asp-for="Email">Email Address</label>
-                    <input class="form-control auth-input @(emailExists ? "auth-input--error" : "")" asp-for="Email" type="email" placeholder="Enter your email address" autocomplete="email" />
-                    <span class="auth-error" asp-validation-for="Email"></span>
-
-                    <label class="auth-label" asp-for="PhoneNumber">Phone Number</label>
-                    <input class="form-control auth-input" asp-for="PhoneNumber" type="tel" placeholder="Enter your phone number" autocomplete="tel" />
-                    <span class="auth-error" asp-validation-for="PhoneNumber"></span>
-
-                    <div class="auth-field">
-                        <label class="auth-label" asp-for="Password">Password</label>
-                        <div class="auth-password">
-                            <input class="form-control auth-input" asp-for="Password" type="password" placeholder="Enter your password" autocomplete="new-password" />
-                            <button type="button" class="auth-toggle" data-auth-toggle="Password" aria-controls="Password" aria-label="Show password">Show</button>
-                        </div>
-                        <div class="auth-message-slot">
-                            <span class="auth-error" asp-validation-for="Password"></span>
-                            <span class="auth-help">At least 8 characters</span>
-                        </div>
-                    </div>
-                    <div class="auth-field">
-                        <label class="auth-label" asp-for="ConfirmPassword">Confirm Password</label>
-                        <div class="auth-password">
-                            <input class="form-control auth-input" asp-for="ConfirmPassword" type="password" placeholder="Re-enter your password" autocomplete="new-password" />
-                            <button type="button" class="auth-toggle" data-auth-toggle="ConfirmPassword" aria-controls="ConfirmPassword" aria-label="Show confirm password">Show</button>
-                        </div>
-                        <div class="auth-message-slot">
-                            <span class="auth-error" asp-validation-for="ConfirmPassword"></span>
+                                    <span asp-validation-for="FullName"
+                                          class="text-danger"></span>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <button type="submit" class="btn auth-submit">Create Account</button>
+                    <div class="mb-3">
+                        <label class="form-label" asp-for="Email">Email Address</label>
+                        <input class="form-control rounded-pill px-4 af-input @(emailExists ? "af-input--error" : "")" asp-for="Email" type="email" placeholder="Enter your email address" autocomplete="email" />
+                        <span class="text-danger small d-block ps-3" asp-validation-for="Email"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" asp-for="PhoneNumber">Phone Number</label>
+                        <input class="form-control rounded-pill px-4 af-input" asp-for="PhoneNumber" type="tel" placeholder="Enter your phone number" autocomplete="tel" />
+                        <span class="text-danger small d-block ps-3" asp-validation-for="PhoneNumber"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" asp-for="Password">Password</label>
+                        <div class="af-password">
+                            <input class="form-control rounded-pill px-4 af-input" asp-for="Password" type="password" placeholder="Enter your password" autocomplete="new-password" />
+                            <button type="button" class="af-toggle d-flex align-items-center justify-content-center" data-auth-toggle="Password" aria-controls="Password" aria-label="Show password">
+                                <svg class="af-eye" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
+                                <svg class="af-eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5.5 19 2 12 2 12a18 18 0 0 1 4.1-5M9.9 5.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-2.2 3.2M2 2l20 20" /></svg>
+                            </button>
+                        </div>
+                        <span class="text-danger small d-block ps-3" asp-validation-for="Password"></span>
+                        <div class="form-text ps-3">At least 8 characters</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" asp-for="ConfirmPassword">Confirm Password</label>
+                        <div class="af-password">
+                            <input class="form-control rounded-pill px-4 af-input" asp-for="ConfirmPassword" type="password" placeholder="Re-enter your password" autocomplete="new-password" />
+                            <button type="button" class="af-toggle d-flex align-items-center justify-content-center" data-auth-toggle="ConfirmPassword" aria-controls="ConfirmPassword" aria-label="Show confirm password">
+                                <svg class="af-eye" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
+                                <svg class="af-eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5.5 19 2 12 2 12a18 18 0 0 1 4.1-5M9.9 5.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-2.2 3.2M2 2l20 20" /></svg>
+                            </button>
+                        </div>
+                        <span class="text-danger small d-block ps-3" asp-validation-for="ConfirmPassword"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary rounded-pill w-100 mt-2">Create Account</button>
                 </form>
 
-                <p class="auth-switch">Already have an account? <a asp-controller="Account" asp-action="Login">Log in</a></p>
-            </section>
-        </div>
+                <p class="text-center text-secondary small mt-4 mb-0">Already have an account? <a class="af-link" asp-controller="Account" asp-action="Login">Log in</a></p>
+            </div>
+        </section>
     </main>
 
    
     <script>
         document.querySelectorAll('[data-auth-toggle]').forEach(function (button) {
 
-            if (!(button instanceof HTMLElement)) {
-                return;
-            }
+            if (!(button instanceof HTMLElement)) return;
 
             button.addEventListener('click', function () {
 
                 var targetId = button.dataset.authToggle;
 
-                if (!targetId) {
-                    return;
-                }
+                if (!targetId) return;
 
                 var input = document.getElementById(targetId);
 
-                if (!(input instanceof HTMLInputElement)) {
-                    return;
-                }
+                if (!(input instanceof HTMLInputElement)) return;
 
                 var show = input.type === 'password';
 
                 input.type = show ? 'text' : 'password';
 
-                button.textContent = show ? 'Hide' : 'Show';
+                button.classList.toggle('af-toggle--on', show);
 
                 button.setAttribute(
                     'aria-label',

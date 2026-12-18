@@ -42,4 +42,16 @@ public class Appointment
     public string? RescheduleNote { get; set; }
 
     public DateTime? RescheduledAt { get; set; }
+
+    [StringLength(500)]
+    public string? SpecialNote { get; set; }
+
+    public bool AgreedToPolicies { get; set; }
+
+    public DateTime? PoliciesAcceptedAt { get; set; }
+
+    public DateTime? PaymentVerifiedAt { get; set; }
+
+    public int? PaymentVerifiedBy { get; set; }
+
 }

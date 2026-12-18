@@ -1,0 +1,78 @@
+<dialog id="accountDialog" aria-labelledby="accountTitle" class="account-modal ff-radius-16 ff-p-20 ff-sm-p-24 ff-shadow-lg ff-text-ink ff-fs-14">
+    <form id="accountForm" novalidate class="d-flex flex-column gap-2">
+        <div>
+            <h2 id="accountTitle" class="ff-fs-24 ff-weight-bold">Create Admin Account</h2>
+            <p class="ff-fs-14 ff-text-muted ff-mt-4 mb-2">Preview only. No admin account will be saved.</p>
+        </div>
+        <div>
+            <label class="d-block ff-fs-14 ff-weight-semibold" for="adminName">Full Name</label>
+            <div class="position-relative">
+                <input id="adminName" placeholder="Enter your full name" type="text" autocomplete="off" required
+                       aria-describedby="adminNameError" class="w-100 rounded-pill px-4" />
+            </div>
+            <p id="adminNameError" class="ff-fs-12 text-danger" aria-live="polite"></p>
+        </div>
+        <div>
+            <label class="d-block ff-fs-14 ff-weight-semibold" for="adminEmail">Email Address</label>
+            <div class="position-relative">
+                <input id="adminEmail" placeholder="Enter your email address" type="email" autocomplete="off" required
+                       aria-describedby="adminEmailError" class="w-100 rounded-pill px-4" />
+            </div>
+            <p id="adminEmailError" class="ff-fs-12 text-danger" aria-live="polite"></p>
+        </div>
+        <div>
+            <label class="d-block ff-fs-14 ff-weight-semibold" for="adminPhone">Phone Number</label>
+            <div class="position-relative">
+                <input id="adminPhone" placeholder="09171234567 or +639171234567" type="tel" autocomplete="off" required
+                       aria-describedby="adminPhoneError" class="w-100 rounded-pill px-4" />
+            </div>
+            <p id="adminPhoneError" class="ff-fs-12 text-danger" aria-live="polite"></p>
+        </div>
+        <div>
+            <label class="d-block ff-fs-14 ff-weight-semibold" for="adminPassword">Password</label>
+            <div class="position-relative">
+                <input id="adminPassword" placeholder="At least 8 characters" type="password" autocomplete="new-password" required
+                       aria-describedby="adminPasswordError passwordHelp" class="w-100 rounded-pill px-4 pe-5" />
+                <button type="button" aria-controls="adminPassword" aria-label="Show password" aria-pressed="false"
+                        class="position-absolute end-0 top-0 h-100 ff-px-12 ff-text-muted ff-hover-text-ink ff-radius-12">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M2 12Q12 -4 22 12Q12 28 2 12Z" /><circle cx="12" cy="12" r="3" />
+                        <path class="eye-slash" d="M3 3L21 21" />
+                    </svg>
+                </button>
+            </div>
+            <p id="passwordHelp" class="ff-fs-12 ff-text-muted ff-mt-4">Use at least 8 characters with uppercase and lowercase letters, a number and a special character.</p>
+            <p id="adminPasswordError" class="ff-fs-12 text-danger" aria-live="polite"></p>
+        </div>
+        <div>
+            <label class="d-block ff-fs-14 ff-weight-semibold" for="adminRepeat">Confirm Password</label>
+            <div class="position-relative">
+                <input id="adminRepeat" placeholder="Re-enter your password" type="password" autocomplete="new-password" required
+                       aria-describedby="adminRepeatError" class="w-100 rounded-pill px-4 pe-5" />
+                <button type="button" aria-controls="adminRepeat" aria-label="Show confirm password" aria-pressed="false"
+                        class="position-absolute end-0 top-0 h-100 ff-px-12 ff-text-muted ff-hover-text-ink ff-radius-12">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M2 12Q12 -4 22 12Q12 28 2 12Z" /><circle cx="12" cy="12" r="3" />
+                        <path class="eye-slash" d="M3 3L21 21" />
+                    </svg>
+                </button>
+            </div>
+            <p id="adminRepeatError" class="ff-fs-12 text-danger" aria-live="polite"></p>
+        </div>
+        <p id="accountError" class="account-error ff-radius-12 ff-bg-slate-900 ff-text-white ff-fs-12 ff-weight-semibold" role="alert"></p>
+        <div class="d-flex flex-wrap justify-content-end ff-gap-8 ff-pt-4">
+            <button type="button" id="accountCancel" class="rounded-pill px-4 btn btn-outline-secondary">Cancel</button>
+            <button type="submit" id="accountSubmit" class="flex-grow-1 ff-radius-999 ff-px-16 ff-py-12 ff-bg-primary ff-hover-bg-blue-hover ff-text-white ff-weight-semibold">Create Account</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="accountConfirm" aria-labelledby="confirmTitle" aria-describedby="confirmMessage" class="account-modal ff-radius-16 ff-p-20 ff-sm-p-24 ff-shadow-lg ff-text-ink ff-fs-14">
+    <h2 id="confirmTitle" class="ff-fs-18 ff-weight-bold">Create Admin Account</h2>
+    <p id="confirmMessage" class="ff-text-muted ff-mt-12 ff-mb-16">Are you sure you want to create this admin account?</p>
+        <div class="d-flex flex-wrap justify-content-end ff-gap-8 ff-pt-4">
+            <button type="button" id="confirmCancel" class="ff-radius-999 ff-px-16 ff-py-12 ff-border ff-border-slate-300 ff-hover-bg-slate-100 ff-weight-semibold">Cancel</button>
+            <button type="button" id="confirmSubmit" class="ff-radius-999 ff-px-16 ff-py-12 ff-bg-primary ff-hover-bg-blue-hover ff-text-white ff-weight-semibold">Confirm</button>
+        </div>
+    <span class="visually-hidden" role="status" id="accountStatus"></span>
+</dialog>

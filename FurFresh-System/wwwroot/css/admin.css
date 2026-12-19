@@ -1778,7 +1778,7 @@ body.ff-admin {
         }
 
     .ff-admin #navMenu .nav-btn,
-    .ff-admin #sidebar > div:last-child > button {
+    .ff-admin #sidebar .portal-logout button {
         border-radius: 14px;
         min-height: 48px;
         padding: 13px 12px;
@@ -1788,6 +1788,15 @@ body.ff-admin {
         font-weight: 500;
         line-height: 1.4;
         text-align: left;
+    }
+
+    .ff-admin #sidebar .portal-logout button:hover {
+        background: var(--portal-mint);
+    }
+
+    .ff-admin #sidebar .portal-logout svg {
+        width: 16px;
+        height: 16px;
     }
 
         .ff-admin #navMenu .nav-btn > span:first-child {
@@ -1800,8 +1809,7 @@ body.ff-admin {
         }
 
         .ff-admin #navMenu .nav-btn:hover,
-        .ff-admin #navMenu .nav-btn[class~="ff-bg-active-mint"],
-        .ff-admin #sidebar > div:last-child > button:hover {
+        .ff-admin #navMenu .nav-btn[class~="ff-bg-active-mint"] {
             background: var(--portal-mint);
             color: var(--auth-text);
         }
@@ -1809,11 +1817,6 @@ body.ff-admin {
         .ff-admin #navMenu .nav-btn[class~="ff-bg-active-mint"] {
             font-weight: 600;
         }
-
-    .ff-admin #sidebar > div:last-child > button {
-        justify-content: flex-start;
-        gap: 10px;
-    }
 
 .ff-admin main {
     padding-bottom: 32px;

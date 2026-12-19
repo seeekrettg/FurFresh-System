@@ -1,29 +1,16 @@
-﻿using Microsoft.EntityFrameworkCore;
-
-namespace FurFresh_System.Data
+﻿namespace FurFresh_System.Data
 {
     public static class GroomingServiceSeeder
     {
-        public static async Task SeedAsync(AppDbContext db)
+        public static void SeedIfEmpty(AppDbContext db)
         {
-            // CLASSIFY EXISTING UNCLASSIFIED PACKAGES
-
-            var existingPackages = await db.GroomingServices
-                .Where(s => s.ServiceType == null ||
-                            s.ServiceType == "")
-                .ToListAsync();
-
-            foreach (var package in existingPackages)
-            {
-                package.ServiceType = "Package";
-            }
-
-            await db.SaveChangesAsync();
-
+            // Even an inactive or partially configured catalog belongs to the admin.
+            if (db.GroomingServices.Any())
+                return;
 
             // DOG GROOMING PACKAGES
 
-            await AddServiceAsync(
+            AddService(
                 db, "Essential Care", "Dog", "Package",
                 new Dictionary<string, decimal>
                 {
@@ -34,7 +21,7 @@ namespace FurFresh_System.Data
                     { "XXL", 1105m }
                 });
 
-            await AddServiceAsync(
+            AddService(
                 db, "Complete Care", "Dog", "Package",
                 new Dictionary<string, decimal>
                 {
@@ -45,7 +32,7 @@ namespace FurFresh_System.Data
                     { "XXL", 1360m }
                 });
 
-            await AddServiceAsync(
+            AddService(
                 db, "Deluxe Care", "Dog", "Package",
                 new Dictionary<string, decimal>
                 {
@@ -59,7 +46,7 @@ namespace FurFresh_System.Data
 
             // CAT GROOMING PACKAGES
 
-            await AddServiceAsync(
+            AddService(
                 db, "Essential Care", "Cat", "Package",
                 new Dictionary<string, decimal>
                 {
@@ -68,7 +55,7 @@ namespace FurFresh_System.Data
                     { "Large", 640m }
                 });
 
-            await AddServiceAsync(
+            AddService(
                 db, "Complete Care", "Cat", "Package",
                 new Dictionary<string, decimal>
                 {
@@ -77,7 +64,7 @@ namespace FurFresh_System.Data
                     { "Large", 810m }
                 });
 
-            await AddServiceAsync(
+            AddService(
                 db, "Deluxe Care", "Cat", "Package",
                 new Dictionary<string, decimal>
                 {
@@ -89,7 +76,7 @@ namespace FurFresh_System.Data
 
             // GROOMING ADD-ONS
 
-            await AddServiceAsync(
+            AddService(
                 db, "Dematting", "Both", "AddOn",
                 new Dictionary<string, decimal>
                 {
@@ -98,7 +85,7 @@ namespace FurFresh_System.Data
                     { "Large", 400m }
                 });
 
-            await AddServiceAsync(
+            AddService(
                 db, "Deshedding", "Both", "AddOn",
                 new Dictionary<string, decimal>
                 {
@@ -107,7 +94,7 @@ namespace FurFresh_System.Data
                     { "Large", 300m }
                 });
 
-            await AddServiceAsync(
+            AddService(
                 db, "Tear Stain Wipe", "Both", "AddOn",
                 new Dictionary<string, decimal>
                 {
@@ -116,7 +103,7 @@ namespace FurFresh_System.Data
                     { "Large", 100m }
                 });
 
-            await AddServiceAsync(
+            AddService(
                 db, "Whitening Shampoo", "Both", "AddOn",
                 new Dictionary<string, decimal>
                 {
@@ -125,7 +112,7 @@ namespace FurFresh_System.Data
                     { "Large", 150m }
                 });
 
-            await AddServiceAsync(
+            AddService(
                 db, "Teeth Brushing", "Both", "AddOn",
                 new Dictionary<string, decimal>
                 {
@@ -134,7 +121,7 @@ namespace FurFresh_System.Data
                     { "Large", 150m }
                 });
 
-            await AddServiceAsync(
+            AddService(
                 db, "Anal Sac", "Both", "AddOn",
                 new Dictionary<string, decimal>
                 {
@@ -143,7 +130,7 @@ namespace FurFresh_System.Data
                     { "Large", 200m }
                 });
 
-            await AddServiceAsync(
+            AddService(
                 db, "Nail Filing", "Both", "AddOn",
                 new Dictionary<string, decimal>
                 {
@@ -152,7 +139,7 @@ namespace FurFresh_System.Data
                     { "Large", 150m }
                 });
 
-            await AddServiceAsync(
+            AddService(
                 db, "Medicated Bath", "Both", "AddOn",
                 new Dictionary<string, decimal>
                 {
@@ -160,60 +147,31 @@ namespace FurFresh_System.Data
                     { "Medium", 250m },
                     { "Large", 250m }
                 });
+
+            // Save the entire catalog and its prices in one transaction.
+            db.SaveChanges();
         }
 
-
-        // METHOD FOR ADDING PACKAGES AND ADD-ONS
-
-        private static async Task AddServiceAsync(
+        private static void AddService(
             AppDbContext db,
             string serviceName,
             string petType,
             string serviceType,
             Dictionary<string, decimal> prices)
         {
-            var service = await db.GroomingServices
-                .FirstOrDefaultAsync(s =>
-                    s.ServiceName == serviceName &&
-                    s.PetType == petType &&
-                    s.ServiceType == serviceType);
-
-            if (service == null)
+            db.GroomingServices.Add(new GroomingService
             {
-                service = new GroomingService
+                ServiceName = serviceName,
+                PetType = petType,
+                ServiceType = serviceType,
+                ServiceFee = prices["Small"],
+                IsActive = true,
+                Prices = prices.Select(price => new GroomingServicePrice
                 {
-                    ServiceName = serviceName,
-                    PetType = petType,
-                    ServiceType = serviceType,
-                    ServiceFee = prices["Small"],
-                    IsActive = true
-                };
-
-                db.GroomingServices.Add(service);
-
-                await db.SaveChangesAsync();
-            }
-
-            foreach (var price in prices)
-            {
-                bool exists =
-                    await db.GroomingServicePrices.AnyAsync(p =>
-                        p.ServiceId == service.ServiceId &&
-                        p.PetSize == price.Key);
-
-                if (!exists)
-                {
-                    db.GroomingServicePrices.Add(
-                        new GroomingServicePrice
-                        {
-                            ServiceId = service.ServiceId,
-                            PetSize = price.Key,
-                            Price = price.Value
-                        });
-                }
-            }
-
-            await db.SaveChangesAsync();
+                    PetSize = price.Key,
+                    Price = price.Value
+                }).ToList()
+            });
         }
     }
-}   
+}

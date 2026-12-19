@@ -589,13 +589,15 @@ async function showPaymentProof(button, message, url) {
     const proofError = form.querySelector('#proofError');
     const reference = form.querySelector('#reference');
     let sending = false;
+    let validFile = null;
 
     function updateSubmit() {
-        submit.disabled = sending || preview.disabled || !reference.value.trim();
+        submit.disabled = sending || !validFile || validFile !== proof.files[0] || !reference.value.trim();
     }
 
     async function checkProof() {
         const file = proof.files[0];
+        validFile = null;
         preview.replaceChildren();
         preview.hidden = preview.disabled = true;
         updateSubmit();
@@ -605,24 +607,48 @@ async function showPaymentProof(button, message, url) {
             proofError.textContent = 'Select a JPG or PNG image up to 5 MB.';
             return;
         }
-        const url = URL.createObjectURL(file);
+        // Check the same file signatures as the server, independently of the preview.
+        const signature = /\.png$/i.test(file.name)
+            ? [137, 80, 78, 71, 13, 10, 26, 10]
+            : [255, 216, 255];
         try {
+            const bytes = new Uint8Array(await file.slice(0, signature.length).arrayBuffer());
+            if (file !== proof.files[0]) return;
+            if (!signature.every((byte, index) => bytes[index] === byte)) {
+                proofError.textContent = 'Invalid image. Select a JPG or PNG file.';
+                return;
+            }
+        } catch {
+            if (file === proof.files[0]) proofError.textContent = 'Cannot read the image. Select it again.';
+            return;
+        }
+        validFile = file;
+        updateSubmit();
+
+        let url;
+        try {
+            url = URL.createObjectURL(file);
             await showPaymentProof(preview, proofError, url);
-            updateSubmit();
+        } catch {
+            if (file === proof.files[0]) proofError.textContent = 'Preview unavailable. You can still submit.';
         } finally {
-            URL.revokeObjectURL(url);
+            if (url) URL.revokeObjectURL(url);
         }
     }
 
     reference.addEventListener('input', updateSubmit);
+    reference.addEventListener('change', updateSubmit);
     proof.addEventListener('change', checkProof);
-    window.addEventListener('pageshow', () => {
+    checkProof();
+    window.addEventListener('pageshow', event => {
+        if (!event.persisted) return;
         sending = false;
         checkProof();
     });
 
     form.addEventListener('submit', async event => {
         event.preventDefault();
+        updateSubmit();
         if (submit.disabled || !proof.files.length) return;
         sending = true;
         updateSubmit();

@@ -1930,44 +1930,11 @@ function openReceiptModal(bookingId) {
     ).textContent = '';
 
     // Actual uploaded receipt
-    const proofImage = document.getElementById(
-        'receiptProofImage'
+    showPaymentProof(
+        document.querySelector('#receiptModal .proof-preview'),
+        document.getElementById('receiptProofMissing'),
+        b.proofUrl
     );
-
-    const proofLink = document.getElementById(
-        'receiptProofLink'
-    );
-
-    const proofMissing = document.getElementById(
-        'receiptProofMissing'
-    );
-
-    proofImage.removeAttribute('src');
-    proofLink.removeAttribute('href');
-
-    proofLink.classList.add('d-none');
-    proofMissing.classList.remove('d-none');
-
-    proofMissing.textContent =
-        'No payment proof uploaded.';
-
-    if (b.proofUrl) {
-        proofImage.onload = function () {
-            proofLink.classList.remove('d-none');
-            proofMissing.classList.add('d-none');
-        };
-
-        proofImage.onerror = function () {
-            proofLink.classList.add('d-none');
-            proofMissing.classList.remove('d-none');
-
-            proofMissing.textContent =
-                'Unable to load payment proof.';
-        };
-
-        proofLink.href = b.proofUrl;
-        proofImage.src = b.proofUrl;
-    }
 
     const verifyStateEl = document.getElementById(
         'receiptVerifyState'

@@ -189,37 +189,10 @@
                     });
             }
 
-            // Payment proof
-            const wrap = m.querySelector('[data-bd-proof-wrap]');
-            const img = m.querySelector('[data-bd-proof-img]');
-
-            if (wrap instanceof HTMLElement) {
-                wrap.hidden = false;
-                wrap.style.display = 'flex';
-            }
-
-            if (img instanceof HTMLImageElement) {
-
-                img.removeAttribute('src');
-                img.hidden = true;
-                img.style.display = 'none';
-
-                if (
-                    d.proofUrl &&
-                    d.proofUrl.startsWith('/Portal/')
-                ) {
-                    img.src = d.proofUrl;
-                    img.hidden = false;
-                    img.style.display = '';
-                }
-            }
-
-            setText(
-                m,
-                '[data-bd-proof-file]',
+            showPaymentProof(
+                m.querySelector('.proof-preview'),
+                m.querySelector('[data-bd-proof-file]'),
                 d.proofUrl
-                    ? 'Payment proof submitted'
-                    : 'No payment proof uploaded'
             );
 
             setText(
@@ -560,4 +533,118 @@
         void refresh();
     });
 
+})();
+// A receipt can be enlarged only after its image has loaded successfully.
+async function showPaymentProof(button, message, url) {
+    button.hidden = button.disabled = true;
+    button.replaceChildren();
+    button.onclick = null;
+    message.textContent = url ? 'Loading image…' : 'No payment proof uploaded.';
+    if (!url) return;
+
+    const image = new Image();
+    image.alt = 'Proof of payment';
+    button.append(image);
+    image.src = url;
+    try {
+        await image.decode();
+    } catch {
+        if (button.contains(image)) {
+            button.replaceChildren();
+            message.textContent = 'Payment image unavailable.';
+        }
+        return;
+    }
+    if (!button.contains(image)) return;
+    message.textContent = '';
+    button.hidden = button.disabled = false;
+    button.onclick = () => {
+        // Move the decoded image instead of navigating or requesting it again.
+        const viewer = document.createElement('dialog');
+        viewer.className = 'proof-viewer';
+        viewer.setAttribute('aria-label', 'Proof of payment');
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.textContent = '×';
+        close.setAttribute('aria-label', 'Close image');
+        close.onclick = () => viewer.close();
+        viewer.append(image, close);
+        viewer.onclose = () => {
+            if (!button.disabled && !button.firstChild) button.append(image);
+            viewer.remove();
+        };
+        document.body.append(viewer);
+        viewer.showModal();
+    };
+}
+
+(() => {
+    const form = document.getElementById('confirmBooking');
+    if (!form) return;
+
+    const proof = form.querySelector('#proof');
+    const preview = form.querySelector('.proof-preview');
+    const submit = form.querySelector('[type="submit"]');
+    const error = form.querySelector('#bookingError');
+    const proofError = form.querySelector('#proofError');
+    const reference = form.querySelector('#reference');
+    let sending = false;
+
+    function updateSubmit() {
+        submit.disabled = sending || preview.disabled || !reference.value.trim();
+    }
+
+    async function checkProof() {
+        const file = proof.files[0];
+        preview.replaceChildren();
+        preview.hidden = preview.disabled = true;
+        updateSubmit();
+        proofError.textContent = '';
+        if (!file) return;
+        if (!/\.(jpe?g|png)$/i.test(file.name) || !file.size || file.size > 5 * 1024 * 1024) {
+            proofError.textContent = 'Select a JPG or PNG image up to 5 MB.';
+            return;
+        }
+        const url = URL.createObjectURL(file);
+        try {
+            await showPaymentProof(preview, proofError, url);
+            updateSubmit();
+        } finally {
+            URL.revokeObjectURL(url);
+        }
+    }
+
+    reference.addEventListener('input', updateSubmit);
+    proof.addEventListener('change', checkProof);
+    window.addEventListener('pageshow', () => {
+        sending = false;
+        checkProof();
+    });
+
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (submit.disabled || !proof.files.length) return;
+        sending = true;
+        updateSubmit();
+        error.hidden = true;
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                body: new FormData(form),
+                redirect: 'manual'
+            });
+            const result = await response.json().catch(() => null);
+            if (response.ok && result?.redirect) {
+                location.assign(result.redirect);
+                return;
+            }
+            error.textContent = result?.message || 'Could not confirm the booking. Check My Bookings before retrying.';
+        } catch {
+            error.textContent = 'Cannot reach the server. Reconnect and check My Bookings before retrying.';
+        }
+        error.hidden = false;
+        sending = false;
+        updateSubmit();
+    });
 })();

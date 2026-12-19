@@ -1621,7 +1621,6 @@ body, button, input, select, textarea {
     padding: 16px;
 }
 #receiptModal > div > div:first-child { padding-bottom: 8px; }
-#receiptModal #receiptProofImage { max-height: clamp(120px, 30dvh, 220px) !important; }
 #receiptModal #receiptAmount { font-size: 14px; }
 #receiptModal .receipt-layout {
     display: grid;
@@ -1642,7 +1641,6 @@ body, button, input, select, textarea {
 }
 #receiptModal .receipt-summary .text-end { text-align: left !important; }
 #receiptModal .receipt-layout > div:last-child { padding: 10px; }
-#receiptProofLink { display: inline-block; }
 #receiptModal > div > div:last-child { flex-wrap: wrap; }
 @media (max-width: 590px) {
     #receiptModal .receipt-layout { grid-template-columns: 1fr; }

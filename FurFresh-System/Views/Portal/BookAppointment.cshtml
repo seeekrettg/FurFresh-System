@@ -437,7 +437,7 @@
     }
     else if (step == 3)
     {
-        <form class="portal-wizard" asp-controller="Portal" asp-action="ConfirmBooking" method="post" enctype="multipart/form-data">
+        <form id="confirmBooking" class="portal-wizard" asp-controller="Portal" asp-action="ConfirmBooking" method="post" enctype="multipart/form-data">
             @Html.AntiForgeryToken()
             <input type="hidden"
                    name="AgreeToPolicies"
@@ -465,8 +465,11 @@
                         <input class="form-control portal-input" id="reference" name="ReferenceNumber" maxlength="30" inputmode="numeric" placeholder="Enter your reference number" required />
                     </div>
                     <div class="portal-field">
-                        <label class="portal-label" for="proof">Proof of Payment</label>
-                        <input class="form-control portal-input" id="proof" name="PaymentProof" type="file" accept="image/jpeg,image/png" />
+                        <label class="portal-label" for="proof">Proof of Payment (required)</label>
+                        <input class="form-control portal-input" id="proof" name="PaymentProof" type="file" accept="image/jpeg,image/png" required aria-describedby="proofHelp proofError" />
+                        <small id="proofHelp" class="portal-muted">Upload a JPG or PNG up to 5 MB.</small>
+                        <div id="proofError" class="small text-danger" role="alert"></div>
+                        <button type="button" class="proof-preview" hidden disabled aria-label="Enlarge selected payment proof"></button>
                     </div>
                     <p class="portal-muted text-center">Your booking remains pending until payment is verified.</p>
                 </section>
@@ -500,9 +503,10 @@
 
             <footer class="portal-bar">
                 <div><strong>Total: ₱@total.ToString("N2")</strong><small>Deposit due ₱@deposit</small></div>
+                <div id="bookingError" class="text-danger small" role="alert" hidden></div>
                 <div class="portal-actions">
                     <a class="btn portal-btn-outline" asp-controller="Portal" asp-action="BookAppointment" asp-all-route-data="Route(2)">Back</a>
-                    <button type="submit" class="btn portal-btn">Submit Booking</button>
+                    <button type="submit" class="btn portal-btn" disabled>Submit Booking</button>
                 </div>
             </footer>
             

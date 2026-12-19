@@ -553,23 +553,23 @@ namespace FurFresh_System.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ConfirmBooking(
-    AppointmentViewModel vm)
-
+            AppointmentViewModel vm)
         {
-            if (!vm.AgreeToPolicies)
-            {
-                TempData["Error"] =
-                    "You must agree to the Grooming Pawlicies before booking an appointment.";
-
-                return RedirectToAction(nameof(BookAppointment));
-            }
-
+            bool inline = Request.Headers["X-Requested-With"] == "XMLHttpRequest";
             IActionResult BookingError(string message)
             {
+                if (inline) return BadRequest(new { message });
                 TempData["Error"] = message;
 
                 return RedirectToAction(nameof(BookAppointment));
             }
+
+            if (!vm.AgreeToPolicies)
+                return BookingError("Please accept the grooming policies before booking.");
+
+            var proof = vm.PaymentProof;
+            if (proof == null || proof.Length == 0)
+                return BookingError("Please upload your proof of payment.");
 
             // 1. Validate submitted information
             if (!ModelState.IsValid)
@@ -603,56 +603,23 @@ namespace FurFresh_System.Controllers
                     "Payment reference number is required.");
             }
 
-            // 4. Validate optional payment proof
-            var proof = vm.PaymentProof;
-            string? extension = null;
+            // 4. Validate the required payment proof before creating a booking.
+            if (proof.Length > 5 * 1024 * 1024)
+                return BookingError("Payment proof must not exceed 5 MB.");
 
-            if (proof != null)
+            var extension = Path.GetExtension(proof.FileName).ToLowerInvariant();
+            if (extension is not (".jpg" or ".jpeg" or ".png"))
+                return BookingError("Only JPG and PNG files are allowed.");
+
+            byte[] signature = extension == ".png"
+                ? [137, 80, 78, 71, 13, 10, 26, 10]
+                : [0xFF, 0xD8, 0xFF];
+            using (var stream = proof.OpenReadStream())
             {
-                extension = Path.GetExtension(proof.FileName)
-                    .ToLowerInvariant();
-
-                if (proof.Length <= 0 ||
-                    proof.Length > 5 * 1024 * 1024)
-                {
-                    return BookingError(
-                        "Payment proof must not exceed 5 MB.");
-                }
-
-                if (extension != ".jpg" &&
-                    extension != ".jpeg" &&
-                    extension != ".png")
-                {
-                    return BookingError(
-                        "Only JPG and PNG files are allowed.");
-                }
-
-                // Verify basic file signature
-                using var stream = proof.OpenReadStream();
-
-                var header = new byte[8];
-                int bytesRead = await stream.ReadAsync(
-                    header.AsMemory(0, header.Length));
-
-                bool isJpeg =
-                    bytesRead >= 3 &&
-                    header[0] == 0xFF &&
-                    header[1] == 0xD8 &&
-                    header[2] == 0xFF;
-
-                bool isPng =
-                    bytesRead >= 8 &&
-                    header.SequenceEqual(new byte[]
-                    {
-                137, 80, 78, 71, 13, 10, 26, 10
-                    });
-
-                if ((extension == ".png" && !isPng) ||
-                    (extension != ".png" && !isJpeg))
-                {
-                    return BookingError(
-                        "Invalid payment proof file.");
-                }
+                var header = new byte[signature.Length];
+                if (await stream.ReadAtLeastAsync(header, header.Length, throwOnEndOfStream: false) != header.Length ||
+                    !header.SequenceEqual(signature))
+                    return BookingError("Invalid payment proof file.");
             }
 
             string? savedFilePath = null;
@@ -768,27 +735,12 @@ namespace FurFresh_System.Controllers
                 }
 
                 // 10. Store payment proof privately
-                string? fileName = null;
-
-                if (proof != null)
+                var folder = Path.Combine(_environment.ContentRootPath, "PrivateUploads", "PaymentProofs");
+                Directory.CreateDirectory(folder);
+                var fileName = Guid.NewGuid().ToString("N") + extension;
+                savedFilePath = Path.Combine(folder, fileName);
+                await using (var fileStream = new FileStream(savedFilePath, FileMode.CreateNew))
                 {
-                    var folder = Path.Combine(
-                        _environment.ContentRootPath,
-                        "PrivateUploads",
-                        "PaymentProofs");
-
-                    Directory.CreateDirectory(folder);
-
-                    fileName =
-                        Guid.NewGuid().ToString("N") + extension;
-
-                    savedFilePath = Path.Combine(
-                        folder, fileName);
-
-                    using var fileStream = new FileStream(
-                        savedFilePath,
-                        FileMode.CreateNew);
-
                     await proof.CopyToAsync(fileStream);
                 }
 
@@ -860,6 +812,8 @@ namespace FurFresh_System.Controllers
             TempData["Success"] =
                 "Appointment submitted successfully! " +
                 "Your deposit is pending verification.";
+
+            if (inline) return Json(new { redirect = Url.Action(nameof(Bookings)) });
 
             return RedirectToAction(nameof(Bookings));
         }

@@ -15,7 +15,9 @@ builder.Services.AddSingleton<DashboardChanges>();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection")));
+        builder.Configuration.GetConnectionString("DefaultConnection"))
+        // Migrate() runs this callback under the EF migration lock.
+        .UseSeeding((context, _) => GroomingServiceSeeder.SeedIfEmpty((AppDbContext)context)));
 
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 
@@ -122,9 +124,6 @@ using (var scope = app.Services.CreateScope())
         .GetRequiredService<IPasswordHasher<User>>();
 
     db.Database.Migrate();
-
-    // Initialize grooming packages and add-ons
-    // await GroomingServiceSeeder.SeedAsync(db);
 
     // Existing admin initialization
     // We will secure this in Step 1.10

@@ -855,13 +855,13 @@ body.auth-page {
             background: var(--portal-mint);
         }
 
-    .portal-page .portal-logout {
+    :is(.portal-page, .ff-admin) .portal-logout {
         margin-top: auto;
         padding-top: 24px;
         text-align: left;
     }
 
-        .portal-page .portal-logout button {
+        :is(.portal-page, .ff-admin) .portal-logout button {
             display: flex;
             align-items: center;
             gap: 10px;
@@ -874,7 +874,7 @@ body.auth-page {
             font: 500 20px/23px "Poppins", system-ui, sans-serif;
         }
 
-            .portal-page .portal-logout button:hover {
+            :is(.portal-page, .ff-admin) .portal-logout button:hover {
                 background: var(--portal-mint);
             }
 
@@ -936,42 +936,28 @@ body.auth-page {
     }
 
     .portal-page .portal-banner-slot {
-        min-height: 78px;
-        padding: 13px 0 31px 6px;
+        padding: 16px 0 20px 6px;
     }
 
     .portal-page .portal-banner {
         display: flex;
         align-items: center;
-        max-width: 760px;
-        min-height: 34px;
-        padding: 5px 12px;
-        border: 1px solid;
-        border-radius: 10px;
-        font-size: 20px;
-        line-height: 1.5;
+        flex-wrap: wrap;
+        gap: 10px;
+        width: fit-content;
+        max-width: 100%;
+        padding: 10px 16px;
+        border-radius: 16px;
+        background: white;
+        box-shadow: 0 3px 12px rgba(35, 46, 60, .08);
+        font-size: 14px;
+        line-height: 1.45;
     }
 
-    .portal-page .portal-banner--confirmed {
-        border-color: #2f7a5b;
-        background: var(--portal-mint);
-        color: #266e52;
-    }
+    .portal-page .portal-banner--confirmed { color: #22694f; }
+    .portal-page .portal-banner--pending { color: #865911; }
+    .portal-page .portal-banner--cancelled { color: #a03b45; }
 
-    .portal-page .portal-banner--pending {
-        justify-content: center;
-        border-color: #d9ab55;
-        background: #fcf0d8;
-        color: #94701c;
-    }
-
-    .portal-page .portal-banner--cancelled {
-        border-color: var(--auth-primary);
-        background: var(--auth-input-bg);
-        color: var(--auth-primary);
-    }
-
-    
     .portal-page .portal-grid {
         display: grid;
         grid-template-columns: minmax(0, 720fr) minmax(0, 373fr);
@@ -3715,6 +3701,30 @@ dialog#logoutModal[open] {
     .portal-btn-small.btn {
         min-height: 32px;
         padding: 5px 14px;
+        font-size: 13px;
+    }
+
+    .portal-next .portal-eyebrow {
+        font-size: 15px;
+        margin-bottom: 10px;
+    }
+
+    .portal-next .portal-next__title {
+        font-size: 18px;
+        margin: 8px 0 5px;
+        overflow-wrap: anywhere;
+    }
+
+    .portal-next .portal-next__date {
+        font-size: 15px;
+    }
+
+    .portal-next .portal-status {
+        margin-top: 10px;
+        font-size: 13px;
+    }
+
+    .portal-next .portal-species {
         font-size: 13px;
     }
 

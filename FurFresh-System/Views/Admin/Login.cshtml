@@ -12,6 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght%40400;500;600;700;800&amp;display=swap" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
 </head>
 <body class="af-page af-admin-login">
@@ -21,6 +22,15 @@
 
     <main class="row g-0 af-row">
         <aside class="col-lg-5 af-brand d-none d-lg-flex flex-column justify-content-between p-5">
+            <span class="af-bubble af-bubble--b1" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--b2" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--b3" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--b4" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--b5" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--b6" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--b7" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--b8" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--b9" aria-hidden="true"></span>
             <div>
                 <span class="af-wordmark">FURFRESH</span>
             </div>
@@ -34,6 +44,11 @@
         </aside>
 
         <section class="col-12 col-lg-7 af-panel d-flex flex-column justify-content-center px-4 px-md-5 py-4">
+            <span class="af-bubble af-bubble--f1" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--f2" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--f3" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--f4" aria-hidden="true"></span>
+            <span class="af-bubble af-bubble--f5" aria-hidden="true"></span>
             <div class="af-form-wrap w-100 mx-auto">
                 <a class="af-back d-inline-flex align-items-center gap-2 mb-4" asp-controller="Home" asp-action="Index">
                     <svg width="23" height="10" viewBox="0 0 23 10" fill="none" stroke="currentColor" aria-hidden="true">
@@ -50,7 +65,7 @@
 
                     @if (ViewData.ModelState[string.Empty]?.Errors.Count > 0)
                     {
-                        <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-4" role="alert"></div>
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-pill px-4 af-login-error" role="alert"></div>
                     }
 
                     <div class="mb-3">

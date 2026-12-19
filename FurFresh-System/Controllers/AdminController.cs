@@ -35,21 +35,28 @@ namespace FurFresh_System.Controllers
             Response.Headers.CacheControl = "no-cache, no-store";
             Response.Headers["X-Accel-Buffering"] = "no";
             var pending = changes.Next;
-            await Response.WriteAsync("data: ready\n\n", cancellation);
-            await Response.Body.FlushAsync(cancellation);
-            while (!cancellation.IsCancellationRequested)
+            try
             {
-                try
-                {
-                    await pending.WaitAsync(TimeSpan.FromSeconds(20), cancellation);
-                    pending = changes.Next;
-                    await Response.WriteAsync("data: changed\n\n", cancellation);
-                }
-                catch (TimeoutException)
-                {
-                    await Response.WriteAsync(": keepalive\n\n", cancellation);
-                }
+                await Response.WriteAsync("data: ready\n\n", cancellation);
                 await Response.Body.FlushAsync(cancellation);
+                while (!cancellation.IsCancellationRequested)
+                {
+                    try
+                    {
+                        await pending.WaitAsync(TimeSpan.FromSeconds(20), cancellation);
+                        pending = changes.Next;
+                        await Response.WriteAsync("data: changed\n\n", cancellation);
+                    }
+                    catch (TimeoutException)
+                    {
+                        await Response.WriteAsync(": keepalive\n\n", cancellation);
+                    }
+                    await Response.Body.FlushAsync(cancellation);
+                }
+            }
+            catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+            {
+                // Leaving the dashboard closes the event stream.
             }
         }
 

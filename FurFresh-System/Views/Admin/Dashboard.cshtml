@@ -12,6 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght%40400;500;600;700;800&amp;display=swap" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
 </head>
 <body class="ff-admin ff-bg-surface-mint ff-text-ink ff-font-sans ff-antialiased ff-selection-bg-primary ff-selection-text-white ff-overflow-x-hidden">
@@ -84,21 +85,7 @@
                 </nav>
             </div>
 
-            <!-- Bottom Log Out Button -->
-            <div class="ff-pt-16">
-                <form asp-controller="Account"
-                      asp-action="Logout"
-                      method="post">
-
-                    @Html.AntiForgeryToken()
-
-                    <button type="submit"
-                            class="w-100 ff-py-12 ff-px-16 ff-radius-999 ff-bg-mint ff-hover-bg-mint-soft ff-text-green ff-weight-semibold ff-fs-14">
-                        Log out
-                    </button>
-
-                </form>
-            </div>
+            <partial name="_PortalLogout" />
         </aside>
 
         <!-- Main Workspace Area -->
@@ -520,6 +507,10 @@
     </div>
 
     <!-- ==================== APPLICATION LOGIC & STATE ==================== -->
+    <div class="portal-page" style="display: contents;">
+        <partial name="~/Views/Modals/_LogoutModal.cshtml" />
+    </div>
+    <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/admin.js" asp-append-version="true"></script>
     <script src="~/js/admin-account.js" asp-append-version="true"></script>
